@@ -1,0 +1,11 @@
+# Socle : le pipeline avec ses modules factices ne dépend que de la bibliothèque standard.
+pytest>=7.4
+
+# Entrée micro (étape 1)
+sounddevice>=0.4
+
+# Modèles (à décommenter par chaque responsable selon ses besoins)
+# torch
+# transformers
+# librosa
+# soundfile

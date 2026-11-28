@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Audio généré à l'exécution
+data/tmp/
+data/out/
+
+# Modèles et caches téléchargés
+models/
+.cache/
+*.pt
+*.bin
+*.safetensors
+
+# Secrets
+.env
+*.key
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+*.log
