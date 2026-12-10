@@ -1,0 +1,28 @@
+{
+  "id": "req-intent-07",
+  "created_at": "2026-12-10T10:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "stdin",
+    "audio_path": null,
+    "text": ""
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "",
+    "skipped": false
+  },
+  "trace": []
+}

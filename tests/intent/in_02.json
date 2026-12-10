@@ -1,0 +1,28 @@
+{
+  "id": "req-intent-02",
+  "created_at": "2026-12-10T10:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "stdin",
+    "audio_path": null,
+    "text": "How can I get to Natitingou from Parakou?"
+  },
+  "language": {
+    "code": "eng",
+    "name": "English",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "How can I get to Natitingou from Parakou?",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "How can I get to Natitingou from Parakou?",
+    "skipped": true
+  },
+  "trace": []
+}

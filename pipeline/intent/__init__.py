@@ -1,31 +1,34 @@
 """Étape 5 · Est-ce un trajet ? (Ruth).
 
 Lit : ``translation_en.text``.
-Écrit : ``intent`` = {"is_trip", "score"}.
-Erreurs : NOT_TRIP.
+Écrit : ``intent`` = {"is_trip", "score", "meta"}.
+Erreurs : NOT_TRIP (et INTERNAL_ERROR en cas d'échec imprévu).
 
-MODULE FACTICE : repérage de mots-clés. À remplacer par le classifieur retenu.
-Tant que la traduction est factice, le texte peut encore être en français : les mots-clés couvrent les deux.
+Le classifieur utilisé est choisi dans ``config.py`` et défini dans ``classifier.py``.
 """
 from __future__ import annotations
 
-import re
-
 from pipeline.contract import ErrorCode, Step, fail
-
-_TRIP_WORDS = {
-    "go", "get", "travel", "trip", "route", "from", "train", "bus", "ticket", "leave", "reach",
-    "aller", "rendre", "voyage", "trajet", "depuis", "vers", "partant", "billet", "rejoindre", "itinéraire",
-}
 
 
 def run(req: dict) -> dict:
-    text = (req.get("translation_en") or {}).get("text", "")
-    words = set(re.findall(r"[\wÀ-ÿ']+", text.lower()))
-    hits = len(words & _TRIP_WORDS)
-    # TODO(Ruth) : remplacer par le modèle de classification.
-    is_trip = hits >= 1
-    req["intent"] = {"is_trip": is_trip, "score": 0.9 if is_trip else 0.8, "meta": {"stub": True}}
-    if not is_trip:
-        return fail(req, ErrorCode.NOT_TRIP, Step.INTENT, "No trip request detected.")
-    return req
+    try:
+        from pipeline.intent.classifier import get_classifier
+
+        text = ((req.get("translation_en") or {}).get("text") or "").strip()
+        if not text:
+            # Ne devrait pas arriver : les étapes 1, 3 et 4 arrêtent le parcours avant.
+            return fail(req, ErrorCode.INTERNAL_ERROR, Step.INTENT, "Empty text received by intent step.")
+
+        clf = get_classifier()
+        is_trip, score = clf.predict(text)
+        meta = {"model": clf.name}
+        if getattr(clf, "stub", False):
+            meta["stub"] = True
+        req["intent"] = {"is_trip": bool(is_trip), "score": round(float(score), 2), "meta": meta}
+
+        if not is_trip:
+            return fail(req, ErrorCode.NOT_TRIP, Step.INTENT, "No trip request detected.")
+        return req
+    except Exception as exc:  # pas d'exception qui remonte, même en lancement isolé
+        return fail(req, ErrorCode.INTERNAL_ERROR, Step.INTENT, f"{type(exc).__name__}: {exc}")
