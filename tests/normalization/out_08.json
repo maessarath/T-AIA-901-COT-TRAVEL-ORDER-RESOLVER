@@ -1,0 +1,70 @@
+{
+  "id": "req-norm-08",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_PLACE",
+    "step": 7,
+    "message": "Place 'Ouese' not resolved without doubt (close_typos: Ouessè, Ouémé, Ouaké).",
+    "details": {
+      "place": "Ouese"
+    }
+  },
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Ouese à Cotonou."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Ouese à Cotonou.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Ouese to Cotonou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Ouese",
+    "destination": "Cotonou",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": null,
+    "destination": "Cotonou",
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Ouese",
+        "method": "fuzzy",
+        "score": 0.8333,
+        "ambiguity": "close_typos",
+        "candidates": [
+          "Ouessè",
+          "Ouémé",
+          "Ouaké"
+        ]
+      },
+      "destination": {
+        "raw": "Cotonou",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Cotonou",
+        "level": "commune",
+        "id": "BEN.008.001"
+      },
+      "via": []
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "req-norm-02",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Kotonou à Ouémé."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Kotonou à Ouémé.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Kotonou to Ouémé.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Kotonou",
+    "destination": "Ouémé",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Ouémé",
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Kotonou",
+        "method": "fuzzy",
+        "score": 0.8571,
+        "form": "Cotonou",
+        "level": "commune",
+        "id": "BEN.008.001"
+      },
+      "destination": {
+        "raw": "Ouémé",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Ouémé",
+        "level": "departement",
+        "id": "BEN.010"
+      },
+      "via": []
+    }
+  }
+}

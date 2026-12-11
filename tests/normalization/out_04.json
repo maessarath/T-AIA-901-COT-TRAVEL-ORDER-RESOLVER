@@ -1,0 +1,60 @@
+{
+  "id": "req-norm-04",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je veux aller de Porto à Abomey."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je veux aller de Porto à Abomey.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I want to go from Porto to Abomey.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Porto",
+    "destination": "Abomey",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Porto-Novo",
+    "destination": "Abomey",
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Porto",
+        "method": "partial",
+        "score": 0.5,
+        "form": "Porto-Novo",
+        "level": "commune",
+        "id": "BEN.010.008"
+      },
+      "destination": {
+        "raw": "Abomey",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Abomey",
+        "level": "commune",
+        "id": "BEN.012.001"
+      },
+      "via": []
+    }
+  }
+}

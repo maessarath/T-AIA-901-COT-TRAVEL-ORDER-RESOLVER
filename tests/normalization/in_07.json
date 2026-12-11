@@ -1,0 +1,36 @@
+{
+  "id": "req-norm-07",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Cotonou à Bogou."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Cotonou à Bogou.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Cotonou to Bogou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Bogou",
+    "via": []
+  },
+  "trace": []
+}

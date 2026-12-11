@@ -1,0 +1,36 @@
+{
+  "id": "req-norm-05",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Comment aller de Parakuo à Natitingu ?"
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Comment aller de Parakuo à Natitingu ?",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "How do I get from Parakuo to Natitingu?",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Parakuo",
+    "destination": "Natitingu",
+    "via": []
+  },
+  "trace": []
+}

@@ -1,0 +1,36 @@
+{
+  "id": "req-norm-01",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je voudrais aller de cotonou à parakou."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je voudrais aller de cotonou à parakou.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I would like to go from cotonou to parakou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "cotonou",
+    "destination": "parakou",
+    "via": []
+  },
+  "trace": []
+}

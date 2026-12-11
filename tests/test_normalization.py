@@ -1,0 +1,364 @@
+"""Étape 7 · Normalisation : paires d'exemples, distance d'édition, chaîne de correspondance."""
+import json
+from pathlib import Path
+
+import pytest
+
+import pipeline.normalization as normalization
+from pipeline.contract import new_request
+from pipeline.normalization import build_places, matcher, places
+from pipeline.normalization.distance import edit_distance, similarity
+from pipeline.normalization.places import Place
+
+PAIRS = Path(__file__).parent / "normalization"
+PAIR_IDS = sorted(p.stem[3:] for p in PAIRS.glob("in_*.json"))
+# Paires produites avec TOR_DISAMBIGUATION=1 ; les autres, avec le réglage par défaut (désactivé).
+DISAMBIGUATION_PAIRS = {"09", "10"}
+
+# Référentiel fictif et réduit, au niveau quartier : homonymes (D1), mot partagé (D2), priorité au niveau
+# le plus large (« TADJI » est une commune et un arrondissement).
+FAKE_PLACES = [
+    Place("X", "departement", "Kpali", "Kpali", "", ""),
+    Place("X.1", "commune", "Agbo-Centre", "Kpali", "Agbo-Centre", ""),
+    Place("X.2", "commune", "Agbo-Gare", "Kpali", "Agbo-Gare", ""),
+    Place("X.3", "commune", "Lokpo-Centre", "Kpali", "Lokpo-Centre", ""),
+    Place("X.4", "commune", "Tadji", "Kpali", "Tadji", ""),
+    Place("X.1.001", "arrondissement", "SOKO", "Kpali", "Agbo-Centre", ""),
+    Place("X.1.001.001", "quartier", "ZONGO", "Kpali", "Agbo-Centre", "SOKO"),
+    Place("X.4.001", "arrondissement", "TADJI", "Kpali", "Tadji", ""),
+    Place("X.4.001.001", "quartier", "ZONGO", "Kpali", "Tadji", "TADJI"),
+]
+
+
+@pytest.fixture
+def fake_referential(monkeypatch):
+    index = matcher.build_index(FAKE_PLACES, "quartier")
+    monkeypatch.setattr(matcher, "default_index", lambda level=None: index)
+
+
+@pytest.fixture
+def strict_commune(monkeypatch):
+    """Seuil haut au-dessus du seuil bas : la zone « incertain » (D4) existe."""
+    monkeypatch.setitem(matcher.THRESHOLDS, "commune", matcher.Thresholds(high=0.70, low=0.60, margin=0.15))
+
+
+def request(departure, destination, via=None):
+    req = new_request({"type": "text", "source": "arg", "text": "-"})
+    req["places"] = {"departure": departure, "destination": destination, "via": via or []}
+    return req
+
+
+# ---------------------------------------------------------------------- paires in / out
+@pytest.fixture
+def disambiguation(monkeypatch):
+    monkeypatch.setattr(normalization, "DISAMBIGUATION_ENABLED", True)
+
+
+@pytest.mark.parametrize("pair", PAIR_IDS)
+def test_example_pairs(pair, monkeypatch):
+    monkeypatch.setattr(normalization, "DISAMBIGUATION_ENABLED", pair in DISAMBIGUATION_PAIRS)
+    given = json.loads((PAIRS / f"in_{pair}.json").read_text(encoding="utf-8"))
+    expected = json.loads((PAIRS / f"out_{pair}.json").read_text(encoding="utf-8"))
+    assert normalization.run(given) == expected
+
+
+def test_at_least_five_pairs_with_an_error():
+    assert len(PAIR_IDS) >= 5
+    outs = [json.loads((PAIRS / f"out_{p}.json").read_text(encoding="utf-8")) for p in PAIR_IDS]
+    assert any(o["status"] == "error" for o in outs)
+
+
+# ---------------------------------------------------------------------- distance d'édition
+@pytest.mark.parametrize("a, b, expected", [
+    ("parakou", "parakou", 0),
+    ("kitten", "sitting", 3),
+    ("", "abc", 3),
+    ("parkou", "parakou", 1),    # insertion
+    ("barakou", "parakou", 1),   # remplacement
+    ("parakuo", "parakou", 1),   # échange de deux voisines
+])
+def test_edit_distance(a, b, expected):
+    assert edit_distance(a, b) == expected == edit_distance(b, a)
+
+
+def test_levenshtein_counts_a_swap_as_two():
+    assert edit_distance("parakuo", "parakou", transpositions=False) == 2
+
+
+def test_cutoff_stops_early():
+    assert edit_distance("parakou", "natitingou", max_dist=2) == 3
+    assert edit_distance("a", "abcdef", max_dist=2) == 3
+
+
+def test_similarity_depends_on_length():
+    assert similarity("natitingu", "natitingou") == pytest.approx(0.9)
+    assert similarity("sav", "save") == pytest.approx(0.75)
+
+
+# ---------------------------------------------------------------------- chaîne de correspondance
+@pytest.mark.parametrize("raw, name, method, level", [
+    ("Cotonou", "Cotonou", "exact", "commune"),
+    ("COTONOU", "Cotonou", "exact", "commune"),
+    ("kotonou", "Cotonou", "fuzzy", "commune"),
+    ("dassa-zoume", "Dassa-Zoumè", "exact", "commune"),
+    ("Abomey", "Abomey", "exact", "commune"),          # exact unique : pas de question sur Abomey-Calavi
+    ("Calavi", "Abomey-Calavi", "partial", "commune"),
+    ("Novo", "Porto-Novo", "partial", "commune"),
+    ("Barakou", "Parakou", "fuzzy", "commune"),        # 1re lettre fausse : le filtre de longueur ne l'écarte pas
+    ("PortoNovo", "Porto-Novo", "fuzzy", "commune"),
+    ("Zou", "Zou", "exact", "departement"),            # niveau plus large que commune : reconnu
+    ("Oueme", "Ouémé", "exact", "departement"),
+    ("Tovikliin", "Toviklin", "fuzzy", "commune"),     # faute de la source HDX, corrigée dans le référentiel
+])
+def test_match_resolves(raw, name, method, level):
+    m = matcher.match(raw)
+    assert (m.name, m.method, m.level) == (name, method, level)
+
+
+@pytest.mark.parametrize("raw", ["Lyon", "Akpakpa", "", None, "   ", "-"])  # Akpakpa : quartier
+def test_match_rejects(raw):
+    m = matcher.match(raw)
+    assert m.name is None and not m.ambiguous
+
+
+# ---------------------------------------------------------------------- niveaux du référentiel
+def test_level_setting():
+    assert places.level_from_env(None) == "commune" and places.level_from_env(" Quartier ") == "quartier"
+    with pytest.raises(ValueError):
+        places.level_from_env("ville")
+
+
+def test_each_level_includes_coarser_levels():
+    counts = [len(places.load(level)) for level in places.LEVELS]
+    assert counts[:2] == [12, 12 + 77] and counts == sorted(counts)
+
+
+def test_finer_level_recognizes_more_names():
+    assert matcher.match("Akpakpa", matcher.default_index("commune")).name is None
+    m = matcher.match("Akpakpa Dodome", matcher.default_index("quartier"))
+    assert (m.name, m.level) == ("AKPAKPA DODOME (4EME ARRONDISSEMENT, Cotonou)", "quartier")
+
+
+def test_coarsest_level_wins_on_same_name():
+    m = matcher.match("Lokossa", matcher.default_index("quartier"))  # commune et 7 quartiers
+    assert (m.name, m.level, m.method) == ("Lokossa", "commune", "exact")
+
+
+def test_real_homonyms_at_quartier_level():
+    m = matcher.match("Zongo", matcher.default_index("quartier"))
+    assert m.name is None and m.ambiguity == matcher.HOMONYM and len(m.candidates) == matcher.MAX_CANDIDATES
+
+
+def test_fake_level_priority(fake_referential):
+    m = matcher.match("Tadji")
+    assert (m.name, m.level) == ("Tadji", "commune")
+
+
+def test_meta_reports_level_and_id():
+    meta = matcher.match("Cotonou").meta()
+    assert (meta["level"], meta["id"]) == ("commune", "BEN.008.001")
+
+
+@pytest.mark.parametrize("name, expected, method", [
+    ("COBLY", "Cobli", "similarité"),
+    ("OUASSA-PEHUNCO", "Péhunco", "mots inclus"),
+    ("ZOGBODOMEY", "Zogbodomè", "similarité"),
+    ("KETOU", "Kétou", "exacte"),
+])
+def test_build_joins_communes_without_a_hand_table(name, expected, method):
+    commune, how = build_places.join_commune(name, ["Cobli", "Péhunco", "Zogbodomè", "Kétou", "Pobè"])
+    assert commune == expected and how.startswith(method)
+
+
+def test_build_refuses_an_unsafe_join():
+    with pytest.raises(ValueError):
+        build_places.join_commune("PARAKOU", ["Cobli", "Kétou"])
+
+
+def test_index_is_built_once():
+    assert matcher.default_index() is matcher.default_index()
+
+
+def test_homonym_is_never_guessed(fake_referential):  # D1
+    m = matcher.match("zongo")
+    assert m.name is None and m.ambiguity == matcher.HOMONYM
+    assert m.candidates == ["ZONGO (SOKO, Agbo-Centre)", "ZONGO (TADJI, Tadji)"]
+
+
+def test_shared_word_is_never_guessed(fake_referential):  # D2
+    m = matcher.match("Centre")
+    assert m.name is None and m.ambiguity == matcher.PARTIAL
+    assert set(m.candidates) == {"Agbo-Centre", "Lokpo-Centre"}
+
+
+def test_unique_partial_is_accepted(fake_referential):
+    assert matcher.match("Lokpo").name == "Lokpo-Centre"
+
+
+def test_close_typos_are_never_guessed():  # D3
+    m = matcher.match("Bogou")
+    assert m.name is None and m.ambiguity == matcher.CLOSE_TYPOS
+    assert m.candidates[:2] == ["Borgou", "Bonou"]
+
+
+def test_uncertain_candidate_is_never_guessed(strict_commune):  # D4
+    m = matcher.match("Widah")
+    assert m.name is None and m.ambiguity == matcher.UNCERTAIN and m.candidates == ["Ouidah"]
+
+
+def test_margin_counts_a_runner_up_below_the_low_threshold():
+    # Le 2e candidat (0,55) est sous le seuil bas (0,60) mais à moins de la marge du 1er : on ne corrige pas.
+    scored = [(0.65, "A", None), (0.55, "B", None)]
+    m = matcher.decide("x", scored, high=0.60, low=0.60, margin=0.15)
+    assert m.name is None and m.ambiguity == matcher.CLOSE_TYPOS and m.candidates == ["A"]
+
+
+def test_tie_is_never_guessed():
+    scored = [(0.9, "A", "A"), (0.9, "B", "B")]
+    assert matcher.decide("x", scored, high=0.7, low=0.6, margin=0.0).name is None
+
+
+# ---------------------------------------------------------------------- run()
+def test_run_writes_official_names_and_meta():
+    req = normalization.run(request("kotonou", "Natitingu", ["bohicon"]))
+    assert req["status"] == "running" and req["error"] is None
+    norm = req["normalized"]
+    assert (norm["departure"], norm["destination"], norm["via"]) == ("Cotonou", "Natitingou", ["Bohicon"])
+    assert norm["meta"]["destination"]["method"] == "fuzzy"
+    assert norm["meta"]["destination"]["level"] == "commune"
+
+
+def test_run_reads_the_level_setting(monkeypatch):
+    monkeypatch.setattr(normalization, "PLACE_LEVEL", "quartier")
+    req = normalization.run(request("Cotonou", "Akpakpa Dodome"))
+    assert req["normalized"]["destination"] == "AKPAKPA DODOME (4EME ARRONDISSEMENT, Cotonou)"
+    monkeypatch.setattr(normalization, "PLACE_LEVEL", "commune")
+    req = normalization.run(request("Cotonou", "Akpakpa Dodome"))
+    assert req["error"]["code"] == "UNKNOWN_PLACE" and "level: commune" in req["error"]["message"]
+
+
+def test_unknown_place_reports_raw_name():
+    req = normalization.run(request("Cotonou", "Lyon"))
+    assert req["error"]["code"] == "UNKNOWN_PLACE" and req["error"]["step"] == 7
+    assert req["error"]["details"] == {"place": "Lyon"}
+    assert req["normalized"]["departure"] == "Cotonou" and req["normalized"]["destination"] is None
+
+
+def test_unknown_wins_over_doubtful():
+    req = normalization.run(request("Widah", "Lyon"))
+    assert req["error"]["details"]["place"] == "Lyon"
+
+
+@pytest.mark.parametrize("places", [None, {}, {"departure": None, "destination": None, "via": None}])
+def test_missing_places_never_raise(places):
+    req = new_request({"type": "text", "text": "-"})
+    if places is not None:
+        req["places"] = places
+    assert normalization.run(req)["error"]["code"] == "UNKNOWN_PLACE"
+
+
+# ---------------------------------------------------------------------- désambiguïsation (paramètre)
+def test_disambiguation_is_off_by_default():
+    assert normalization.flag_from_env(None) is False
+    assert normalization.flag_from_env("0") is False
+    assert normalization.flag_from_env(" ON ") is True and normalization.flag_from_env("1") is True
+
+
+@pytest.mark.parametrize("departure, destination, case", [
+    ("zongo", "Tadji", "homonym"),         # D1
+    ("Tadji", "Centre", "partial"),        # D2
+])
+def test_fake_referential_doubts(fake_referential, monkeypatch, departure, destination, case):
+    monkeypatch.setattr(normalization, "DISAMBIGUATION_ENABLED", False)
+    off = normalization.run(request(departure, destination))
+    assert off["error"]["code"] == "UNKNOWN_PLACE"
+    monkeypatch.setattr(normalization, "DISAMBIGUATION_ENABLED", True)
+    on = normalization.run(request(departure, destination))
+    assert on["error"]["code"] == "AMBIGUOUS_PLACE"
+    (ambiguity,) = on["error"]["details"]["ambiguities"]
+    assert len(ambiguity["candidates"]) >= 2
+    meta = on["normalized"]["meta"]
+    field = "departure" if meta["departure"].get("ambiguity") else "destination"
+    assert meta[field]["ambiguity"] == case and on["normalized"][field] is None
+
+
+@pytest.mark.parametrize("raw, case", [("Bogou", "close_typos"), ("Widah", "uncertain")])  # D3, D4
+def test_real_referential_doubts(disambiguation, strict_commune, raw, case):
+    req = normalization.run(request("Parakou", raw))
+    assert req["status"] == "error" and req["error"]["code"] == "AMBIGUOUS_PLACE"
+    assert req["error"]["details"]["place"] == raw
+    assert req["normalized"]["departure"] == "Parakou" and req["normalized"]["destination"] is None
+    assert req["normalized"]["meta"]["destination"]["ambiguity"] == case
+
+
+def test_exact_match_never_asks(disambiguation):
+    req = normalization.run(request("Abomey", "Calavi"))
+    assert req["error"] is None
+    assert (req["normalized"]["departure"], req["normalized"]["destination"]) == ("Abomey", "Abomey-Calavi")
+
+
+def test_unknown_wins_over_ambiguous(disambiguation):
+    assert normalization.run(request("Bogou", "Lyon"))["error"]["code"] == "UNKNOWN_PLACE"
+
+
+def test_every_doubtful_place_is_listed(disambiguation):
+    req = normalization.run(request("Dahomey", "Bogou", ["Ouese"]))
+    fields = [a["field"] for a in req["error"]["details"]["ambiguities"]]
+    assert fields == ["departure", "destination", "via[0]"]
+
+
+# ---------------------------------------------------------------------- resolve()
+def test_resolve_applies_user_choice(disambiguation):
+    req = normalization.run(request("Parakou", "Ouese"))
+    req = normalization.resolve(req, {"destination": "Ouessè"})
+    assert req["status"] == "running" and req["error"] is None
+    assert req["normalized"]["destination"] == "Ouessè"
+    assert req["normalized"]["meta"]["destination"]["method"] == "user"
+
+
+def test_resolve_handles_via(disambiguation):
+    req = normalization.run(request("Parakou", "Cotonou", ["Ouese"]))
+    req = normalization.resolve(req, {"via[0]": "Ouessè"})
+    assert req["error"] is None and req["normalized"]["via"] == ["Ouessè"]
+
+
+@pytest.mark.parametrize("choices", [None, {}, {"destination": "Parakou"}, {"departure": "Ouessè"}])
+def test_resolve_keeps_error_on_invalid_choice(disambiguation, choices):
+    req = normalization.run(request("Parakou", "Ouese"))
+    req = normalization.resolve(req, choices)
+    assert req["error"]["code"] == "AMBIGUOUS_PLACE" and req["normalized"]["destination"] is None
+
+
+def test_resolve_needs_a_choice_for_each_place(disambiguation):
+    req = normalization.run(request("Dahomey", "Ouese"))
+    assert normalization.resolve(req, {"destination": "Ouessè"})["error"]["code"] == "AMBIGUOUS_PLACE"
+    assert normalization.resolve(req, {"departure": "Abomey", "destination": "Ouessè"})["error"] is None
+
+
+def test_resolve_ignores_other_errors():
+    req = normalization.run(request("Cotonou", "Lyon"))
+    assert normalization.resolve(req, {"destination": "Lyon"})["error"]["code"] == "UNKNOWN_PLACE"
+
+
+def test_ambiguous_place_message():
+    from pipeline import messages
+    details = {"place": "Cetou", "ambiguities": [
+        {"field": "departure", "raw": "Widah", "candidates": ["Ouidah"]},
+        {"field": "destination", "raw": "Cetou", "candidates": ["Kétou", "Cotonou", "Savè"]}]}
+    assert messages.error_message("AMBIGUOUS_PLACE", details) == (
+        'I am not sure about "Widah". Did you mean Ouidah? '
+        'I am not sure about "Cetou". Did you mean Kétou, Cotonou or Savè?')
+
+
+@pytest.mark.parametrize("damage", ["no_block", "no_meta", "bad_field"])
+def test_resolve_never_raises_and_changes_nothing_on_malformed_request(disambiguation, damage):
+    req = normalization.run(request("Parakou", "Ouese"))
+    if damage == "no_block":
+        del req["normalized"]
+    elif damage == "no_meta":
+        del req["normalized"]["meta"]
+    else:
+        req["error"]["details"]["ambiguities"][0]["field"] = "via[x]"
+    before = json.dumps(req, sort_keys=True)
+    after = normalization.resolve(req, {"destination": "Ouessè", "via[x]": "Ouessè"})
+    assert json.dumps(after, sort_keys=True) == before
