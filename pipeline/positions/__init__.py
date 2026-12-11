@@ -1,24 +1,45 @@
 """Étape 8 · Positions des villes (Aristofane).
 
-Lit : ``normalized``.
-Écrit : ``positions`` = {"<Ville>": {"lat", "lon"}} en degrés décimaux (WGS 84).
-Erreurs : UNKNOWN_PLACE.
+Lit : ``normalized`` (noms officiels).
+Écrit : ``positions`` = {"<Ville>": {"lat", "lon"}, ..., "meta": {...}} en degrés décimaux (WGS 84).
+Erreurs : UNKNOWN_PLACE (nom absent de la table), INTERNAL_ERROR (table absente).
 
-Implémentation de départ : lecture de data/cities_benin.csv (coordonnées approximatives à vérifier).
+Source : data/places_benin.csv, extraite de la carte OSM du Bénin (pipeline/geodata).
+Recherche exacte sur le nom officiel ; homonymes départagés par type de lieu
+(city > town > village > suburb > quarter > hamlet > neighbourhood), puis plus petit osm_id.
 """
 from __future__ import annotations
 
+import pipeline.geodata as geodata
 from pipeline.contract import ErrorCode, Step, fail
-from pipeline.referential import cities
+from pipeline.geodata.table import PLACE_TYPES
+
+
+def pick(candidates: list[dict]) -> dict:
+    """Localité retenue parmi les homonymes."""
+    return min(candidates, key=lambda c: (PLACE_TYPES.index(c["place"]), c["osm_id"]))
 
 
 def run(req: dict) -> dict:
     norm = req.get("normalized") or {}
-    names = [norm.get("departure"), *norm.get("via", []), norm.get("destination")]
-    table = cities()
-    req["positions"] = {}
+    names = list(dict.fromkeys([norm.get("departure"), *(norm.get("via") or []), norm.get("destination")]))
+
+    if not geodata.PLACES_FILE.exists():
+        return fail(req, ErrorCode.INTERNAL_ERROR, Step.POSITIONS,
+                    "Places table missing: run 'python -m pipeline.geodata build'.")
+
+    table = geodata.places()
+    positions: dict = {}
+    picked: dict = {}
+    req["positions"] = positions
     for name in names:
-        if name not in table:
+        candidates = table.get(name) if name else None
+        if not candidates:
             return fail(req, ErrorCode.UNKNOWN_PLACE, Step.POSITIONS, f"No position for '{name}'.", place=name)
-        req["positions"][name] = {"lat": table[name]["lat"], "lon": table[name]["lon"]}
+        best = pick(candidates)
+        positions[name] = {"lat": best["lat"], "lon": best["lon"]}
+        picked[name] = {"osm_id": best["osm_id"], "place": best["place"], "candidates": len(candidates)}
+
+    positions["meta"] = {"source": "osm-geofabrik", "map_date": geodata.places_meta().get("map_date"),
+                         "picked": picked}
     return req
