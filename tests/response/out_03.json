@@ -1,0 +1,51 @@
+{
+  "id": "req-resp-03",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_PLACE",
+    "step": 7,
+    "message": "Place 'Lyon' not found in Benin referential.",
+    "details": {
+      "place": "Lyon"
+    }
+  },
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je veux aller de Cotonou à Lyon."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je veux aller de Cotonou à Lyon.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I want to go from Cotonou to Lyon.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Lyon",
+    "via": []
+  },
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": null,
+    "via": []
+  },
+  "trace": [],
+  "answer": {
+    "text_en": "I do not know the city \"Lyon\" in Benin. Please check the name."
+  }
+}

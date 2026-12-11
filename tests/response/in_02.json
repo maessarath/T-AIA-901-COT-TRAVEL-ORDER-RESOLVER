@@ -1,0 +1,59 @@
+{
+  "id": "req-resp-02",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Cotonou à Calavi."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Cotonou à Calavi.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Cotonou to Calavi.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Abomey-Calavi",
+    "via": []
+  },
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Abomey-Calavi",
+    "via": []
+  },
+  "positions": {
+    "Cotonou": {
+      "lat": 6.3654,
+      "lon": 2.4183
+    },
+    "Abomey-Calavi": {
+      "lat": 6.4485,
+      "lon": 2.3557
+    }
+  },
+  "route": {
+    "path": [
+      "Cotonou",
+      "Abomey-Calavi"
+    ],
+    "distance_km": 18,
+    "algorithm": "dijkstra"
+  },
+  "trace": []
+}

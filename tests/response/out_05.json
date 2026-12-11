@@ -1,0 +1,58 @@
+{
+  "id": "req-resp-05",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "NO_PATH",
+    "step": 10,
+    "message": "No path between Cotonou and Malanville."
+  },
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "How can I get to Malanville from Cotonou?"
+  },
+  "language": {
+    "code": "eng",
+    "name": "Anglais",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "How can I get to Malanville from Cotonou?",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "How can I get to Malanville from Cotonou?",
+    "skipped": true
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Malanville",
+    "via": []
+  },
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Malanville",
+    "via": []
+  },
+  "positions": {
+    "Cotonou": {
+      "lat": 6.3654,
+      "lon": 2.4183
+    },
+    "Malanville": {
+      "lat": 11.8619,
+      "lon": 3.3862
+    }
+  },
+  "trace": [],
+  "answer": {
+    "text_en": "I could not find a route between these two cities."
+  }
+}
