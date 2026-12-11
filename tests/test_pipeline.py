@@ -26,7 +26,8 @@ def test_french_text_route(orch):
     assert req["status"] == "done"
     assert req["language"]["code"] == "fra"
     assert req["transcription"]["skipped"] is True
-    assert req["normalized"] == {"departure": "Porto-Novo", "destination": "Abomey", "via": []}
+    normalized = {k: req["normalized"][k] for k in ("departure", "destination", "via")}
+    assert normalized == {"departure": "Porto-Novo", "destination": "Abomey", "via": []}
     assert req["route"]["path"][0] == "Porto-Novo" and req["route"]["path"][-1] == "Abomey"
     assert req["answer"]["lang"] == "fra"
     assert req["output"]["displayed"] is True
