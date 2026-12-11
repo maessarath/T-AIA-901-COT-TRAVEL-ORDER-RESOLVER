@@ -1,0 +1,26 @@
+# Inference settings used by the pipeline (step 12).
+# Each language maps to a model, given by exactly one of:
+#   path   = folder inside pipeline/speech (our fine-tuned weights, not versioned)
+#   hub_id = Hugging Face model id (downloaded on first use)
+# Sampling: noise_scale and noise_scale_duration control the randomness of VITS, seed makes it reproducible.
+
+[models.fon]
+path = "artifacts/vits-fon-s082"        # our VITS fine-tuned on the JML_S082 voice (produced by notebooks/03)
+noise_scale = 0.667                     # to be replaced by the value selected on the validation set
+noise_scale_duration = 0.8
+speaking_rate = 1.0
+seed = 0
+
+[models.fra]
+hub_id = "facebook/mms-tts-fra"         # base model: no French fine-tuning in this project
+noise_scale = 0.667
+noise_scale_duration = 0.8
+speaking_rate = 1.0
+seed = 0
+
+[models.eng]
+hub_id = "facebook/mms-tts-eng"         # base model: no English fine-tuning in this project
+noise_scale = 0.667
+noise_scale_duration = 0.8
+speaking_rate = 1.0
+seed = 0

@@ -1,0 +1,12 @@
+# Inference (pipeline step 12)
+torch
+transformers==4.46.3
+numpy
+scipy          # resampling to 16 kHz (audio/wav.py)
+num2words      # numbers as words for fra and eng (text/number_words.py)
+
+# Training and evaluation (notebooks, Colab GPU)
+datasets==2.21.0
+accelerate
+librosa
+jiwer

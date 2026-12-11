@@ -1,0 +1,36 @@
+# Experiment: VITS (MMS-TTS fon) fine-tuned on the JML_S082 voice, text encoder frozen.
+# Same values as notebooks/03_vits_finetune_frozen_text_encoder.ipynb.
+
+[data]
+dataset = "JaimeMaLangue/JML-fon-speech-v1"
+speaker = "JML_S082"
+min_duration_s = 1.0
+max_duration_s = 12.0
+max_chars = 200
+n_test = 30                # same test sentences as the SpeechT5 experiment (seed 0)
+n_val = 30                 # taken from train, used for checkpoint and noise selection
+seed = 0
+asr_filter_max_cer = 0.3   # drop training sentences whose real audio is badly recognized by the ASR
+
+[model]
+base = "facebook/mms-tts-fon"
+freeze = ["text_encoder"]
+
+[training]
+max_steps = 1500
+batch_size = 16
+learning_rate = 2e-5
+adam_betas = [0.8, 0.99]
+save_steps = 250
+fp16 = true
+
+[training.loss_weights]
+mel = 35
+kl = 1.5
+duration = 1
+generator = 1
+feature_matching = 1
+discriminator = 3
+
+[evaluation]
+asr_model = "facebook/mms-1b-all"
