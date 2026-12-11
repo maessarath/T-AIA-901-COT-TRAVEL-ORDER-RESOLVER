@@ -14,6 +14,8 @@ ERROR_EN: dict[str, str] = {
     ErrorCode.NOT_TRIP: "I did not understand a trip request. Tell me where you leave from and where you want to go.",
     ErrorCode.MISSING_PLACE: "I am missing your departure or destination city.",
     ErrorCode.UNKNOWN_PLACE: "I do not know the city \"{place}\" in Benin. Please check the name.",
+    # Une phrase par lieu douteux : {choices} = « Abomey or Abomey-Calavi ».
+    ErrorCode.AMBIGUOUS_PLACE: "I am not sure about \"{place}\". Did you mean {choices}?",
     ErrorCode.NO_PATH: "I could not find a route between these two cities.",
     ErrorCode.INTERNAL_ERROR: "An error occurred. Please try again.",
 }
@@ -55,7 +57,17 @@ def route_message(path: list[str], km: float) -> str:
 
 def error_message(code: str, details: dict | None = None) -> str:
     template = ERROR_EN.get(ErrorCode(code), ERROR_EN[ErrorCode.INTERNAL_ERROR])
+    if ErrorCode(code) is ErrorCode.AMBIGUOUS_PLACE:
+        ambiguities = (details or {}).get("ambiguities") or [{"raw": "?", "candidates": []}]
+        return " ".join(template.format(place=a["raw"], choices=_or_list(a["candidates"])) for a in ambiguities)
     return template.format_map({"place": "?", **(details or {})})
+
+
+def _or_list(items: list[str]) -> str:
+    """["A"] -> "A" ; ["A", "B", "C"] -> "A, B or C"."""
+    if len(items) < 2:
+        return items[0] if items else "?"
+    return f"{', '.join(items[:-1])} or {items[-1]}"
 
 
 def fixed_message(code: str, lang_code: str | None = None) -> str:
