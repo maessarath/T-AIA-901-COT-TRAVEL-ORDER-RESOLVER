@@ -9,3 +9,6 @@ sounddevice>=0.4
 # transformers
 # librosa
 # soundfile
+
+# Extraction de la carte OSM (étape 8, geodata)
+osmium>=4.0

@@ -52,3 +52,39 @@ def test_write_is_sorted_and_stable(tmp_path):
     write_places(rows, a)
     write_places(list(reversed(rows)), b)
     assert a.read_bytes() == b.read_bytes()
+
+
+MINI_OSM = """<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="test">
+  <node id="10" version="1" lat="6.3654" lon="2.4183">
+    <tag k="name" v="Cotonou"/><tag k="place" v="city"/>
+  </node>
+  <node id="20" version="1" lat="7.1" lon="2.1">
+    <tag k="name" v="Ahouanmè"/><tag k="place" v="village"/>
+  </node>
+  <node id="30" version="1" lat="6.5" lon="2.5">
+    <tag k="name" v="Pharmacie du Port"/><tag k="amenity" v="pharmacy"/>
+  </node>
+</osm>
+"""
+
+
+def test_extract_from_small_osm_file(tmp_path):
+    import json
+
+    import pytest
+    pytest.importorskip("osmium")
+    from pipeline.geodata.extract import build
+
+    pbf = tmp_path / "mini.osm"
+    pbf.write_text(MINI_OSM, encoding="utf-8")
+    out, meta = tmp_path / "places.csv", tmp_path / "meta.json"
+
+    assert build(pbf=pbf, out=out, meta=meta) == 2
+    table = read_places(out)
+    assert set(table) == {"Cotonou", "Ahouanmè"}
+    assert table["Cotonou"][0]["lat"] == 6.3654
+    info = json.loads(meta.read_text(encoding="utf-8"))
+    assert info["count"] == 2
+    assert len(info["md5"]) == 32
+    assert len(info["map_date"]) == 10
