@@ -18,6 +18,8 @@ Génération du jeu (graine fixe, donc reproductible), à partir des lieux recon
                  (« Akpakpa » au niveau commune), tels quels et avec 1 faute
     hors_benin   villes hors du Bénin, tels quels et avec 1 faute           attendu : aucun lieu
                  CONTRÔLE : affiché, mais exclu du calibrage (la v1 ne traite que le Bénin)
+    refusé       toutes les variantes ci-dessus d'un lieu d'un niveau       attendu : aucun lieu
+                 refusé (départements, par défaut) : ni le lieu, ni une commune proche (« Coufo » -> Toffo)
 
 Exclusions, toutes deux mesurées par les tests unitaires plutôt que par le jeu :
     - les noms homonymes (« ZONGO », 11 quartiers) : la bonne réponse est une question, pas un lieu ;
@@ -42,6 +44,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 
+import pipeline.normalization as normalization
 from pipeline import referential
 from pipeline.normalization import matcher, places
 
@@ -80,14 +83,15 @@ class Example:
 
 
 # ---------------------------------------------------------------------- génération
-def generate(level: str, seed: int = SEED) -> list[Example]:
+def generate(level: str, accept_departments: bool = False, seed: int = SEED) -> list[Example]:
     rng = random.Random(seed)
-    index = matcher.default_index(level)
+    index = matcher.default_index(level, accept_departments)
     reachable = _reachable_places(index)
     word_owners = Counter(w for _, w in {(f.name, w) for f in index.forms for w in f.words})  # lieux par mot
     examples: list[Example] = []
     for forms in _sample(reachable, level, rng):
         label, place_id = forms[0].name, forms[0].place_id
+        refused = forms[0].level in index.refused
         for form in forms:
             text = form.text
             variants = [(raw, "forme") for raw in sorted(_surface(text))]
@@ -103,7 +107,10 @@ def generate(level: str, seed: int = SEED) -> list[Example]:
             for raw, category in variants:
                 if _names_another_place(raw, label, index):
                     continue
-                examples.append(Example(raw, label, category, place_id))
+                if refused:
+                    examples.append(Example(raw, None, "refusé", place_id))
+                else:
+                    examples.append(Example(raw, label, category, place_id))
 
     finer = [p for p in places.load("quartier") if p.rank > places.LEVELS.index(level)
              and referential.key(p.name) not in index.by_key]
@@ -121,7 +128,7 @@ def split(examples: list[Example], seed: int = SEED) -> tuple[list[Example], lis
     """Calibrage / test, par groupe (lieu d'origine), catégorie par catégorie de réponse attendue."""
     test_groups: set[str] = set()
     rng = random.Random(seed)
-    kinds = ("positive", "hors_niveau", CONTROL)
+    kinds = ("positive", "hors_niveau", "refusé", CONTROL)
     for kind in kinds:
         groups = sorted({e.group for e in examples if _kind(e) == kind})
         rng.shuffle(groups)
@@ -280,7 +287,7 @@ def calibrate(examples: list[Example], index: matcher.Index) -> dict:
     def run(high, low, margin, disambiguation):
         total = Scores()
         for e, early, scored in prepared:
-            m = early or matcher.decide(e.raw, scored, high, low, margin)
+            m = early or matcher.decide(e.raw, scored, high, low, margin, index.refused)
             total.add(outcome(m, e.expected, disambiguation))
         return total
 
@@ -364,7 +371,7 @@ def summary(examples: list[Example], index: matcher.Index, thresholds: dict) -> 
     finally:
         matcher.TRANSPOSITIONS = saved
     start = time.perf_counter()
-    matcher.build_index(places.load(index.level), index.level)
+    matcher.build_index(places.load(index.level), index.level, index.refused)
     build_ms = (time.perf_counter() - start) * 1000
     print(f"\n\\* désambiguïsation activée. Index de {len(index.forms)} noms, construit une fois, "
           f"en {build_ms:.0f} ms (lecture du fichier comprise).")
@@ -380,15 +387,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--level", choices=places.LEVELS,
                         default=places.level_from_env(os.environ.get("TOR_PLACE_LEVEL")),
                         help="niveau le plus fin reconnu (défaut : TOR_PLACE_LEVEL, sinon commune)")
+    parser.add_argument("--accept-departments", action="store_true",
+                        default=normalization.flag_from_env(os.environ.get("TOR_ACCEPT_DEPARTMENTS")),
+                        help="accepter les départements (défaut : TOR_ACCEPT_DEPARTMENTS, sinon refusés)")
     parser.add_argument("--calibrate", action="store_true", help="choisir les seuils sur la partie calibrage")
     parser.add_argument("--dump", metavar="FICHIER", help="écrire le jeu généré en CSV")
     parser.add_argument("--errors", action="store_true", help="lister les erreurs de la partie test")
     args = parser.parse_args(argv)
 
-    index = matcher.default_index(args.level)
-    examples = generate(args.level)
+    index = matcher.default_index(args.level, args.accept_departments)
+    examples = generate(args.level, args.accept_departments)
     calib, test = split(examples)
-    print(f"Niveau {args.level} · jeu : {len(examples)} exemples · calibrage {len(calib)} · test {len(test)} "
+    departments = "acceptés" if args.accept_departments else "refusés"
+    print(f"Niveau {args.level}, départements {departments} · jeu : {len(examples)} exemples · calibrage {len(calib)} · test {len(test)} "
           f"(graine {SEED}, séparation par lieu)")
 
     if args.dump:
