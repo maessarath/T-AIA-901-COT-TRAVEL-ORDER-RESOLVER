@@ -1,0 +1,31 @@
+audio,sentence,speaker,departure,destination
+spk01_001.wav,Je veux aller de Cotonou à Parakou demain matin.,spk01,Cotonou,Parakou
+spk01_002.wav,Je voudrais un billet de Porto-Novo pour Cotonou ce soir.,spk01,Porto-Novo,Cotonou
+spk01_003.wav,Comment aller d'Abomey-Calavi à Ouidah ?,spk01,Abomey-Calavi,Ouidah
+spk01_004.wav,Je pars d'Abomey pour Bohicon samedi.,spk01,Abomey,Bohicon
+spk01_005.wav,"Je dois être à Natitingou lundi, je pars de Djougou.",spk01,Djougou,Natitingou
+spk01_006.wav,Y a-t-il un bus de Lokossa vers Allada ce matin ?,spk01,Lokossa,Allada
+spk01_007.wav,"Réserve-moi une place de Kandi à Malanville, s'il te plaît.",spk01,Kandi,Malanville
+spk01_008.wav,Je voudrais rejoindre Savè en partant de Dassa-Zoumè.,spk01,Dassa-Zoumè,Savè
+spk01_009.wav,"Un aller simple de Pobè à Kétou, s'il vous plaît.",spk01,Pobè,Kétou
+spk01_010.wav,Je veux quitter Parakou pour Cotonou le 24 décembre.,spk01,Parakou,Cotonou
+spk01_011.wav,Quel est le trajet le plus rapide de Bohicon à Porto-Novo ?,spk01,Bohicon,Porto-Novo
+spk01_012.wav,Mon frère part de Ouidah et va à Lokossa vendredi.,spk01,Ouidah,Lokossa
+spk01_013.wav,Je cherche un car de Malanville à Kandi pour demain.,spk01,Malanville,Kandi
+spk01_014.wav,Je vais d'Allada à Abomey-Calavi cet après-midi.,spk01,Allada,Abomey-Calavi
+spk01_015.wav,Il me faut un billet de Kétou à Pobè pour la semaine prochaine.,spk01,Kétou,Pobè
+spk01_016.wav,Je pars de Dassa-Zoumè et je descends à Abomey.,spk01,Dassa-Zoumè,Abomey
+spk01_017.wav,Peux-tu me trouver un trajet de Savè à Djougou ?,spk01,Savè,Djougou
+spk01_018.wav,Je veux aller à Natitingou depuis Parakou.,spk01,Parakou,Natitingou
+spk01_019.wav,"Mon père arrive de Porto-Novo, il va à Ouidah.",spk01,Porto-Novo,Ouidah
+spk01_020.wav,"De Cotonou à Abomey-Calavi, combien de temps faut-il ?",spk01,Cotonou,Abomey-Calavi
+spk01_021.wav,Je rentre de Djougou à Natitingou ce soir.,spk01,Djougou,Natitingou
+spk01_022.wav,"Un aller-retour d'Abomey à Bohicon, s'il vous plaît.",spk01,Abomey,Bohicon
+spk01_023.wav,Je voudrais partir de Lokossa pour aller à Dassa-Zoumè.,spk01,Lokossa,Dassa-Zoumè
+spk01_024.wav,Je suis à Kandi et je veux aller à Savè.,spk01,Kandi,Savè
+spk01_025.wav,Je veux aller à Allada.,spk01,,Allada
+spk01_026.wav,Je veux réserver un billet pour demain matin.,spk01,,
+spk01_027.wav,"Quel est le prochain départ, s'il vous plaît ?",spk01,,
+spk01_028.wav,Je veux aller au marché de Dantokpa.,spk01,,
+spk01_029.wav,Je pars de Godomey pour aller à Ganhi.,spk01,,
+spk01_030.wav,"Merci, ce sera tout pour aujourd'hui.",spk01,,

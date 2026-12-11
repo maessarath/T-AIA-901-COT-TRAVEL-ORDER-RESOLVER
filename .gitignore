@@ -11,6 +11,9 @@ env/
 data/tmp/
 data/out/
 
+# Voix enregistrées (données personnelles) : jamais dans le dépôt
+data/fr_bj_voyage/audio/
+
 # Modèles et caches téléchargés
 models/
 .cache/
