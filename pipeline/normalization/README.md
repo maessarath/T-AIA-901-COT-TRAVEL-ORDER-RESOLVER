@@ -20,9 +20,18 @@ Ramène chaque lieu extrait à l'étape 6 au **nom officiel** du référentiel d
 | `arrondissement` | 546 | [leplutonien/decoupage_territorial_benin](https://github.com/leplutonien/decoupage_territorial_benin) (2017, GPL-3.0, **non officiel**) |
 | `quartier` | 5 303 | idem (quartiers de ville et villages) |
 
-`TOR_PLACE_LEVEL` (`departement`, `commune`, `arrondissement`, `quartier` ; **`commune` par défaut**) fixe le niveau
-le plus fin reconnu. Les niveaux plus larges restent reconnus : au niveau `commune`, « Zou » renvoie le département
-`Zou` et « Akpakpa » (quartier) est inconnu. Une valeur inconnue arrête le programme au démarrage.
+| Réglage | Valeurs | Défaut | Effet |
+|---|---|---|---|
+| `TOR_PLACE_LEVEL` | `departement`, `commune`, `arrondissement`, `quartier` | **`commune`** | niveau le plus fin reconnu ; les niveaux plus larges restent reconnus. Une valeur inconnue arrête le programme au démarrage |
+| `TOR_ACCEPT_DEPARTMENTS` | `1`, `true`, `yes`, `on` | **désactivé** | un département est accepté comme lieu. Par défaut, il est reconnu mais **refusé** (`UNKNOWN_PLACE`) |
+| `TOR_DISAMBIGUATION` | idem | désactivé | un doute donne une question (`AMBIGUOUS_PLACE`) au lieu d'un rejet |
+
+**Réglage par défaut : les communes seules.** « Cotonou » donne `Cotonou` ; « Zou » donne `UNKNOWN_PLACE`
+(*Place 'Zou' is a departement (Zou), not accepted as a place*) ; « Akpakpa » (quartier) est inconnu.
+
+Un département refusé reste dans l'index : il est reconnu, puis refusé (`meta.refused`). Sans cela, une faute sur
+un nom de département serait corrigée en une commune sans rapport : « Coufo » donnerait Toffo (0,67) au lieu
+d'être reconnu comme le département Couffo (0,83). Un lieu refusé n'est jamais proposé dans une question.
 
 - **Même nom à plusieurs niveaux** : le niveau le plus large l'emporte. « Lokossa » est la commune, pas l'un des
   7 quartiers de ce nom. La règle vaut pour les trois étapes de la chaîne.
@@ -72,8 +81,8 @@ Avec la désambiguïsation activée, elle demande à l'utilisateur de choisir (v
 |---|---|---|
 | D1 · `homonym` | la clé exacte désigne plusieurs lieux du même niveau | « Zongo » au niveau quartier |
 | D2 · `partial` | le terme est inclus dans plusieurs noms | « Avotrou » : 3 quartiers de Cotonou |
-| D3 · `close_typos` | 1ᵉʳ candidat ≥ `high`, mais à moins de `margin` du 2ᵉ | « Bogou » : Borgou ou Bonou |
-| D4 · `uncertain` | candidat(s) entre `low` et `high` | aucun au niveau commune, où `low` = `high` |
+| D3 · `close_typos` | 1ᵉʳ candidat ≥ `high`, mais à moins de `margin` du 2ᵉ (ex æquo si `margin` = 0) | « Kéou » : Kérou ou Kétou |
+| D4 · `uncertain` | candidat(s) entre `low` et `high` | rare au niveau commune (zone 0,60–0,65) |
 
 Une correspondance exacte unique gagne toujours : « Abomey » donne `Abomey`, sans question sur Abomey-Calavi.
 Si un lieu est inconnu et un autre douteux, l'erreur porte sur le lieu inconnu.
@@ -97,16 +106,16 @@ Paramètre activé, un cas D1 à D4 donne `AMBIGUOUS_PLACE` au lieu de `UNKNOWN_
 contient ce qui a pu être résolu ; les lieux douteux valent `null`.
 
 ```json
-"error": {"code": "AMBIGUOUS_PLACE", "step": 7, "message": "Place 'Bogou' is ambiguous (close_typos): Borgou, Bonou.",
-          "details": {"place": "Bogou",
-                      "ambiguities": [{"field": "destination", "raw": "Bogou", "candidates": ["Borgou", "Bonou"]}]}}
+"error": {"code": "AMBIGUOUS_PLACE", "step": 7, "message": "Place 'Kéou' is ambiguous (close_typos): Kérou, Kétou.",
+          "details": {"place": "Kéou",
+                      "ambiguities": [{"field": "destination", "raw": "Kéou", "candidates": ["Kérou", "Kétou"]}]}}
 ```
 
 `field` vaut `departure`, `destination` ou `via[i]` ; trois candidats au plus. Le message affiché vient de
-`messages.py` : *I am not sure about "Bogou". Did you mean Borgou or Bonou?*
+`messages.py` : *I am not sure about "Kéou". Did you mean Kérou or Kétou?*
 
 **Reprise** : `resolve(req, choices)` applique le choix de l'utilisateur, par exemple
-`{"destination": "Borgou"}`. Chaque lieu douteux doit recevoir un choix pris parmi ses candidats ; sinon l'erreur
+`{"destination": "Kétou"}`. Chaque lieu douteux doit recevoir un choix pris parmi ses candidats ; sinon l'erreur
 reste en place. Si tout est valide, `normalized` est complété, `meta.method` vaut `user`, `status` revient à
 `running` et `error` à `null`, comme après un choix de langue (`LANG_UNCERTAIN`). Sans réponse de l'utilisateur
 (tests, entrée fichier), l'erreur reste et la phase D affiche la question.
@@ -133,15 +142,15 @@ Un filtre sur la première lettre aurait été plus rapide, mais il aurait écar
 "meta": {
   "departure":   {"raw": "Parakuo", "method": "fuzzy", "score": 0.8571, "form": "Parakou",
                   "level": "commune", "id": "BEN.004.005"},
-  "destination": {"raw": "Bogou", "method": "fuzzy", "score": 0.8333, "ambiguity": "close_typos",
-                  "candidates": ["Borgou", "Bonou"]},
+  "destination": {"raw": "Kéou", "method": "fuzzy", "score": 0.8, "ambiguity": "close_typos",
+                  "candidates": ["Kérou", "Kétou"]},
   "via": []
 }
 ```
 
 `method` : `exact`, `alias`, `partial`, `fuzzy` ou `none`. `score` : 1 pour une correspondance exacte, part des
 mots du nom couverts pour une correspondance partielle, similarité pour une correspondance approchée.
-`level` et `id` : niveau et code du lieu retenu.
+`level` et `id` : niveau et code du lieu retenu. `refused` : présent (`true`) si le lieu est reconnu mais refusé.
 Aucun autre module ne doit dépendre de `meta`.
 
 ## Seuils
@@ -152,7 +161,7 @@ hasard sur un autre lieu.
 | Niveau | `high` | `low` | `margin` | Noms dans l'index |
 |---|---|---|---|---|
 | `departement` | 0,60 | 0,60 | 0,20 | 12 |
-| **`commune` (défaut)** | **0,60** | **0,60** | **0,15** | 89 |
+| **`commune` (défaut)** | **0,65** | **0,60** | **0,00** | 89 |
 | `arrondissement` | 0,70 | 0,65 | 0,15 | 582 |
 | `quartier` | 0,80 | 0,50 | 0,10 | 5 529 |
 
@@ -167,7 +176,8 @@ Choisis par recherche sur grille, sur la **partie calibrage** seulement
    demande seulement de reformuler. Grille : `high` de 0,55 à 0,95.
 2. `low` : plus de questions utiles (le bon lieu est proposé) que de questions inutiles.
 
-Les villes hors Bénin sont **exclues du calibrage** (la v1 ne traite que le Bénin) mais restent mesurées comme
+Les seuils du niveau commune sont calibrés avec le réglage par défaut (départements refusés) ; ceux des autres
+niveaux, avec les départements acceptés. Les villes hors Bénin sont **exclues du calibrage** (la v1 ne traite que le Bénin) mais restent mesurées comme
 contrôle.
 
 ## Évaluation
@@ -181,8 +191,8 @@ python -m pipeline.normalization.evaluate --dump jeu.csv
 **Jeu**, généré avec une graine fixe à partir des lieux du niveau choisi : variantes de casse, d'accents et de
 tirets ; nom collé (« PortoNovo ») ; 1 et 2 fautes au hasard (suppression, insertion, remplacement, échange) ;
 variantes d'orthographe (c/k, ou/w, dj/j…) ; mot propre à un seul lieu (« Calavi »). Lieux à rejeter : 100 noms
-d'un niveau plus fin (`hors_niveau`, « Akpakpa » au niveau commune) et 28 villes hors Bénin (contrôle), tels
-quels et avec une faute. Aux niveaux arrondissement et quartier, 60 lieux sont tirés par niveau.
+d'un niveau plus fin (`hors_niveau`, « Akpakpa » au niveau commune), toutes les variantes des lieux d'un niveau
+refusé (`refusé` : les départements, par défaut) et 28 villes hors Bénin (contrôle), tels quels et avec une faute. Aux niveaux arrondissement et quartier, 60 lieux sont tirés par niveau.
 
 Exclus du jeu, et couverts par les tests unitaires : les noms homonymes (la bonne réponse est une question) et
 les variantes qui tombent exactement sur le nom d'un autre lieu (indiscernables par construction).
@@ -198,21 +208,28 @@ Résultats, désambiguïsation désactivée, périmètre Bénin (contrôle exclu
 | Niveau | Exemples (calibrage / test) | Exactitude calibrage | Exactitude test | Fausses corrections test | Latence moyenne / p95 | Contrôle hors Bénin : fausses corrections |
 |---|---|---|---|---|---|---|
 | `departement` | 284 / 142 | 97,8 % | 94,8 % | 3,5 % | 0,5 / 0,7 ms | 0 % |
-| **`commune`** | 1 024 / 466 | 95,0 % | **92,3 %** | 1,6 % | 2,5 / 4,9 ms | 11,1 % |
+| **`commune`, départements refusés (défaut)** | 984 / 506 | 94,9 % | **95,6 %** | 0,6 % | 7 / 16 ms\* | 3,7 % |
+| `commune`, départements acceptés | 1 024 / 466 | 95,0 % | 92,3 % | 1,6 % | 2,5 / 4,9 ms | 11,1 % |
 | `arrondissement` | 1 279 / 648 | 76,0 % | 71,2 % | 0,8 % | 14 / 24 ms | 7,4 % |
 | `quartier` | 1 626 / 795 | 68,1 % | 66,8 % | 1,0 % | 178 / 338 ms | 22,2 % |
 
-Niveau commune, partie test :
+\* mesure faite sur une machine ralentie (environ 4 fois) : à code égal, les autres lignes ont été mesurées
+dans de meilleures conditions. Les latences ne se comparent qu'à l'intérieur d'une même ligne.
 
-| Variante | Exactitude | Fausses corrections | Rejets | Latence moyenne | p95 |
+Réglage par défaut (niveau commune, départements refusés), partie test :
+
+| Variante | Exactitude | Fausses corrections | Rejets | Questions\*\* | Questions utiles\*\* |
 |---|---|---|---|---|---|
-| Sans correction approchée (avant) | 40,8 % | 0,0 % | 74,3 % | 126 µs | 233 µs |
-| Levenshtein | 89,7 % | 1,4 % | 22,6 % | 2,1 ms | 4,0 ms |
-| **Damerau (OSA), retenue** | **92,3 %** | 1,6 % | 19,6 % | 2,5 ms | 4,9 ms |
+| Sans correction approchée (avant) | 49,3 % | 0,0 % | 74,7 % | 0,0 % | — |
+| Levenshtein | 93,1 % | 0,4 % | 30,1 % | 4,8 % | 91 % |
+| **Damerau (OSA), retenue** | **95,6 %** | 0,6 % | 27,1 % | 3,5 % | 88 % |
 
-Au niveau commune, les fausses corrections du test viennent toutes de noms de quartier proches d'une commune
-(« Yarakou » → Parakou, « Lokogba » → Lokossa, « Pehunco I » → Péhunco). Les fautes simples et les formes
-propres sont résolues à 96–100 % ; deux fautes sur un nom court (« Zè », « Mono ») finissent en rejet.
+\*\* désambiguïsation activée. Les fausses corrections ne changent pas avec ce paramètre : une question
+remplace un rejet, jamais une correction automatique.
+
+Les fausses corrections du test viennent toutes de noms d'arrondissement ou de quartier proches d'une commune
+(« Pehunco I » → Péhunco, « Lokogba » → Lokossa). Les départements refusés le sont à 100 %, sans jamais
+devenir une commune proche. Formes propres et fautes simples : 99–100 % ; deux fautes : 86 %.
 
 **Complexité** par lieu : correspondance exacte en O(L) (table de hachage), partielle en O(F), approchée en
 O(F × L²) au pire, avec F le nombre de noms de l'index et L la longueur d'un nom. Le coût suit F : de 0,5 ms
@@ -236,15 +253,15 @@ O(F × L²) au pire, avec F le nombre de noms de l'index et L la longueur d'un n
 | Paire | Cas |
 |---|---|
 | 01 | correspondance exacte (minuscules) |
-| 02 | faute corrigée (« Kotonou ») et département (« Ouémé », niveau `departement` dans `meta`) |
+| 02 | faute corrigée (« Kotonou ») et département refusé (« Ouémé ») → `UNKNOWN_PLACE` |
 | 03 | casse, tiret absent, étape `via` |
 | 04 | partielle (« Porto ») et exacte unique (« Abomey ») |
 | 05 | fautes corrigées (« Parakuo », « Natitingu ») |
 | 06 | `UNKNOWN_PLACE` : « Lyon » |
-| 07 | D3 « Bogou » (Borgou ou Bonou) → `UNKNOWN_PLACE`, candidats dans `meta` |
-| 08 | D3 « Ouese » (Ouessè, Ouémé ou Ouaké) → `UNKNOWN_PLACE` |
-| 09 | D3 « Bogou », désambiguïsation activée → `AMBIGUOUS_PLACE` |
-| 10 | D3 « Ouese », désambiguïsation activée → `AMBIGUOUS_PLACE` |
+| 07 | D3 « Kéou » (Kérou ou Kétou) → `UNKNOWN_PLACE`, candidats dans `meta` |
+| 08 | D3 « Copè » (Comè ou Covè) → `UNKNOWN_PLACE` |
+| 09 | D3 « Kéou », désambiguïsation activée → `AMBIGUOUS_PLACE` |
+| 10 | D3 « Copè », désambiguïsation activée → `AMBIGUOUS_PLACE` |
 
-Les paires sont produites au niveau `commune`. Les paires 09 et 10 se rejouent avec `TOR_DISAMBIGUATION=1`.
+Les paires sont produites avec le réglage par défaut (niveau `commune`, départements refusés). Les paires 09 et 10 se rejouent avec `TOR_DISAMBIGUATION=1`.
 `python -m pytest tests/test_normalization.py` rejoue toutes les paires avec le bon réglage.
