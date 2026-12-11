@@ -5,9 +5,12 @@ Lit : ``places``.
 plus ``meta`` (forme reconnue, méthode, score, niveau, identifiant et candidats de chaque lieu).
 Erreurs : UNKNOWN_PLACE ; AMBIGUOUS_PLACE si la désambiguïsation est activée.
 
-Référentiel : data/places_benin.csv (places.py). TOR_PLACE_LEVEL fixe le niveau le plus fin reconnu
-(departement, commune, arrondissement, quartier ; commune par défaut). Les niveaux plus larges restent
-reconnus : au niveau commune, « Zou » renvoie le département Zou.
+Référentiel : data/places_benin.csv (places.py). Réglages, lus une fois à l'import :
+    TOR_PLACE_LEVEL          niveau le plus fin reconnu : departement, commune (défaut), arrondissement, quartier.
+                             Les niveaux plus larges restent reconnus.
+    TOR_ACCEPT_DEPARTMENTS   1 : un département est accepté comme lieu (« Zou » -> Zou). Par défaut, il est
+                             reconnu mais refusé : UNKNOWN_PLACE.
+    TOR_DISAMBIGUATION       1 : un doute donne AMBIGUOUS_PLACE (question) au lieu de UNKNOWN_PLACE.
 
 Chaîne de correspondance : exacte, partielle, puis approchée (voir matcher.py et README.md).
 Un lieu douteux n'est jamais deviné :
@@ -29,9 +32,11 @@ def flag_from_env(value: str | None) -> bool:
     return (value or "").strip().lower() in {"1", "true", "yes", "on"}
 
 
-# Lus une seule fois, à l'import. Désambiguïsation désactivée et niveau commune par défaut.
+# Lus une seule fois, à l'import. Par défaut : les communes seules (niveau commune, départements refusés),
+# sans désambiguïsation.
 DISAMBIGUATION_ENABLED: bool = flag_from_env(os.environ.get("TOR_DISAMBIGUATION"))
 PLACE_LEVEL: str = places.level_from_env(os.environ.get("TOR_PLACE_LEVEL"))
+ACCEPT_DEPARTMENTS: bool = flag_from_env(os.environ.get("TOR_ACCEPT_DEPARTMENTS"))
 
 
 def run(req: dict) -> dict:
@@ -39,7 +44,7 @@ def run(req: dict) -> dict:
     via_raw = places.get("via") or []
     fields = {"departure": places.get("departure"), "destination": places.get("destination"),
               **{f"via[{i}]": raw for i, raw in enumerate(via_raw)}}
-    index = matcher.default_index(PLACE_LEVEL)
+    index = matcher.default_index(PLACE_LEVEL, ACCEPT_DEPARTMENTS)
     matches = {name: matcher.match(raw, index) for name, raw in fields.items()}
 
     via = [matches[f"via[{i}]"] for i in range(len(via_raw))]
@@ -54,8 +59,11 @@ def run(req: dict) -> dict:
     # Un lieu inconnu passe avant un lieu douteux : inutile de poser une question si la demande échoue.
     unknown = [m for m in matches.values() if not m.resolved and not m.ambiguous]
     if unknown:
-        return _unknown(req, unknown[0], f"Place '{unknown[0].raw}' not found in Benin referential "
-                                                f"(level: {PLACE_LEVEL}).")
+        first = unknown[0]
+        if first.refused:
+            return _unknown(req, first, f"Place '{first.raw}' is a {first.level} ({first.form}), "
+                                        f"not accepted as a place (level: {PLACE_LEVEL}).")
+        return _unknown(req, first, f"Place '{first.raw}' not found in Benin referential (level: {PLACE_LEVEL}).")
     doubtful = {name: m for name, m in matches.items() if m.ambiguous}
     if not doubtful:
         return req
