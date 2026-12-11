@@ -56,6 +56,7 @@ class ErrorCode(str, Enum):
     NOT_TRIP = "NOT_TRIP"                  # étape 5
     MISSING_PLACE = "MISSING_PLACE"        # étape 6
     UNKNOWN_PLACE = "UNKNOWN_PLACE"        # étapes 7 et 8
+    AMBIGUOUS_PLACE = "AMBIGUOUS_PLACE"    # étape 7 (désambiguïsation activée)
     NO_PATH = "NO_PATH"                    # étape 10
     INTERNAL_ERROR = "INTERNAL_ERROR"      # toutes
 
