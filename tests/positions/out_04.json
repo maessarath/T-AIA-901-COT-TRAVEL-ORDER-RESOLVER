@@ -1,0 +1,37 @@
+{
+  "id": "req-positions-04",
+  "status": "running",
+  "error": null,
+  "trace": [],
+  "normalized": {
+    "departure": "Abomey-Calavi",
+    "destination": "Cotonou",
+    "via": []
+  },
+  "positions": {
+    "Abomey-Calavi": {
+      "lat": 6.453864,
+      "lon": 2.354245
+    },
+    "Cotonou": {
+      "lat": 6.367695,
+      "lon": 2.425251
+    },
+    "meta": {
+      "source": "osm-geofabrik",
+      "map_date": "2026-12-11",
+      "picked": {
+        "Abomey-Calavi": {
+          "osm_id": 1660451359,
+          "place": "city",
+          "candidates": 2
+        },
+        "Cotonou": {
+          "osm_id": 1776467369,
+          "place": "city",
+          "candidates": 1
+        }
+      }
+    }
+  }
+}

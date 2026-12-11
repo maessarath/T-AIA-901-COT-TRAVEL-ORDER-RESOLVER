@@ -1,0 +1,11 @@
+{
+  "id": "req-positions-05",
+  "status": "running",
+  "error": null,
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Lyon",
+    "via": []
+  }
+}

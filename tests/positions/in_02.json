@@ -1,0 +1,13 @@
+{
+  "id": "req-positions-02",
+  "status": "running",
+  "error": null,
+  "trace": [],
+  "normalized": {
+    "departure": "Porto-Novo",
+    "destination": "Abomey",
+    "via": [
+      "Bohicon"
+    ]
+  }
+}

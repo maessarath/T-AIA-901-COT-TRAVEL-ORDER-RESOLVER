@@ -1,0 +1,11 @@
+{
+  "id": "req-positions-04",
+  "status": "running",
+  "error": null,
+  "trace": [],
+  "normalized": {
+    "departure": "Abomey-Calavi",
+    "destination": "Cotonou",
+    "via": []
+  }
+}

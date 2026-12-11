@@ -1,0 +1,48 @@
+{
+  "id": "req-positions-02",
+  "status": "running",
+  "error": null,
+  "trace": [],
+  "normalized": {
+    "departure": "Porto-Novo",
+    "destination": "Abomey",
+    "via": [
+      "Bohicon"
+    ]
+  },
+  "positions": {
+    "Porto-Novo": {
+      "lat": 6.499072,
+      "lon": 2.625336
+    },
+    "Bohicon": {
+      "lat": 7.181633,
+      "lon": 2.069568
+    },
+    "Abomey": {
+      "lat": 7.182001,
+      "lon": 1.993632
+    },
+    "meta": {
+      "source": "osm-geofabrik",
+      "map_date": "2026-12-11",
+      "picked": {
+        "Porto-Novo": {
+          "osm_id": 1669842684,
+          "place": "city",
+          "candidates": 1
+        },
+        "Bohicon": {
+          "osm_id": 496262977,
+          "place": "city",
+          "candidates": 1
+        },
+        "Abomey": {
+          "osm_id": 313015845,
+          "place": "city",
+          "candidates": 1
+        }
+      }
+    }
+  }
+}

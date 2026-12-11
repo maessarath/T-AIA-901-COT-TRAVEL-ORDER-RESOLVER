@@ -1,5 +1,7 @@
 """Tests de l'étape 8 · Positions."""
+import json
 import socket
+from pathlib import Path
 
 import pytest
 
@@ -105,3 +107,14 @@ def test_no_network(table, monkeypatch):
     monkeypatch.setattr(socket, "socket", no_socket)
     req = run(request("Cotonou", "Parakou"))
     assert req["status"] == "running"
+
+
+EXAMPLES = sorted((Path(__file__).parent / "positions").glob("in_*.json"))
+
+
+@pytest.mark.parametrize("in_file", EXAMPLES, ids=lambda p: p.stem)
+def test_example_pairs(in_file):
+    geodata.places.cache_clear()
+    geodata.places_meta.cache_clear()
+    expected = json.loads(in_file.with_name(in_file.name.replace("in_", "out_")).read_text(encoding="utf-8"))
+    assert run(json.loads(in_file.read_text(encoding="utf-8"))) == expected

@@ -1,0 +1,24 @@
+{
+  "id": "req-positions-05",
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_PLACE",
+    "step": 8,
+    "message": "No position for 'Lyon'.",
+    "details": {
+      "place": "Lyon"
+    }
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Lyon",
+    "via": []
+  },
+  "positions": {
+    "Cotonou": {
+      "lat": 6.367695,
+      "lon": 2.425251
+    }
+  }
+}
