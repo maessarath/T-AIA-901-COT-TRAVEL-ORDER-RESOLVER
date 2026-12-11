@@ -33,7 +33,7 @@ FAKE_PLACES = [
 @pytest.fixture
 def fake_referential(monkeypatch):
     index = matcher.build_index(FAKE_PLACES, "quartier")
-    monkeypatch.setattr(matcher, "default_index", lambda level=None: index)
+    monkeypatch.setattr(matcher, "default_index", lambda *args, **kwargs: index)
 
 
 @pytest.fixture
@@ -106,13 +106,41 @@ def test_similarity_depends_on_length():
     ("Novo", "Porto-Novo", "partial", "commune"),
     ("Barakou", "Parakou", "fuzzy", "commune"),        # 1re lettre fausse : le filtre de longueur ne l'écarte pas
     ("PortoNovo", "Porto-Novo", "fuzzy", "commune"),
-    ("Zou", "Zou", "exact", "departement"),            # niveau plus large que commune : reconnu
-    ("Oueme", "Ouémé", "exact", "departement"),
     ("Tovikliin", "Toviklin", "fuzzy", "commune"),     # faute de la source HDX, corrigée dans le référentiel
 ])
 def test_match_resolves(raw, name, method, level):
     m = matcher.match(raw)
     assert (m.name, m.method, m.level) == (name, method, level)
+
+
+@pytest.mark.parametrize("raw, name, method", [
+    ("Zou", "Zou", "exact"),
+    ("Oueme", "Ouémé", "exact"),
+    ("Coufo", "Couffo", "fuzzy"),
+])
+def test_departments_are_refused_by_default(raw, name, method):
+    refused = matcher.match(raw)
+    assert refused.name is None and refused.refused and refused.level == "departement"
+    assert not refused.ambiguous and refused.meta()["refused"] is True
+    accepted = matcher.match(raw, matcher.default_index("commune", accept_departments=True))
+    assert (accepted.name, accepted.method, accepted.level) == (name, method, "departement")
+
+
+def test_refused_department_is_not_corrected_into_a_commune():
+    # « Coufo » : Couffo (département, 0,83) avant Toffo (commune, 0,67). Sans le département dans l'index,
+    # la faute serait corrigée en Toffo.
+    assert matcher.match("Coufo").name is None
+
+
+def test_refused_department_is_never_proposed():
+    m = matcher.decide("x", [(0.9, "Zou", _form("Zou", "departement")), (0.89, "Zè", _form("Zè", "commune"))],
+                       high=0.95, low=0.6, margin=0.0, refused=frozenset({"departement"}))
+    assert m.candidates == ["Zè"]
+
+
+def _form(name, level):
+    return matcher.Form(name.lower(), name, name, name, level, places.LEVELS.index(level), False,
+                        frozenset([name.lower()]))
 
 
 @pytest.mark.parametrize("raw", ["Lyon", "Akpakpa", "", None, "   ", "-"])  # Akpakpa : quartier
@@ -196,9 +224,9 @@ def test_unique_partial_is_accepted(fake_referential):
 
 
 def test_close_typos_are_never_guessed():  # D3
-    m = matcher.match("Bogou")
+    m = matcher.match("Kéou")
     assert m.name is None and m.ambiguity == matcher.CLOSE_TYPOS
-    assert m.candidates[:2] == ["Borgou", "Bonou"]
+    assert m.candidates == ["Kérou", "Kétou"]
 
 
 def test_uncertain_candidate_is_never_guessed(strict_commune):  # D4
@@ -208,13 +236,13 @@ def test_uncertain_candidate_is_never_guessed(strict_commune):  # D4
 
 def test_margin_counts_a_runner_up_below_the_low_threshold():
     # Le 2e candidat (0,55) est sous le seuil bas (0,60) mais à moins de la marge du 1er : on ne corrige pas.
-    scored = [(0.65, "A", None), (0.55, "B", None)]
+    scored = [(0.65, "A", _form("A", "commune")), (0.55, "B", _form("B", "commune"))]
     m = matcher.decide("x", scored, high=0.60, low=0.60, margin=0.15)
     assert m.name is None and m.ambiguity == matcher.CLOSE_TYPOS and m.candidates == ["A"]
 
 
 def test_tie_is_never_guessed():
-    scored = [(0.9, "A", "A"), (0.9, "B", "B")]
+    scored = [(0.9, "A", _form("A", "commune")), (0.9, "B", _form("B", "commune"))]
     assert matcher.decide("x", scored, high=0.7, low=0.6, margin=0.0).name is None
 
 
@@ -226,6 +254,15 @@ def test_run_writes_official_names_and_meta():
     assert (norm["departure"], norm["destination"], norm["via"]) == ("Cotonou", "Natitingou", ["Bohicon"])
     assert norm["meta"]["destination"]["method"] == "fuzzy"
     assert norm["meta"]["destination"]["level"] == "commune"
+
+
+def test_run_refuses_departments_unless_accepted(monkeypatch):
+    req = normalization.run(request("Cotonou", "Zou"))
+    assert req["error"]["code"] == "UNKNOWN_PLACE" and "departement (Zou)" in req["error"]["message"]
+    assert req["normalized"]["meta"]["destination"]["refused"] is True
+    monkeypatch.setattr(normalization, "ACCEPT_DEPARTMENTS", True)
+    req = normalization.run(request("Cotonou", "Zou"))
+    assert req["error"] is None and req["normalized"]["destination"] == "Zou"
 
 
 def test_run_reads_the_level_setting(monkeypatch):
@@ -258,6 +295,10 @@ def test_missing_places_never_raise(places):
 
 
 # ---------------------------------------------------------------------- désambiguïsation (paramètre)
+def test_defaults_are_communes_only():
+    assert normalization.PLACE_LEVEL == "commune" and normalization.ACCEPT_DEPARTMENTS is False
+
+
 def test_disambiguation_is_off_by_default():
     assert normalization.flag_from_env(None) is False
     assert normalization.flag_from_env("0") is False
@@ -282,7 +323,7 @@ def test_fake_referential_doubts(fake_referential, monkeypatch, departure, desti
     assert meta[field]["ambiguity"] == case and on["normalized"][field] is None
 
 
-@pytest.mark.parametrize("raw, case", [("Bogou", "close_typos"), ("Widah", "uncertain")])  # D3, D4
+@pytest.mark.parametrize("raw, case", [("Kéou", "close_typos"), ("Widah", "uncertain")])  # D3, D4
 def test_real_referential_doubts(disambiguation, strict_commune, raw, case):
     req = normalization.run(request("Parakou", raw))
     assert req["status"] == "error" and req["error"]["code"] == "AMBIGUOUS_PLACE"
@@ -298,41 +339,41 @@ def test_exact_match_never_asks(disambiguation):
 
 
 def test_unknown_wins_over_ambiguous(disambiguation):
-    assert normalization.run(request("Bogou", "Lyon"))["error"]["code"] == "UNKNOWN_PLACE"
+    assert normalization.run(request("Kéou", "Lyon"))["error"]["code"] == "UNKNOWN_PLACE"
 
 
 def test_every_doubtful_place_is_listed(disambiguation):
-    req = normalization.run(request("Dahomey", "Bogou", ["Ouese"]))
+    req = normalization.run(request("Kéou", "Copè", ["Coè"]))
     fields = [a["field"] for a in req["error"]["details"]["ambiguities"]]
     assert fields == ["departure", "destination", "via[0]"]
 
 
 # ---------------------------------------------------------------------- resolve()
 def test_resolve_applies_user_choice(disambiguation):
-    req = normalization.run(request("Parakou", "Ouese"))
-    req = normalization.resolve(req, {"destination": "Ouessè"})
+    req = normalization.run(request("Parakou", "Kéou"))
+    req = normalization.resolve(req, {"destination": "Kétou"})
     assert req["status"] == "running" and req["error"] is None
-    assert req["normalized"]["destination"] == "Ouessè"
+    assert req["normalized"]["destination"] == "Kétou"
     assert req["normalized"]["meta"]["destination"]["method"] == "user"
 
 
 def test_resolve_handles_via(disambiguation):
-    req = normalization.run(request("Parakou", "Cotonou", ["Ouese"]))
-    req = normalization.resolve(req, {"via[0]": "Ouessè"})
-    assert req["error"] is None and req["normalized"]["via"] == ["Ouessè"]
+    req = normalization.run(request("Parakou", "Cotonou", ["Kéou"]))
+    req = normalization.resolve(req, {"via[0]": "Kétou"})
+    assert req["error"] is None and req["normalized"]["via"] == ["Kétou"]
 
 
-@pytest.mark.parametrize("choices", [None, {}, {"destination": "Parakou"}, {"departure": "Ouessè"}])
+@pytest.mark.parametrize("choices", [None, {}, {"destination": "Parakou"}, {"departure": "Kétou"}])
 def test_resolve_keeps_error_on_invalid_choice(disambiguation, choices):
-    req = normalization.run(request("Parakou", "Ouese"))
+    req = normalization.run(request("Parakou", "Kéou"))
     req = normalization.resolve(req, choices)
     assert req["error"]["code"] == "AMBIGUOUS_PLACE" and req["normalized"]["destination"] is None
 
 
 def test_resolve_needs_a_choice_for_each_place(disambiguation):
-    req = normalization.run(request("Dahomey", "Ouese"))
-    assert normalization.resolve(req, {"destination": "Ouessè"})["error"]["code"] == "AMBIGUOUS_PLACE"
-    assert normalization.resolve(req, {"departure": "Abomey", "destination": "Ouessè"})["error"] is None
+    req = normalization.run(request("Copè", "Kéou"))
+    assert normalization.resolve(req, {"destination": "Kétou"})["error"]["code"] == "AMBIGUOUS_PLACE"
+    assert normalization.resolve(req, {"departure": "Comè", "destination": "Kétou"})["error"] is None
 
 
 def test_resolve_ignores_other_errors():
@@ -352,7 +393,7 @@ def test_ambiguous_place_message():
 
 @pytest.mark.parametrize("damage", ["no_block", "no_meta", "bad_field"])
 def test_resolve_never_raises_and_changes_nothing_on_malformed_request(disambiguation, damage):
-    req = normalization.run(request("Parakou", "Ouese"))
+    req = normalization.run(request("Parakou", "Kéou"))
     if damage == "no_block":
         del req["normalized"]
     elif damage == "no_meta":
@@ -360,5 +401,5 @@ def test_resolve_never_raises_and_changes_nothing_on_malformed_request(disambigu
     else:
         req["error"]["details"]["ambiguities"][0]["field"] = "via[x]"
     before = json.dumps(req, sort_keys=True)
-    after = normalization.resolve(req, {"destination": "Ouessè", "via[x]": "Ouessè"})
+    after = normalization.resolve(req, {"destination": "Kétou", "via[x]": "Kétou"})
     assert json.dumps(after, sort_keys=True) == before

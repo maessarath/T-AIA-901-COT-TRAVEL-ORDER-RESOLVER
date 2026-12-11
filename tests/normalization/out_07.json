@@ -5,15 +5,15 @@
   "error": {
     "code": "UNKNOWN_PLACE",
     "step": 7,
-    "message": "Place 'Bogou' not resolved without doubt (close_typos: Borgou, Bonou).",
+    "message": "Place 'Kéou' not resolved without doubt (close_typos: Kérou, Kétou).",
     "details": {
-      "place": "Bogou"
+      "place": "Kéou"
     }
   },
   "input": {
     "type": "text",
     "source": "arg",
-    "text": "Je vais de Cotonou à Bogou."
+    "text": "Je vais de Cotonou à Kéou."
   },
   "language": {
     "code": "fra",
@@ -23,11 +23,11 @@
     "method": "text"
   },
   "transcription": {
-    "text": "Je vais de Cotonou à Bogou.",
+    "text": "Je vais de Cotonou à Kéou.",
     "skipped": true
   },
   "translation_en": {
-    "text": "I am going from Cotonou to Bogou.",
+    "text": "I am going from Cotonou to Kéou.",
     "skipped": false
   },
   "intent": {
@@ -36,7 +36,7 @@
   },
   "places": {
     "departure": "Cotonou",
-    "destination": "Bogou",
+    "destination": "Kéou",
     "via": []
   },
   "trace": [],
@@ -54,13 +54,13 @@
         "id": "BEN.008.001"
       },
       "destination": {
-        "raw": "Bogou",
+        "raw": "Kéou",
         "method": "fuzzy",
-        "score": 0.8333,
+        "score": 0.8,
         "ambiguity": "close_typos",
         "candidates": [
-          "Borgou",
-          "Bonou"
+          "Kérou",
+          "Kétou"
         ]
       },
       "via": []

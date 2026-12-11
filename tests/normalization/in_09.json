@@ -6,7 +6,7 @@
   "input": {
     "type": "text",
     "source": "arg",
-    "text": "Je vais de Cotonou à Bogou."
+    "text": "Je vais de Cotonou à Kéou."
   },
   "language": {
     "code": "fra",
@@ -16,11 +16,11 @@
     "method": "text"
   },
   "transcription": {
-    "text": "Je vais de Cotonou à Bogou.",
+    "text": "Je vais de Cotonou à Kéou.",
     "skipped": true
   },
   "translation_en": {
-    "text": "I am going from Cotonou to Bogou.",
+    "text": "I am going from Cotonou to Kéou.",
     "skipped": false
   },
   "intent": {
@@ -29,7 +29,7 @@
   },
   "places": {
     "departure": "Cotonou",
-    "destination": "Bogou",
+    "destination": "Kéou",
     "via": []
   },
   "trace": []

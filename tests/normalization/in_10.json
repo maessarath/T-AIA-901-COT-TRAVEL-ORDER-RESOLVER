@@ -6,7 +6,7 @@
   "input": {
     "type": "text",
     "source": "arg",
-    "text": "Je vais de Ouese à Cotonou."
+    "text": "Je vais de Copè à Cotonou."
   },
   "language": {
     "code": "fra",
@@ -16,11 +16,11 @@
     "method": "text"
   },
   "transcription": {
-    "text": "Je vais de Ouese à Cotonou.",
+    "text": "Je vais de Copè à Cotonou.",
     "skipped": true
   },
   "translation_en": {
-    "text": "I am going from Ouese to Cotonou.",
+    "text": "I am going from Copè to Cotonou.",
     "skipped": false
   },
   "intent": {
@@ -28,7 +28,7 @@
     "score": 0.97
   },
   "places": {
-    "departure": "Ouese",
+    "departure": "Copè",
     "destination": "Cotonou",
     "via": []
   },

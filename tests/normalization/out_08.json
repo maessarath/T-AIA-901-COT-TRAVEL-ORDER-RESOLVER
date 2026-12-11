@@ -5,15 +5,15 @@
   "error": {
     "code": "UNKNOWN_PLACE",
     "step": 7,
-    "message": "Place 'Ouese' not resolved without doubt (close_typos: Ouessè, Ouémé, Ouaké).",
+    "message": "Place 'Copè' not resolved without doubt (close_typos: Comè, Covè).",
     "details": {
-      "place": "Ouese"
+      "place": "Copè"
     }
   },
   "input": {
     "type": "text",
     "source": "arg",
-    "text": "Je vais de Ouese à Cotonou."
+    "text": "Je vais de Copè à Cotonou."
   },
   "language": {
     "code": "fra",
@@ -23,11 +23,11 @@
     "method": "text"
   },
   "transcription": {
-    "text": "Je vais de Ouese à Cotonou.",
+    "text": "Je vais de Copè à Cotonou.",
     "skipped": true
   },
   "translation_en": {
-    "text": "I am going from Ouese to Cotonou.",
+    "text": "I am going from Copè to Cotonou.",
     "skipped": false
   },
   "intent": {
@@ -35,7 +35,7 @@
     "score": 0.97
   },
   "places": {
-    "departure": "Ouese",
+    "departure": "Copè",
     "destination": "Cotonou",
     "via": []
   },
@@ -46,14 +46,13 @@
     "via": [],
     "meta": {
       "departure": {
-        "raw": "Ouese",
+        "raw": "Copè",
         "method": "fuzzy",
-        "score": 0.8333,
+        "score": 0.75,
         "ambiguity": "close_typos",
         "candidates": [
-          "Ouessè",
-          "Ouémé",
-          "Ouaké"
+          "Comè",
+          "Covè"
         ]
       },
       "destination": {

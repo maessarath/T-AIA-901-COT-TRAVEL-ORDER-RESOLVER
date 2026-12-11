@@ -1,8 +1,15 @@
 {
   "id": "req-norm-02",
   "created_at": "2026-12-11T09:00:00Z",
-  "status": "running",
-  "error": null,
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_PLACE",
+    "step": 7,
+    "message": "Place 'Ouémé' is a departement (Ouémé), not accepted as a place (level: commune).",
+    "details": {
+      "place": "Ouémé"
+    }
+  },
   "input": {
     "type": "text",
     "source": "arg",
@@ -35,7 +42,7 @@
   "trace": [],
   "normalized": {
     "departure": "Cotonou",
-    "destination": "Ouémé",
+    "destination": null,
     "via": [],
     "meta": {
       "departure": {
@@ -52,7 +59,8 @@
         "score": 1.0,
         "form": "Ouémé",
         "level": "departement",
-        "id": "BEN.010"
+        "id": "BEN.010",
+        "refused": true
       },
       "via": []
     }
