@@ -14,6 +14,10 @@
 python -m pipeline.transcription < tests/transcription/in_01.json
 ```
 
+## Notebooks
+
+- `asr_fra.ipynb` : choix et évaluation de l'ASR français (whisper-small + prompt des villes), avec ses limites.
+
 ## À faire
 
 - Respecter le contrat : n'écrire que dans son propre bloc, signaler les erreurs avec `contract.fail(...)`.
