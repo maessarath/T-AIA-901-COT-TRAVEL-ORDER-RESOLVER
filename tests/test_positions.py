@@ -118,3 +118,40 @@ def test_example_pairs(in_file):
     geodata.places_meta.cache_clear()
     expected = json.loads(in_file.with_name(in_file.name.replace("in_", "out_")).read_text(encoding="utf-8"))
     assert run(json.loads(in_file.read_text(encoding="utf-8"))) == expected
+
+
+@pytest.mark.parametrize("normalized", [
+    "Cotonou",
+    {"departure": "Cotonou", "destination": "Parakou", "via": [["Bohicon"]]},
+    {"departure": 12, "destination": "Parakou", "via": []},
+], ids=["normalized-str", "via-nested-list", "name-int"])
+def test_malformed_normalized_does_not_raise(table, normalized):
+    req = run({"id": "req-test", "status": "running", "error": None, "trace": [], "normalized": normalized})
+    assert req["status"] == "error"
+    assert req["error"]["code"] == "UNKNOWN_PLACE"
+    assert req["error"]["step"] == 8
+
+
+def test_corrupt_table_is_internal_error(table):
+    table.write_text("name,name_fr,alt_names,place,lat,lon,osm_id\nCotonou,,,city,abc,2.39,1\n", encoding="utf-8")
+    geodata.places.cache_clear()
+    req = run(request("Cotonou", "Parakou"))
+    assert req["error"]["code"] == "INTERNAL_ERROR"
+    assert req["error"]["step"] == 8
+
+
+def test_corrupt_meta_is_internal_error(table, monkeypatch, tmp_path):
+    bad = tmp_path / "bad_meta.json"
+    bad.write_text("{not json", encoding="utf-8")
+    monkeypatch.setattr(geodata, "META_FILE", bad)
+    geodata.places_meta.cache_clear()
+    req = run(request("Cotonou", "Parakou"))
+    assert req["error"]["code"] == "INTERNAL_ERROR"
+
+
+def test_via_as_single_string_is_one_stop(table):
+    req = request("Cotonou", "Parakou")
+    req["normalized"]["via"] = "Bohicon"
+    req = run(req)
+    assert req["status"] == "running"
+    assert "Bohicon" in req["positions"]
