@@ -13,6 +13,7 @@ data/out/
 
 # Voix enregistrées (données personnelles) : jamais dans le dépôt
 data/fr_bj_voyage/audio/
+audio-enregistrés/
 
 # Modèles et caches téléchargés
 models/

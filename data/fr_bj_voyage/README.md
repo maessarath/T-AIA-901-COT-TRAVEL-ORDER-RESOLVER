@@ -10,12 +10,12 @@
 
 ## Couverture
 
-- 25 phrases avec au moins une ville, 5 sans ville du référentiel ;
-- les 17 villes de `data/cities_benin.csv` apparaissent 2 à 4 fois chacune, en départ et en arrivée (49 mentions) ;
+- 30 enregistrements (`spk01`) : 24 phrases avec au moins une ville du référentiel, 6 sans ;
+- les 17 villes de `data/cities_benin.csv` apparaissent 2 à 4 fois chacune, en départ et en arrivée (47 mentions) ;
 - les formes variées : « de X à Y », « X pour Y », « à Y depuis X », questions, une seule ville (phrase 25) ;
 - les noms avec tiret ou accent (Porto-Novo, Abomey-Calavi, Dassa-Zoumè, Pobè, Kétou, Savè) ;
 - Abomey et Abomey-Calavi dans des phrases différentes, pour vérifier qu'ils ne sont pas confondus ;
-- **le piège des lieux hors référentiel** (phrases 28 et 29) : Dantokpa, Godomey et Ganhi ne sont pas des villes du
+- **le piège des lieux hors référentiel** (phrases 28, 29 et 31) : Dantokpa, Godomey, Ganhi et Savalou ne sont pas des villes du
   référentiel. Sur Labari, le prompt a transformé « Dantokpa » en « Dassa-Zoumè ». Ces phrases mesurent les villes inventées.
 
 ## Phrases à lire
@@ -33,7 +33,7 @@
 11. Quel est le trajet le plus rapide de Bohicon à Porto-Novo ?
 12. Mon frère part de Ouidah et va à Lokossa vendredi.
 13. Je cherche un car de Malanville à Kandi pour demain.
-14. Je vais d'Allada à Abomey-Calavi cet après-midi.
+14. Je vais d'Allada à Abomey-Calavi cet après-midi. *(pas enregistrée par spk01, absente du manifeste)*
 15. Il me faut un billet de Kétou à Pobè pour la semaine prochaine.
 16. Je pars de Dassa-Zoumè et je descends à Abomey.
 17. Peux-tu me trouver un trajet de Savè à Djougou ?
@@ -50,6 +50,7 @@
 28. Je veux aller au marché de Dantokpa.
 29. Je pars de Godomey pour aller à Ganhi.
 30. Merci, ce sera tout pour aujourd'hui.
+31. Je veux aller à Savalou. *(ajoutée par spk01 ; Savalou n'est pas dans le référentiel)*
 
 ## Enregistrer
 
