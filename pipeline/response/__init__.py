@@ -1,7 +1,8 @@
 """Rédaction de la réponse (Haryis), entre l'étape 10 et l'étape 11.
 
 Lit : ``route`` ou ``error`` ; ``created_at`` (heure de la demande, prise comme heure de départ).
-Écrit : ``answer`` = {"text_en", "meta"} ; ``meta`` garde les valeurs canoniques (heures ISO, vitesse).
+Écrit : ``answer`` = {"text_en", "text_en_masked", "meta"} ; ``text_en_masked`` est le texte à traduire, lieux
+balisés ; ``meta`` garde les valeurs canoniques (heures ISO, vitesse).
 Erreurs : aucune. Un texte est toujours produit, même si l'objet de requête est incomplet.
 
 Phrase de trajet : tous les nœuds du chemin, la distance totale estimée (règle d'arrondi, format_distance),
@@ -11,18 +12,23 @@ l'heure de départ (maintenant), l'heure et la date d'arrivée estimées avec un
 Heures à l'heure du Bénin (UTC+1, sans heure d'été). Vitesse moyenne : TOR_AVERAGE_SPEED_KMH (60 par défaut).
 Phrases d'erreur : modèles de pipeline/messages.py.
 
-Le masquage des noms de lieux pour la traduction (<LOC_n>) est prêt dans mask_places et unmask_places.
-Il n'est pas encore écrit dans l'objet de requête : les noms des champs restent à valider avec David (étape 11).
+Balises de lieux pour la traduction : chaque lieu du chemin devient <LOC_identifiant>, l'identifiant venant du
+référentiel partagé (Cotonou -> <LOC_BEN.008.001>). Après la traduction, unmask_places déduit le nom de la balise
+seule, sans table de correspondance. Nom du champ à valider avec David (étape 11).
 """
 from __future__ import annotations
 
+import csv
 import math
 import os
 import re
+from collections import Counter
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
 
 from pipeline import messages
-from pipeline.contract import ErrorCode
+from pipeline.contract import DATA_DIR, ErrorCode
 
 ROUTE_EN = ("Your route: {path}. {distance} "
             "If you leave now ({departure}), you will arrive around {arrival} on {date}, "
@@ -56,17 +62,21 @@ def run(req: dict) -> dict:
     error = req.get("error")
     route = req.get("route") or {}
     if error:
-        req["answer"] = {"text_en": _error_text(error)}
+        text = _error_text(error)
+        req["answer"] = {"text_en": text, "text_en_masked": text}
     elif route.get("path") and route.get("distance_km") is not None:
         departure = departure_time(req.get("created_at"))
         arrival = arrival_time(departure, route["distance_km"], AVERAGE_SPEED_KMH)
+        text = route_sentence(route["path"], route["distance_km"], departure, arrival, AVERAGE_SPEED_KMH)
         req["answer"] = {
-            "text_en": route_sentence(route["path"], route["distance_km"], departure, arrival, AVERAGE_SPEED_KMH),
+            "text_en": text,
+            "text_en_masked": mask_places(text, route["path"])[0],
             "meta": {"departure_time": departure.isoformat(), "arrival_time": arrival.isoformat(),
                      "average_speed_kmh": AVERAGE_SPEED_KMH},
         }
     else:
-        req["answer"] = {"text_en": messages.error_message(ErrorCode.INTERNAL_ERROR)}
+        text = messages.error_message(ErrorCode.INTERNAL_ERROR)
+        req["answer"] = {"text_en": text, "text_en_masked": text}
     return req
 
 
@@ -130,35 +140,72 @@ def format_distance(distance_km: float) -> str:
     return f"about {int(km) if km.is_integer() else km} km"
 
 
-# ---------------------------------------------------------------------- marqueurs <LOC_n>
-_MARKER = re.compile(r"<\s*LOC_(\d+)\s*>", re.IGNORECASE)
+# ---------------------------------------------------------------------- balises <LOC_identifiant>
+PLACES_FILE = DATA_DIR / "places_benin.csv"   # référentiel partagé, livré avec la normalisation (étape 7)
+TAGGED_LEVELS = ("departement", "commune")     # niveaux des nœuds du graphe en v1, du plus large au plus fin
+# Balise, y compris retouchée par le traducteur : espaces, casse, « _ » ou espace à la place des points.
+_MARKER = re.compile(r"<\s*LOC\s*_\s*([A-Z]{3}(?:[\s._]+\d+)+)\s*>", re.IGNORECASE)
 
 
-def mask_places(text: str, places: list[str]) -> tuple[str, dict[str, str]]:
-    """Remplace chaque nom de lieu par <LOC_1>, <LOC_2>… dans l'ordre d'apparition.
+def place_ids(path: Path | None = None) -> dict[str, str]:
+    """Nom officiel -> identifiant, pour les départements et les communes du référentiel.
 
-    Les noms les plus longs passent en premier : « Abomey-Calavi » n'est pas coupé en « <LOC_1>-Calavi ».
-    Un même lieu cité deux fois garde le même marqueur.
+    Un nom présent à deux niveaux garde le plus large, comme à la normalisation. Deux lieux du même niveau et du
+    même nom ne reçoivent pas de balise : on ne choisit pas. Référentiel absent ou illisible : aucune balise.
     """
-    names = sorted({p for p in places if p}, key=len, reverse=True)
+    return dict(_referential(path or PLACES_FILE)[0])
+
+
+def names_by_id(path: Path | None = None) -> dict[str, str]:
+    """Identifiant -> nom officiel, pour les départements et les communes du référentiel."""
+    return dict(_referential(path or PLACES_FILE)[1])
+
+
+@lru_cache(maxsize=4)
+def _referential(path: Path) -> tuple[dict[str, str], dict[str, str]]:
+    try:
+        with path.open(encoding="utf-8") as f:
+            rows = [(r["id"], r["level"], r["name"]) for r in csv.DictReader(f) if r["level"] in TAGGED_LEVELS]
+    except (OSError, KeyError, csv.Error):
+        return {}, {}
+    ids: dict[str, str] = {}
+    for level in TAGGED_LEVELS:
+        count = Counter(name for _, lvl, name in rows if lvl == level)
+        for place_id, lvl, name in rows:
+            if lvl == level and count[name] == 1 and name not in ids:
+                ids[name] = place_id
+    return ids, {place_id: name for place_id, _, name in rows}
+
+
+def mask_places(text: str, places: list[str], ids: dict[str, str] | None = None) -> tuple[str, list[str]]:
+    """Remplace chaque lieu par une balise qui porte son identifiant : « Cotonou » -> <LOC_BEN.008.001>.
+
+    Renvoie le texte balisé et les lieux laissés en clair, faute d'identifiant dans le référentiel.
+    Les noms les plus longs passent en premier : « Abomey-Calavi » n'est pas coupé en « <LOC_…>-Calavi ».
+    """
+    ids = place_ids() if ids is None else ids
+    wanted = list(dict.fromkeys(p for p in places if p))
+    untagged = [p for p in wanted if p not in ids]
+    names = sorted((p for p in wanted if p in ids), key=len, reverse=True)
     if not names:
-        return text, {}
+        return text, untagged
     pattern = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![\w-])")
-    markers: dict[str, str] = {}
-
-    def replace(found: re.Match) -> str:
-        name = found.group(1)
-        if name not in markers:
-            markers[name] = f"<LOC_{len(markers) + 1}>"
-        return markers[name]
-
-    masked = pattern.sub(replace, text)
-    return masked, {marker: name for name, marker in markers.items()}
+    return pattern.sub(lambda found: f"<LOC_{ids[found.group(1)]}>", text), untagged
 
 
-def unmask_places(text: str, loc_map: dict[str, str]) -> str:
-    """Réinsère les noms après la traduction. Tolère « < LOC_1 > » ou « <loc_1> » renvoyés par le traducteur."""
-    return _MARKER.sub(lambda found: loc_map.get(f"<LOC_{found.group(1)}>", found.group(0)), text)
+def unmask_places(text: str, names: dict[str, str] | None = None) -> str:
+    """Remet le nom officiel à la place de chaque balise, d'après l'identifiant qu'elle porte.
+
+    Tolère « < LOC_BEN.008.001 > », « <loc_ben.008.001> », « <LOC_BEN_008_001> » ou « <LOC_BEN. 008. 001> ».
+    Une balise d'identifiant inconnu reste telle quelle, pour que l'erreur se voie.
+    """
+    names = names_by_id() if names is None else names
+
+    def restore(found: re.Match) -> str:
+        place_id = re.sub(r"[\s._]+", ".", found.group(1)).upper()
+        return names.get(place_id, found.group(0))
+
+    return _MARKER.sub(restore, text)
 
 
 def _error_text(error: dict) -> str:
