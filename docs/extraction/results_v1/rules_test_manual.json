@@ -1,0 +1,54 @@
+{
+  "backend": "rules",
+  "n": 40,
+  "departure": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 39,
+    "fp": 0,
+    "fn": 0
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 0.9744,
+    "f1": 0.987,
+    "tp": 38,
+    "fp": 0,
+    "fn": 1
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 3,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 1.0,
+    "recall": 0.9872,
+    "f1": 0.9935,
+    "tp": 77,
+    "fp": 0,
+    "fn": 1
+  },
+  "sentence_accuracy": 0.975,
+  "ms_per_sentence": 0.147,
+  "errors": [
+    {
+      "id": "manual-0028",
+      "text": "how can i go to come from cotonou",
+      "gold": {
+        "departure": "cotonou",
+        "destination": "come",
+        "via": []
+      },
+      "pred": {
+        "departure": "cotonou",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

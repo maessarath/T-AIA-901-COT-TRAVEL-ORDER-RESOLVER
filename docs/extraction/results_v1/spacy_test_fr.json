@@ -1,0 +1,1026 @@
+{
+  "backend": "spacy",
+  "n": 144,
+  "departure": {
+    "precision": 0.646,
+    "recall": 0.553,
+    "f1": 0.5959,
+    "tp": 73,
+    "fp": 40,
+    "fn": 59
+  },
+  "destination": {
+    "precision": 0.9771,
+    "recall": 0.9697,
+    "f1": 0.9734,
+    "tp": 128,
+    "fp": 3,
+    "fn": 4
+  },
+  "via": {
+    "precision": 0.5238,
+    "recall": 1.0,
+    "f1": 0.6875,
+    "tp": 11,
+    "fp": 10,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.8238,
+    "recall": 0.7614,
+    "f1": 0.7913,
+    "tp": 201,
+    "fp": 43,
+    "fn": 63
+  },
+  "sentence_accuracy": 0.5208,
+  "ms_per_sentence": 6.272,
+  "errors": [
+    {
+      "id": "testfr-00002",
+      "text": "Pouvez-vous me dire comment aller de Kolokonde Saoupehoun a Ouidah I ?",
+      "gold": {
+        "departure": "Kolokonde Saoupehoun",
+        "destination": "Ouidah I",
+        "via": []
+      },
+      "pred": {
+        "departure": "Pouvez",
+        "destination": "Ouidah",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00004",
+      "text": "Salut, Pouvez-vous me dire comment aller d'Ouagadougou à Ségbana ?",
+      "gold": {
+        "departure": "Ouagadougou",
+        "destination": "Ségbana",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouagadougou",
+        "destination": "Ségbana",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00005",
+      "text": "POUVEZ-VOUS ME DIRE COMMENT ALLER DE DJAKOTOMEY II À NIAMEY ?",
+      "gold": {
+        "departure": "DJAKOTOMEY II",
+        "destination": "NIAMEY",
+        "via": []
+      },
+      "pred": {
+        "departure": "POUVEZ",
+        "destination": "NIAMEY",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00008",
+      "text": "Pouvez-vous me dire comment aller de Banikoara a Sakete ?",
+      "gold": {
+        "departure": "Banikoara",
+        "destination": "Sakete",
+        "via": []
+      },
+      "pred": {
+        "departure": "Pouvez",
+        "destination": "Sakete",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00011",
+      "text": "Pouvez-vous me dire comment aller de Banizoumbou a Come ?",
+      "gold": {
+        "departure": "Banizoumbou",
+        "destination": "Come",
+        "via": []
+      },
+      "pred": {
+        "departure": "Pouvez",
+        "destination": "Come",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00012",
+      "text": "S'il vous plait, Je me trouve a Toviklin, quel est le trajet le plus rapide vers Natitingou ?",
+      "gold": {
+        "departure": "Toviklin",
+        "destination": "Natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Natitingou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00013",
+      "text": "Je me trouve à Glazoué, quel est le trajet le plus rapide vers Ahouame-Ahito ?",
+      "gold": {
+        "departure": "Glazoué",
+        "destination": "Ahouame-Ahito",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Ahouame-Ahito",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00014",
+      "text": "salut, je me trouve a oueme, quel est le trajet le plus rapide vers clermont-ferrand ?",
+      "gold": {
+        "departure": "oueme",
+        "destination": "clermont-ferrand",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "clermont-ferrand",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00015",
+      "text": "Je me trouve à Donga, quel est le trajet le plus rapide vers Kilibo-Gare ?",
+      "gold": {
+        "departure": "Donga",
+        "destination": "Kilibo-Gare",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kilibo-Gare",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00016",
+      "text": "Je me trouve à Covè, quel est le trajet le plus rapide vers Toui ?",
+      "gold": {
+        "departure": "Covè",
+        "destination": "Toui",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Toui",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00017",
+      "text": "JE ME TROUVE À SAVÈ, QUEL EST LE TRAJET LE PLUS RAPIDE VERS COBLI ?",
+      "gold": {
+        "departure": "SAVÈ",
+        "destination": "COBLI",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "COBLI",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00018",
+      "text": "je me trouve à zè, quel est le trajet le plus rapide vers alibori ?",
+      "gold": {
+        "departure": "zè",
+        "destination": "alibori",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "alibori",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00019",
+      "text": "Je me trouve a Ina, quel est le trajet le plus rapide vers Tchalinga ?",
+      "gold": {
+        "departure": "Ina",
+        "destination": "Tchalinga",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Tchalinga",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00020",
+      "text": "s'il vous plaît, je me trouve à savalou, quel est le trajet le plus rapide vers za-kpota ?",
+      "gold": {
+        "departure": "savalou",
+        "destination": "za-kpota",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "za-kpota",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00021",
+      "text": "je me trouve a lagos, quel est le trajet le plus rapide vers ifangni ?",
+      "gold": {
+        "departure": "lagos",
+        "destination": "ifangni",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "ifangni",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00022",
+      "text": "SALUT, JE ME TROUVE À KLOUÉKANMEY, QUEL EST LE TRAJET LE PLUS RAPIDE VERS PARIS ?",
+      "gold": {
+        "departure": "KLOUÉKANMEY",
+        "destination": "PARIS",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "PARIS",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00026",
+      "text": "billet pour tanguiéta au départ d'adjohoun demain.",
+      "gold": {
+        "departure": "adjohoun",
+        "destination": "tanguiéta",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'adjohoun",
+        "destination": "tanguiéta",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00032",
+      "text": "Billet pour Ouinhi au départ d'Aguégués à 8 h.",
+      "gold": {
+        "departure": "Aguégués",
+        "destination": "Ouinhi",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Aguégués",
+        "destination": "Ouinhi",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00034",
+      "text": "Zogba Trekou depuis Klouékanmey, s'il vous plaît.",
+      "gold": {
+        "departure": "Klouékanmey",
+        "destination": "Zogba Trekou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zogba",
+        "destination": "Trekou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00042",
+      "text": "Bonjour, Tanguiéta depuis Kandi, s'il vous plaît.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Tanguiéta",
+        "via": []
+      },
+      "pred": {
+        "departure": "Tanguiéta",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00045",
+      "text": "nous sommes a lokossa et nous voudrions arriver a athieme des que possible.",
+      "gold": {
+        "departure": "lokossa",
+        "destination": "athieme",
+        "via": []
+      },
+      "pred": {
+        "departure": "sommes",
+        "destination": "athieme",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00046",
+      "text": "Nous sommes a Bohicon et nous voudrions arriver a Segbana la semaine prochaine.",
+      "gold": {
+        "departure": "Bohicon",
+        "destination": "Segbana",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Segbana",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00048",
+      "text": "Nous sommes à Gogounou et nous voudrions arriver à Houeko dès que possible.",
+      "gold": {
+        "departure": "Gogounou",
+        "destination": "Houeko",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Houeko",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00049",
+      "text": "nous sommes a zou et nous voudrions arriver a lome ce soir.",
+      "gold": {
+        "departure": "zou",
+        "destination": "lome",
+        "via": []
+      },
+      "pred": {
+        "departure": "sommes",
+        "destination": "lome",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00050",
+      "text": "Nous sommes à Dassa-Zoumè et nous voudrions arriver à Comè ce week-end.",
+      "gold": {
+        "departure": "Dassa-Zoumè",
+        "destination": "Comè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Comè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00051",
+      "text": "S'il vous plaît, Nous sommes à Saint-Étienne et nous voudrions arriver à Malanville dès que possible.",
+      "gold": {
+        "departure": "Saint-Étienne",
+        "destination": "Malanville",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Malanville",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00052",
+      "text": "Nous sommes à Ouaké et nous voudrions arriver à Aguégués dimanche soir.",
+      "gold": {
+        "departure": "Ouaké",
+        "destination": "Aguégués",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Aguégués",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00053",
+      "text": "Salut, Nous sommes à Parakou et nous voudrions arriver à Covè dès que possible.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Covè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Covè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00054",
+      "text": "Bonjour, Nous sommes à Adjohoun et nous voudrions arriver à Pèrèrè demain matin.",
+      "gold": {
+        "departure": "Adjohoun",
+        "destination": "Pèrèrè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Pèrèrè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00055",
+      "text": "nous sommes à ifangni et nous voudrions arriver à covè la semaine prochaine.",
+      "gold": {
+        "departure": "ifangni",
+        "destination": "covè",
+        "via": []
+      },
+      "pred": {
+        "departure": "sommes",
+        "destination": "covè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00056",
+      "text": "Trajet Come Sekou.",
+      "gold": {
+        "departure": "Come",
+        "destination": "Sekou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Sekou",
+        "via": [
+          "Come"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00057",
+      "text": "Bonjour, Trajet Sakete Tohouin.",
+      "gold": {
+        "departure": "Sakete",
+        "destination": "Tohouin",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Tohouin",
+        "via": [
+          "Sakete"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00059",
+      "text": "Trajet Come Ze.",
+      "gold": {
+        "departure": "Come",
+        "destination": "Ze",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Ze",
+        "via": [
+          "Come"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00060",
+      "text": "Trajet Ita-Djebou Natitingou.",
+      "gold": {
+        "departure": "Ita-Djebou",
+        "destination": "Natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Natitingou",
+        "via": [
+          "Ita-Djebou"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00061",
+      "text": "trajet dooke-sedje challa ogoi guedon.",
+      "gold": {
+        "departure": "dooke-sedje",
+        "destination": "challa ogoi guedon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "dooke-sedje challa ogoi guedon",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00062",
+      "text": "SALUT, TRAJET KALALÉ AZOVE.",
+      "gold": {
+        "departure": "KALALÉ",
+        "destination": "AZOVE",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "AZOVE",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00063",
+      "text": "Trajet Djougou Atacora.",
+      "gold": {
+        "departure": "Djougou",
+        "destination": "Atacora",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Atacora",
+        "via": [
+          "Djougou"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00064",
+      "text": "Salut, Trajet Ahicon Lome.",
+      "gold": {
+        "departure": "Ahicon",
+        "destination": "Lome",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Lome",
+        "via": [
+          "Ahicon"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00066",
+      "text": "Trajet Honhoui Zangnanado.",
+      "gold": {
+        "departure": "Honhoui",
+        "destination": "Zangnanado",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Zangnanado",
+        "via": [
+          "Honhoui"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00083",
+      "text": "non pas bordeaux, je veux aller à couffo depuis savè.",
+      "gold": {
+        "departure": "savè",
+        "destination": "couffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "non",
+        "destination": "couffo",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00086",
+      "text": "non pas dangbo, je veux aller à lagos depuis allada.",
+      "gold": {
+        "departure": "allada",
+        "destination": "lagos",
+        "via": []
+      },
+      "pred": {
+        "departure": "non",
+        "destination": "lagos",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00090",
+      "text": "S'il vous plaît, Ma sœur vit à Hetin-Sota, mais je voyage de Boko à Ouinhi.",
+      "gold": {
+        "departure": "Boko",
+        "destination": "Ouinhi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Boko",
+        "destination": "Ouinhi",
+        "via": [
+          "Hetin-Sota"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00094",
+      "text": "Ma sœur vit a Gnanro-Gando, mais je voyage d'Ouesse a Marseille.",
+      "gold": {
+        "departure": "Ouesse",
+        "destination": "Marseille",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouesse",
+        "destination": "Marseille",
+        "via": [
+          "Gnanro-Gando"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00095",
+      "text": "Salut, Ma sœur vit à Agonlin-Houegbo, mais je voyage de Savè à Saint-Étienne.",
+      "gold": {
+        "departure": "Savè",
+        "destination": "Saint-Étienne",
+        "via": []
+      },
+      "pred": {
+        "departure": "Savè",
+        "destination": "Saint-Étienne",
+        "via": [
+          "Agonlin-Houegbo"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00098",
+      "text": "ma sœur vit à cotonou, mais je voyage d'adja-ouèrè à gamia-ouest.",
+      "gold": {
+        "departure": "adja-ouèrè",
+        "destination": "gamia-ouest",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'adja-ouèrè",
+        "destination": "gamia-ouest",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00100",
+      "text": "bonjour, combien de temps pour aller de pèrèrè à saint-étienne ?",
+      "gold": {
+        "departure": "pèrèrè",
+        "destination": "saint-étienne",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "saint-étienne",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00101",
+      "text": "Combien de temps pour aller de Tori-Bossito à Orléans ?",
+      "gold": {
+        "departure": "Tori-Bossito",
+        "destination": "Orléans",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Orléans",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00102",
+      "text": "Salut, Combien de temps pour aller d'Aplahoué à Tanguiéta ?",
+      "gold": {
+        "departure": "Aplahoué",
+        "destination": "Tanguiéta",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Tanguiéta",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00103",
+      "text": "Combien de temps pour aller de Djakotomey a Orleans ?",
+      "gold": {
+        "departure": "Djakotomey",
+        "destination": "Orleans",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Orleans",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00104",
+      "text": "combien de temps pour aller de nikki a klouekanmey ?",
+      "gold": {
+        "departure": "nikki",
+        "destination": "klouekanmey",
+        "via": []
+      },
+      "pred": {
+        "departure": "combien",
+        "destination": "klouekanmey",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00105",
+      "text": "S'il vous plaît, Combien de temps pour aller de N'Dali à Sèmè-Podji ?",
+      "gold": {
+        "departure": "N'Dali",
+        "destination": "Sèmè-Podji",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Sèmè-Podji",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00106",
+      "text": "Combien de temps pour aller de Ze a Klouekanmey ?",
+      "gold": {
+        "departure": "Ze",
+        "destination": "Klouekanmey",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Klouekanmey",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00107",
+      "text": "COMBIEN DE TEMPS POUR ALLER DE KARIMAMA À KOUANDÉ ?",
+      "gold": {
+        "departure": "KARIMAMA",
+        "destination": "KOUANDÉ",
+        "via": []
+      },
+      "pred": {
+        "departure": "TEMPS",
+        "destination": "KOUANDÉ",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00108",
+      "text": "Salut, Combien de temps pour aller de Pèrèrè à Covè ?",
+      "gold": {
+        "departure": "Pèrèrè",
+        "destination": "Covè",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Covè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00109",
+      "text": "Combien de temps pour aller de Grand-Popo à Nikki ?",
+      "gold": {
+        "departure": "Grand-Popo",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Nikki",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00110",
+      "text": "combien de temps pour aller d'aix-en-provence a lokossa ?",
+      "gold": {
+        "departure": "aix-en-provence",
+        "destination": "lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "combien",
+        "destination": "lokossa",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00112",
+      "text": "a quelle heure il y a-t-il des trains vers ottola en partant d'abuja ?",
+      "gold": {
+        "departure": "abuja",
+        "destination": "ottola",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'abuja",
+        "destination": "ottola",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00113",
+      "text": "s'il vous plaît, a quelle heure il y a-t-il des trains vers littoral en partant d'ouagadougou ?",
+      "gold": {
+        "departure": "ouagadougou",
+        "destination": "littoral",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'ouagadougou",
+        "destination": "littoral",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00115",
+      "text": "Salut, A quelle heure il y a-t-il des trains vers Aguégués en partant d'Adjarra ?",
+      "gold": {
+        "departure": "Adjarra",
+        "destination": "Aguégués",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Adjarra",
+        "destination": "Aguégués",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00117",
+      "text": "S'il vous plaît, A quelle heure il y a-t-il des trains vers Djougou en partant d'Abuja ?",
+      "gold": {
+        "departure": "Abuja",
+        "destination": "Djougou",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Abuja",
+        "destination": "Djougou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00120",
+      "text": "Salut, A quelle heure il y a-t-il des trains vers Savè en partant d'Avrankou ?",
+      "gold": {
+        "departure": "Avrankou",
+        "destination": "Savè",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Avrankou",
+        "destination": "Savè",
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00001",
+      "text": "s'il vous plaît, je veux aller de l'ordinateur au frigo.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "l'ordinateur",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00002",
+      "text": "Je veux aller de l'ordinateur au frigo.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "l'ordinateur",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00003",
+      "text": "SALUT, JE VEUX ALLER DE L'ORDINATEUR AU FRIGO.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "L'ORDINATEUR",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00004",
+      "text": "Comment aller de l'école au stade ce soir ?",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "l'école",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00005",
+      "text": "s'il vous plaît, comment aller de l'école au stade lundi ?",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "l'école",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00006",
+      "text": "comment aller de l'ecole au stade demain ?",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "l'ecole",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00008",
+      "text": "Emmène-moi à la plage.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "Emmène",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00012",
+      "text": "je pars du travail ce soir.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "travail",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

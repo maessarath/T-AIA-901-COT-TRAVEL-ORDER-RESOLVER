@@ -1,0 +1,141 @@
+{
+  "backend": "transformer_int8",
+  "n": 40,
+  "departure": {
+    "precision": 0.973,
+    "recall": 0.9231,
+    "f1": 0.9474,
+    "tp": 36,
+    "fp": 1,
+    "fn": 3
+  },
+  "destination": {
+    "precision": 0.9459,
+    "recall": 0.8974,
+    "f1": 0.9211,
+    "tp": 35,
+    "fp": 2,
+    "fn": 4
+  },
+  "via": {
+    "precision": 0.6667,
+    "recall": 0.6667,
+    "f1": 0.6667,
+    "tp": 2,
+    "fp": 1,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.9595,
+    "recall": 0.9103,
+    "f1": 0.9342,
+    "tp": 71,
+    "fp": 3,
+    "fn": 7
+  },
+  "sentence_accuracy": 0.85,
+  "ci95": {
+    "f1": [
+      0.8667,
+      0.9865
+    ],
+    "sentence_accuracy": [
+      0.725,
+      0.95
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 0,
+  "ms_per_sentence": 25.98,
+  "errors": [
+    {
+      "id": "manual-0009",
+      "text": "My friend Nikki lives in Kandi and I start in Malanville.",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kandi",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0010",
+      "text": "I need to be in Abomey-Calavi before noon, I am currently at Allada.",
+      "gold": {
+        "departure": "Allada",
+        "destination": "Abomey-Calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Allada",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0024",
+      "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": [
+          "Dassa-Zoumè"
+        ]
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": [
+          "Dassa"
+        ]
+      }
+    },
+    {
+      "id": "manual-0025",
+      "text": "My mother is in Ouidah; I am in Cotonou and I want to join her.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0026",
+      "text": "Grand Popo from Ouidah please.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Grand Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": "Popo",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0031",
+      "text": "Cotonou is where I am, I want to go to Porto-Novo.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Porto-Novo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Porto-Novo",
+        "via": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "backend": "spacy",
+  "n": 40,
+  "departure": {
+    "precision": 0.8857,
+    "recall": 0.7949,
+    "f1": 0.8378,
+    "tp": 31,
+    "fp": 4,
+    "fn": 8
+  },
+  "destination": {
+    "precision": 0.8333,
+    "recall": 0.7692,
+    "f1": 0.8,
+    "tp": 30,
+    "fp": 6,
+    "fn": 9
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 0.6667,
+    "f1": 0.8,
+    "tp": 2,
+    "fp": 0,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.8592,
+    "recall": 0.7821,
+    "f1": 0.8188,
+    "tp": 61,
+    "fp": 10,
+    "fn": 17
+  },
+  "sentence_accuracy": 0.675,
+  "ms_per_sentence": 6.089,
+  "errors": [
+    {
+      "id": "manual-0009",
+      "text": "My friend Nikki lives in Kandi and I start in Malanville.",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Malanville",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0011",
+      "text": "From N'Dali to Nikki by road.",
+      "gold": {
+        "departure": "N'Dali",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "N'Dali",
+        "destination": "road",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0016",
+      "text": "we are in tanguieta and want to reach natitingou",
+      "gold": {
+        "departure": "tanguieta",
+        "destination": "natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "natitingou",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0022",
+      "text": "I'm stuck in Kandi, I need to get home to Cotonou.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Cotonou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Cotonou",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0024",
+      "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": [
+          "Dassa-Zoumè"
+        ]
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": "Dassa-Zoumè",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0026",
+      "text": "Grand Popo from Ouidah please.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Grand Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Grand Popo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0029",
+      "text": "Leaving Abomey this evening, arriving in Bohicon.",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": "Abomey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0034",
+      "text": "I want to go to the city of Lokossa from the town of Comè.",
+      "gold": {
+        "departure": "Comè",
+        "destination": "Lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "town",
+        "destination": "Comè",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0035",
+      "text": "I want to go to Ouidah with Grace from Allada.",
+      "gold": {
+        "departure": "Allada",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Allada",
+        "destination": "Grace",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0036",
+      "text": "Tomorrow I go to Pobè, I am now in Sakété.",
+      "gold": {
+        "departure": "Sakété",
+        "destination": "Pobè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Sakété",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0037",
+      "text": "I want to leave Cotonou and go to Grand-Popo through Ouidah.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Grand-Popo",
+        "via": [
+          "Ouidah"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Grand-Popo",
+        "via": [
+          "Ouidah"
+        ]
+      }
+    },
+    {
+      "id": "manual-0039",
+      "text": "I need two seats for Parakou out of Bohicon.",
+      "gold": {
+        "departure": "Bohicon",
+        "destination": "Parakou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0040",
+      "text": "Nikki and I want to go from Kandi to Banikoara.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Banikoara",
+        "via": []
+      },
+      "pred": {
+        "departure": "Nikki",
+        "destination": "Banikoara",
+        "via": []
+      }
+    }
+  ]
+}

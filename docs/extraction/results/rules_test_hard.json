@@ -1,0 +1,299 @@
+{
+  "backend": "rules",
+  "n": 67,
+  "departure": {
+    "precision": 0.9298,
+    "recall": 0.8983,
+    "f1": 0.9138,
+    "tp": 53,
+    "fp": 4,
+    "fn": 6
+  },
+  "destination": {
+    "precision": 0.8929,
+    "recall": 0.8333,
+    "f1": 0.8621,
+    "tp": 50,
+    "fp": 6,
+    "fn": 10
+  },
+  "via": {
+    "precision": 0.5789,
+    "recall": 0.7333,
+    "f1": 0.6471,
+    "tp": 11,
+    "fp": 8,
+    "fn": 4
+  },
+  "micro_dep_arr": {
+    "precision": 0.9115,
+    "recall": 0.8655,
+    "f1": 0.8879,
+    "tp": 103,
+    "fp": 10,
+    "fn": 16
+  },
+  "sentence_accuracy": 0.7612,
+  "ci95": {
+    "f1": [
+      0.8267,
+      0.9469
+    ],
+    "sentence_accuracy": [
+      0.6567,
+      0.8657
+    ]
+  },
+  "role_swaps": 1,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 6,
+  "ms_per_sentence": 0.159,
+  "errors": [
+    {
+      "id": "hard-0005",
+      "text": "Bonjour, je suis à Kandi pour le travail. Je dois rentrer à Porto-Novo samedi. Merci, Grace",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Porto-Novo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Porto-Novo",
+        "via": [
+          "Kandi"
+        ]
+      }
+    },
+    {
+      "id": "hard-0016",
+      "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0020",
+      "text": "Je voudrais un billet Toulouse Paris.",
+      "gold": {
+        "departure": "Toulouse",
+        "destination": "Paris",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0030",
+      "text": "Je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Natitingou",
+        "via": [
+          "Dassa-Zoumè"
+        ]
+      },
+      "pred": {
+        "departure": "Porto-Novo",
+        "destination": "Dassa-Zoumè",
+        "via": [
+          "Natitingou"
+        ]
+      }
+    },
+    {
+      "id": "hard-0032",
+      "text": "I want to go to Abomey and come back to Bohicon in the evening.",
+      "gold": {
+        "departure": "Bohicon",
+        "destination": "Abomey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Bohicon",
+        "via": [
+          "Abomey",
+          "come"
+        ]
+      }
+    },
+    {
+      "id": "hard-0034",
+      "text": "I want to go to Kandi, sorry, I mean Kalalé, from Parakou.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Kalalé",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": "Kandi",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0035",
+      "text": "Not to Ouidah but to Grand-Popo, I'm leaving from Cotonou.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": "Grand-Popo",
+        "via": [
+          "Ouidah"
+        ]
+      }
+    },
+    {
+      "id": "hard-0036",
+      "text": "Je ne vais pas à Lokossa, je vais à Aplahoué depuis Dogbo.",
+      "gold": {
+        "departure": "Dogbo",
+        "destination": "Aplahoué",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dogbo",
+        "destination": "Aplahoué",
+        "via": [
+          "Lokossa"
+        ]
+      }
+    },
+    {
+      "id": "hard-0037",
+      "text": "I'm originally from Ouidah but I live in Cotonou, how do I get to Djougou?",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Djougou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": "Djougou",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0040",
+      "text": "Ma sœur habite à Abomey, mais je voyage de Kétou à Pobè.",
+      "gold": {
+        "departure": "Kétou",
+        "destination": "Pobè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kétou",
+        "destination": "Pobè",
+        "via": [
+          "Abomey"
+        ]
+      }
+    },
+    {
+      "id": "hard-0043",
+      "text": "Cotonou Bohicon Parakou",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": [
+          "Bohicon"
+        ]
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0044",
+      "text": "I need to be in Kandi tomorrow.",
+      "gold": {
+        "departure": null,
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kandi",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0050",
+      "text": "D'abord Allada, puis Bohicon, et enfin Abomey, au départ de Cotonou.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Abomey",
+        "via": [
+          "Allada",
+          "Bohicon"
+        ]
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": "Allada",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0057",
+      "text": "jveux alé a parakou dpuis kotonou stp",
+      "gold": {
+        "departure": "kotonou",
+        "destination": "parakou",
+        "via": []
+      },
+      "pred": {
+        "departure": "parakou",
+        "destination": "kotonou",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0061",
+      "text": "Je suis de Savalou mais je vis à Cotonou, je rentre au village à Dassa samedi.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Dassa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Savalou",
+        "destination": "Dassa",
+        "via": [
+          "Cotonou"
+        ]
+      }
+    },
+    {
+      "id": "hard-0066",
+      "text": "I am on Porto-Novo, I want to go to the market of Dantokpa.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Dantokpa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Porto-Novo",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

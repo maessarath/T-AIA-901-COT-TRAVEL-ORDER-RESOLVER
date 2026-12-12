@@ -1,0 +1,212 @@
+{
+  "backend": "spacy",
+  "n": 67,
+  "departure": {
+    "precision": 0.931,
+    "recall": 0.9153,
+    "f1": 0.9231,
+    "tp": 54,
+    "fp": 4,
+    "fn": 5
+  },
+  "destination": {
+    "precision": 0.9464,
+    "recall": 0.8833,
+    "f1": 0.9138,
+    "tp": 53,
+    "fp": 3,
+    "fn": 7
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 0.9333,
+    "f1": 0.9655,
+    "tp": 14,
+    "fp": 0,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.9386,
+    "recall": 0.8992,
+    "f1": 0.9185,
+    "tp": 107,
+    "fp": 7,
+    "fn": 12
+  },
+  "sentence_accuracy": 0.8358,
+  "ci95": {
+    "f1": [
+      0.8714,
+      0.9607
+    ],
+    "sentence_accuracy": [
+      0.7463,
+      0.9254
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 6,
+  "ms_per_sentence": 3.898,
+  "errors": [
+    {
+      "id": "hard-0004",
+      "text": "Hello, I hope you are well. I am currently in Lokossa. Next Friday I must attend a wedding in Ouidah. Can you suggest a route? Best regards, Albert",
+      "gold": {
+        "departure": "Lokossa",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lokossa",
+        "destination": "Albert",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0016",
+      "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0018",
+      "text": "Comment me rendre à Port-Boulet depuis Tours ?",
+      "gold": {
+        "departure": "Tours",
+        "destination": "Port-Boulet",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Port-Boulet",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0019",
+      "text": "Je veux aller voir mon ami Albert à Tours en partant de Bordeaux.",
+      "gold": {
+        "departure": "Bordeaux",
+        "destination": "Tours",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bordeaux",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0039",
+      "text": "I want to travel from Cotonou to Parakou avoiding Bohicon.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0040",
+      "text": "Ma sœur habite à Abomey, mais je voyage de Kétou à Pobè.",
+      "gold": {
+        "departure": "Kétou",
+        "destination": "Pobè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Abomey",
+        "destination": "Pobè",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0041",
+      "text": "How far is Parakou from Cotonou?",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0049",
+      "text": "From Ouidah to Lokossa through Comè, then Athiémé.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Lokossa",
+        "via": [
+          "Comè",
+          "Athiémé"
+        ]
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": "Athiémé",
+        "via": [
+          "Comè"
+        ]
+      }
+    },
+    {
+      "id": "hard-0059",
+      "text": "Un zem pour aller d'Akpakpa à Étoile Rouge.",
+      "gold": {
+        "departure": "Akpakpa",
+        "destination": "Étoile Rouge",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Akpakpa",
+        "destination": "Étoile Rouge",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0061",
+      "text": "Je suis de Savalou mais je vis à Cotonou, je rentre au village à Dassa samedi.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Dassa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Savalou",
+        "destination": "Dassa",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0066",
+      "text": "I am on Porto-Novo, I want to go to the market of Dantokpa.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Dantokpa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Porto-Novo",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

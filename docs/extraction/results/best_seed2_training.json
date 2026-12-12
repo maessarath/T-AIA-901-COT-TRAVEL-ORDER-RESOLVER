@@ -1,0 +1,55 @@
+{
+  "base_model": "microsoft/mdeberta-v3-base",
+  "epochs": 5,
+  "batch_size": 16,
+  "lr": 8e-05,
+  "seed": 2,
+  "max_len": 256,
+  "frozen": null,
+  "params_total": 278224135,
+  "params_trained": 278224135,
+  "train_size": 3600,
+  "dev_size": 300,
+  "best_dev_f1": 0.9917,
+  "best_epoch": 5,
+  "train_seconds": 348.3,
+  "device": "cuda",
+  "history": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "dev_f1": 0.2108,
+      "dev_sentence_accuracy": 0.0
+    },
+    {
+      "epoch": 1,
+      "loss": 0.282,
+      "dev_f1": 0.9797,
+      "dev_sentence_accuracy": 0.9467
+    },
+    {
+      "epoch": 2,
+      "loss": 0.0131,
+      "dev_f1": 0.9815,
+      "dev_sentence_accuracy": 0.9633
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0038,
+      "dev_f1": 0.9825,
+      "dev_sentence_accuracy": 0.97
+    },
+    {
+      "epoch": 4,
+      "loss": 0.0014,
+      "dev_f1": 0.989,
+      "dev_sentence_accuracy": 0.98
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0005,
+      "dev_f1": 0.9917,
+      "dev_sentence_accuracy": 0.9867
+    }
+  ]
+}

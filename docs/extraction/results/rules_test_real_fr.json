@@ -1,0 +1,83 @@
+{
+  "backend": "rules",
+  "n": 31,
+  "departure": {
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96,
+    "tp": 24,
+    "fp": 1,
+    "fn": 1
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 0.9643,
+    "f1": 0.9818,
+    "tp": 27,
+    "fp": 0,
+    "fn": 1
+  },
+  "via": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 1,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9808,
+    "recall": 0.9623,
+    "f1": 0.9714,
+    "tp": 51,
+    "fp": 1,
+    "fn": 2
+  },
+  "sentence_accuracy": 0.9355,
+  "ci95": {
+    "f1": [
+      0.913,
+      1.0
+    ],
+    "sentence_accuracy": [
+      0.8387,
+      1.0
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 3,
+  "ms_per_sentence": 0.138,
+  "errors": [
+    {
+      "id": "dara-0024",
+      "text": "Je suis à Kandi et je veux aller à Savè.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Savè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Savè",
+        "via": [
+          "Kandi"
+        ]
+      }
+    },
+    {
+      "id": "dara-0028",
+      "text": "Je veux aller au marché de Dantokpa.",
+      "gold": {
+        "departure": null,
+        "destination": "Dantokpa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dantokpa",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

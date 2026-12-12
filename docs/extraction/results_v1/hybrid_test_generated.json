@@ -1,0 +1,81 @@
+{
+  "backend": "hybrid",
+  "n": 210,
+  "departure": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 187,
+    "fp": 0,
+    "fn": 0
+  },
+  "destination": {
+    "precision": 0.9949,
+    "recall": 0.9899,
+    "f1": 0.9924,
+    "tp": 196,
+    "fp": 1,
+    "fn": 2
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9974,
+    "recall": 0.9948,
+    "f1": 0.9961,
+    "tp": 383,
+    "fp": 1,
+    "fn": 2
+  },
+  "sentence_accuracy": 0.9905,
+  "ci95": {
+    "f1": [
+      0.9897,
+      1.0
+    ],
+    "sentence_accuracy": [
+      0.9762,
+      1.0
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 12,
+  "ms_per_sentence": 70.934,
+  "errors": [
+    {
+      "id": "testgen-00038",
+      "text": "Grand-Popo from Foure, please.",
+      "gold": {
+        "departure": "Foure",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Foure",
+        "destination": "Popo",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00055",
+      "text": "I HAVE TO REACH MASSI TONIGHT, STARTING FROM ZANGNANADO.",
+      "gold": {
+        "departure": "ZANGNANADO",
+        "destination": "MASSI",
+        "via": []
+      },
+      "pred": {
+        "departure": "ZANGNANADO",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

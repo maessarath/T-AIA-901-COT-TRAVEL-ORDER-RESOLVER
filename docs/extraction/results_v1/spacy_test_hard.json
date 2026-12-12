@@ -1,0 +1,168 @@
+{
+  "backend": "spacy",
+  "n": 45,
+  "departure": {
+    "precision": 0.878,
+    "recall": 0.9231,
+    "f1": 0.9,
+    "tp": 36,
+    "fp": 5,
+    "fn": 3
+  },
+  "destination": {
+    "precision": 0.9189,
+    "recall": 0.8718,
+    "f1": 0.8947,
+    "tp": 34,
+    "fp": 3,
+    "fn": 5
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 0.6667,
+    "f1": 0.8,
+    "tp": 2,
+    "fp": 0,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.8974,
+    "recall": 0.8974,
+    "f1": 0.8974,
+    "tp": 70,
+    "fp": 8,
+    "fn": 8
+  },
+  "sentence_accuracy": 0.8,
+  "ms_per_sentence": 6.444,
+  "errors": [
+    {
+      "id": "hard-0004",
+      "text": "Hello, I hope you are well. I am currently in Lokossa. Next Friday I must attend a wedding in Ouidah. Can you suggest a route? Best regards, Albert",
+      "gold": {
+        "departure": "Lokossa",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lokossa",
+        "destination": "Albert",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0005",
+      "text": "Bonjour, je suis à Kandi pour le travail. Je dois rentrer à Porto-Novo samedi. Merci, Grace",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Porto-Novo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kandi",
+        "destination": "samedi",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0014",
+      "text": "I will come back to Comè from Grand-Popo on Sunday.",
+      "gold": {
+        "departure": "Grand-Popo",
+        "destination": "Comè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Comè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0016",
+      "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0017",
+      "text": "Can Paul go from ze to allada?",
+      "gold": {
+        "departure": "ze",
+        "destination": "allada",
+        "via": []
+      },
+      "pred": {
+        "departure": "Paul",
+        "destination": "allada",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0024",
+      "text": "I want to go from the computer to the fridge.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "computer",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0025",
+      "text": "Je veux aller de l'ordinateur au frigo.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "l'ordinateur",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0030",
+      "text": "Je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Natitingou",
+        "via": [
+          "Dassa-Zoumè"
+        ]
+      },
+      "pred": {
+        "departure": "Porto-Novo",
+        "destination": "Dassa-Zoumè",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0042",
+      "text": "Combien de temps pour aller de Ouidah à Lokossa ?",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "temps",
+        "destination": "Lokossa",
+        "via": []
+      }
+    }
+  ]
+}

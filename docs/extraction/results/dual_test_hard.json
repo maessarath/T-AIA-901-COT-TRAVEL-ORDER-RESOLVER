@@ -1,0 +1,52 @@
+{
+  "backend": "dual",
+  "n": 67,
+  "departure": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 59,
+    "fp": 0,
+    "fn": 0
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 60,
+    "fp": 0,
+    "fn": 0
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 15,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 119,
+    "fp": 0,
+    "fn": 0
+  },
+  "sentence_accuracy": 1.0,
+  "ci95": {
+    "f1": [
+      1.0,
+      1.0
+    ],
+    "sentence_accuracy": [
+      1.0,
+      1.0
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 6,
+  "ms_per_sentence": 295.731,
+  "errors": []
+}

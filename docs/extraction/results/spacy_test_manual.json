@@ -1,0 +1,179 @@
+{
+  "backend": "spacy",
+  "n": 40,
+  "departure": {
+    "precision": 0.8649,
+    "recall": 0.8205,
+    "f1": 0.8421,
+    "tp": 32,
+    "fp": 5,
+    "fn": 7
+  },
+  "destination": {
+    "precision": 0.9714,
+    "recall": 0.8718,
+    "f1": 0.9189,
+    "tp": 34,
+    "fp": 1,
+    "fn": 5
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 3,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9167,
+    "recall": 0.8462,
+    "f1": 0.88,
+    "tp": 66,
+    "fp": 6,
+    "fn": 12
+  },
+  "sentence_accuracy": 0.775,
+  "ci95": {
+    "f1": [
+      0.7919,
+      0.9517
+    ],
+    "sentence_accuracy": [
+      0.65,
+      0.9
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 0,
+  "ms_per_sentence": 2.823,
+  "errors": [
+    {
+      "id": "manual-0008",
+      "text": "Please save me a seat to Save, I am leaving Dassa-Zoume tonight.",
+      "gold": {
+        "departure": "Dassa-Zoume",
+        "destination": "Save",
+        "via": []
+      },
+      "pred": {
+        "departure": "save",
+        "destination": "Save",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0009",
+      "text": "My friend Nikki lives in Kandi and I start in Malanville.",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Malanville",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0017",
+      "text": "Bohicon - Savalou, two tickets.",
+      "gold": {
+        "departure": "Bohicon",
+        "destination": "Savalou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bohicon - Savalou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0021",
+      "text": "Departure: Lokossa. Destination: Aplahoué.",
+      "gold": {
+        "departure": "Lokossa",
+        "destination": "Aplahoué",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Aplahoué",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0025",
+      "text": "My mother is in Ouidah; I am in Cotonou and I want to join her.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0026",
+      "text": "Grand Popo from Ouidah please.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Grand Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": "Popo",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0031",
+      "text": "Cotonou is where I am, I want to go to Porto-Novo.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Porto-Novo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Porto-Novo",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0034",
+      "text": "I want to go to the city of Lokossa from the town of Comè.",
+      "gold": {
+        "departure": "Comè",
+        "destination": "Lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lokossa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0040",
+      "text": "Nikki and I want to go from Kandi to Banikoara.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Banikoara",
+        "via": []
+      },
+      "pred": {
+        "departure": "Nikki",
+        "destination": "Banikoara",
+        "via": []
+      }
+    }
+  ]
+}

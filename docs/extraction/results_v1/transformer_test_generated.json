@@ -1,0 +1,179 @@
+{
+  "backend": "transformer",
+  "n": 210,
+  "departure": {
+    "precision": 1.0,
+    "recall": 0.9947,
+    "f1": 0.9973,
+    "tp": 186,
+    "fp": 0,
+    "fn": 1
+  },
+  "destination": {
+    "precision": 0.9948,
+    "recall": 0.9596,
+    "f1": 0.9769,
+    "tp": 190,
+    "fp": 1,
+    "fn": 8
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9973,
+    "recall": 0.9766,
+    "f1": 0.9869,
+    "tp": 376,
+    "fp": 1,
+    "fn": 9
+  },
+  "sentence_accuracy": 0.9571,
+  "ci95": {
+    "f1": [
+      0.9776,
+      0.9948
+    ],
+    "sentence_accuracy": [
+      0.9286,
+      0.981
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 12,
+  "ms_per_sentence": 54.803,
+  "errors": [
+    {
+      "id": "testgen-00036",
+      "text": "Ouidah from Alibori, please.",
+      "gold": {
+        "departure": "Alibori",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Alibori",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00038",
+      "text": "Grand-Popo from Foure, please.",
+      "gold": {
+        "departure": "Foure",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Foure",
+        "destination": "Popo",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00039",
+      "text": "Good morning, Boukoumbé from Toukountouna, please.",
+      "gold": {
+        "departure": "Toukountouna",
+        "destination": "Boukoumbé",
+        "via": []
+      },
+      "pred": {
+        "departure": "Toukountouna",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00040",
+      "text": "Please, Ouidah from Derou Garou, please.",
+      "gold": {
+        "departure": "Derou Garou",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Derou Garou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00042",
+      "text": "Hello, Ouidah from Lokogohoue, please.",
+      "gold": {
+        "departure": "Lokogohoue",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lokogohoue",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00043",
+      "text": "please, djidja from come, please.",
+      "gold": {
+        "departure": "come",
+        "destination": "djidja",
+        "via": []
+      },
+      "pred": {
+        "departure": "come",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00044",
+      "text": "Hello, Djougou from Zoungue, please.",
+      "gold": {
+        "departure": "Zoungue",
+        "destination": "Djougou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zoungue",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00055",
+      "text": "I HAVE TO REACH MASSI TONIGHT, STARTING FROM ZANGNANADO.",
+      "gold": {
+        "departure": "ZANGNANADO",
+        "destination": "MASSI",
+        "via": []
+      },
+      "pred": {
+        "departure": "ZANGNANADO",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00190",
+      "text": "Hi, I'm stuck in Copargo, any way to get to Atacora as soon as possible? Regards, Nikki",
+      "gold": {
+        "departure": "Copargo",
+        "destination": "Atacora",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Atacora",
+        "via": []
+      }
+    }
+  ]
+}

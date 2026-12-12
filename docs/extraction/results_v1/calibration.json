@@ -1,0 +1,52 @@
+{
+  "backend": "transformer",
+  "places": 1391,
+  "ece": 0.0064,
+  "bins": [
+    {
+      "bin": "[0.00 ; 0.50[",
+      "n": 1,
+      "confidence": 0.492,
+      "accuracy": 1.0
+    },
+    {
+      "bin": "[0.50 ; 0.70[",
+      "n": 2,
+      "confidence": 0.629,
+      "accuracy": 1.0
+    },
+    {
+      "bin": "[0.70 ; 0.80[",
+      "n": 2,
+      "confidence": 0.751,
+      "accuracy": 1.0
+    },
+    {
+      "bin": "[0.80 ; 0.90[",
+      "n": 5,
+      "confidence": 0.839,
+      "accuracy": 0.2
+    },
+    {
+      "bin": "[0.90 ; 0.95[",
+      "n": 5,
+      "confidence": 0.921,
+      "accuracy": 0.8
+    },
+    {
+      "bin": "[0.95 ; 0.99[",
+      "n": 27,
+      "confidence": 0.976,
+      "accuracy": 0.889
+    },
+    {
+      "bin": "[0.99 ; 1.00[",
+      "n": 1349,
+      "confidence": 0.999,
+      "accuracy": 0.999
+    }
+  ],
+  "target_precision": 0.99,
+  "threshold": 0.492,
+  "share_to_confirm": 0.0007
+}

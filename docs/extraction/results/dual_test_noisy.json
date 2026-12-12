@@ -1,0 +1,306 @@
+{
+  "backend": "dual",
+  "n": 300,
+  "departure": {
+    "precision": 0.9783,
+    "recall": 0.9783,
+    "f1": 0.9783,
+    "tp": 271,
+    "fp": 6,
+    "fn": 6
+  },
+  "destination": {
+    "precision": 0.9821,
+    "recall": 0.9648,
+    "f1": 0.9734,
+    "tp": 274,
+    "fp": 5,
+    "fn": 10
+  },
+  "via": {
+    "precision": 0.7083,
+    "recall": 1.0,
+    "f1": 0.8293,
+    "tp": 17,
+    "fp": 7,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9802,
+    "recall": 0.9715,
+    "f1": 0.9758,
+    "tp": 545,
+    "fp": 11,
+    "fn": 16
+  },
+  "sentence_accuracy": 0.9467,
+  "ci95": {
+    "f1": [
+      0.9639,
+      0.9869
+    ],
+    "sentence_accuracy": [
+      0.92,
+      0.97
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 5,
+  "ms_per_sentence": 286.621,
+  "errors": [
+    {
+      "id": "noisy-00010",
+      "text": "Hi, I need to get to Marsei lle tomorrow morning",
+      "gold": {
+        "departure": null,
+        "destination": "Marsei lle",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Marsei",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00076",
+      "text": "kundohounhoue, koua nde and thn fo-bure-peulh.",
+      "gold": {
+        "departure": "kundohounhoue",
+        "destination": "fo-bure-peulh",
+        "via": [
+          "koua nde"
+        ]
+      },
+      "pred": {
+        "departure": "kundohounhoue",
+        "destination": "-bure-peulh",
+        "via": [
+          "koua nde",
+          "fo"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00093",
+      "text": "Hi, Abomey Kalavi - Natitignou as soon as possible",
+      "gold": {
+        "departure": "Abomey Kalavi",
+        "destination": "Natitignou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Abomey",
+        "destination": "Natitignou",
+        "via": [
+          "Kalavi"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00101",
+      "text": "Hi, Bordeaaux, Gbedj ougo and thhen Sine ndé.",
+      "gold": {
+        "departure": "Bordeaaux",
+        "destination": "Sine ndé",
+        "via": [
+          "Gbedj ougo"
+        ]
+      },
+      "pred": {
+        "departure": "Bordeaaux",
+        "destination": "ndé",
+        "via": [
+          "Gbedj ougo",
+          "Sine"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00104",
+      "text": "Trrip Bass ila Plateaau, thanks",
+      "gold": {
+        "departure": "Bass ila",
+        "destination": "Plateaau",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bass",
+        "destination": "Plateaau",
+        "via": [
+          "ila"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00106",
+      "text": "ganndo-dari - ouagadogou",
+      "gold": {
+        "departure": "ganndo-dari",
+        "destination": "ouagadogou",
+        "via": []
+      },
+      "pred": {
+        "departure": "ganndo",
+        "destination": "ouagadogou",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00127",
+      "text": "hi like bassla zè and thn tori-ada",
+      "gold": {
+        "departure": "bassla",
+        "destination": "tori-ada",
+        "via": [
+          "zè"
+        ]
+      },
+      "pred": {
+        "departure": "bassla",
+        "destination": "-ada",
+        "via": [
+          "zè",
+          "tori"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00139",
+      "text": "hey trrip poobè litto ral",
+      "gold": {
+        "departure": "poobè",
+        "destination": "litto ral",
+        "via": []
+      },
+      "pred": {
+        "departure": "poobè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00147",
+      "text": "good morning is there a bush txai setting off from aix en proence um to the city um of daakar by bus",
+      "gold": {
+        "departure": "aix en proence",
+        "destination": "daakar",
+        "via": []
+      },
+      "pred": {
+        "departure": "aix",
+        "destination": "daakar",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00167",
+      "text": "PORTO NOOVO NKKI, THANKS",
+      "gold": {
+        "departure": "PORTO NOOVO",
+        "destination": "NKKI",
+        "via": []
+      },
+      "pred": {
+        "departure": "NOOVO",
+        "destination": "NKKI",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00178",
+      "text": "dogbbo kétuo and tehn ifnagni",
+      "gold": {
+        "departure": "dogbbo",
+        "destination": "ifnagni",
+        "via": [
+          "kétuo"
+        ]
+      },
+      "pred": {
+        "departure": "dogbbo",
+        "destination": null,
+        "via": [
+          "kétuo",
+          "ifnagni"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00183",
+      "text": "Excuse me, I want to go from Save boud for Tofffo, thanks.",
+      "gold": {
+        "departure": "Save",
+        "destination": "Tofffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Save boud",
+        "destination": "Tofffo",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00196",
+      "text": "Zè, Abidajn and ten Cvè.",
+      "gold": {
+        "departure": "Zè",
+        "destination": "Cvè",
+        "via": [
+          "Abidajn"
+        ]
+      },
+      "pred": {
+        "departure": "Zè",
+        "destination": null,
+        "via": [
+          "Abidajn",
+          "Cvè"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00210",
+      "text": "i have a meeting in dakaar but me uh i am in svaè",
+      "gold": {
+        "departure": "svaè",
+        "destination": "dakaar",
+        "via": []
+      },
+      "pred": {
+        "departure": "svaè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00261",
+      "text": "hi abbuja so - mannonfi",
+      "gold": {
+        "departure": "abbuja",
+        "destination": "mannonfi",
+        "via": []
+      },
+      "pred": {
+        "departure": "abbuja",
+        "destination": "so - mannonfi",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00262",
+      "text": "avrankoou lile",
+      "gold": {
+        "departure": "avrankoou",
+        "destination": "lile",
+        "via": []
+      },
+      "pred": {
+        "departure": "avrankoou",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

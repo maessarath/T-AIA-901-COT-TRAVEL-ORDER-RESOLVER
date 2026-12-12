@@ -1,0 +1,754 @@
+{
+  "backend": "hybrid",
+  "n": 177,
+  "departure": {
+    "precision": 0.8696,
+    "recall": 0.7843,
+    "f1": 0.8247,
+    "tp": 120,
+    "fp": 18,
+    "fn": 33
+  },
+  "destination": {
+    "precision": 0.8938,
+    "recall": 0.8667,
+    "f1": 0.88,
+    "tp": 143,
+    "fp": 17,
+    "fn": 22
+  },
+  "via": {
+    "precision": 0.6667,
+    "recall": 0.8462,
+    "f1": 0.7458,
+    "tp": 22,
+    "fp": 11,
+    "fn": 4
+  },
+  "micro_dep_arr": {
+    "precision": 0.8826,
+    "recall": 0.827,
+    "f1": 0.8539,
+    "tp": 263,
+    "fp": 35,
+    "fn": 55
+  },
+  "sentence_accuracy": 0.7345,
+  "ci95": {
+    "f1": [
+      0.8095,
+      0.8951
+    ],
+    "sentence_accuracy": [
+      0.6667,
+      0.8023
+    ]
+  },
+  "role_swaps": 1,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 8,
+  "ms_per_sentence": 297.195,
+  "errors": [
+    {
+      "id": "tr-dara-0015",
+      "text": "I need a ticket from Ketu to Pobè for next week.",
+      "gold": {
+        "departure": "Kétou",
+        "destination": "Pobè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ketu",
+        "destination": "Pobè",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-hard-0022",
+      "text": "I'm leaving Cadjehun to go to Ganvié.",
+      "gold": {
+        "departure": "Cadjèhoun",
+        "destination": "Ganvié",
+        "via": []
+      },
+      "pred": {
+        "departure": "Cadjehun",
+        "destination": "Ganvié",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-hard-0059",
+      "text": "A zem to go from Akpakpa to Red Star.",
+      "gold": {
+        "departure": "Akpakpa",
+        "destination": "Étoile Rouge",
+        "via": []
+      },
+      "pred": {
+        "departure": "Akpakpa",
+        "destination": "Red Star",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-hard-0060",
+      "text": "I'm going to Agossou's in Bohicon. I'm leaving Porto.",
+      "gold": {
+        "departure": "Porto",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": "Porto",
+        "destination": null,
+        "via": [
+          "Bohicon"
+        ]
+      }
+    },
+    {
+      "id": "tr-hard-0063",
+      "text": "How much to get from Cotonou to Lomé by Hillacondji ?",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Lomé",
+        "via": [
+          "Hillacondji"
+        ]
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": "Lomé",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00203",
+      "text": "There's a bus on the way from Glazoé to Natitingou, thank you.",
+      "gold": {
+        "departure": "glazoué",
+        "destination": "natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Glazoé",
+        "destination": "Natitingou",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00038",
+      "text": "Hello, I want to take the bus from Aix-en-Provence to N'Dalila this weekend.",
+      "gold": {
+        "departure": "Aix-en-Provence",
+        "destination": "N'Dali",
+        "via": []
+      },
+      "pred": {
+        "departure": "Aix-en-Provence",
+        "destination": "N'Dalila",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00275",
+      "text": "Did it get cold?",
+      "gold": {
+        "departure": null,
+        "destination": "glazoué",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00020",
+      "text": "Hello, I need a cab with a bus to Cove de Save.",
+      "gold": {
+        "departure": "Save",
+        "destination": "Cove",
+        "via": []
+      },
+      "pred": {
+        "departure": "Save",
+        "destination": "Cove de Save",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00047",
+      "text": "I'd like to go to the department of agbangnizoun, thank you.",
+      "gold": {
+        "departure": "ze",
+        "destination": "agbangnizoun",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "agbangnizoun",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00218",
+      "text": "I'm going back to the village of Semè-Podji, Athiémé.",
+      "gold": {
+        "departure": "Athiémé",
+        "destination": "Sèmè-Podji",
+        "via": []
+      },
+      "pred": {
+        "departure": "Semè-Podji",
+        "destination": "Athiémé",
+        "via": [
+          "Podji"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00115",
+      "text": "I want to go from the coast as soon as I get to Abomey-Kalavi with my friend Ahouansou.",
+      "gold": {
+        "departure": "littoral",
+        "destination": "abomey-calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Abomey-Kalavi",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00024",
+      "text": "I want to take the bus as soon as I get to Djidja leaving the coast in the morning.",
+      "gold": {
+        "departure": "littoral",
+        "destination": "djidja",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Djidja",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00093",
+      "text": "I'm going to Hueyogbe, but I'm going through Bembereque.",
+      "gold": {
+        "departure": null,
+        "destination": "houéyogbé",
+        "via": [
+          "bembèrèkè"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Hueyogbe",
+        "via": [
+          "Bembereque"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00097",
+      "text": "I wish I had a ticket to Djogoo's Lokossa.",
+      "gold": {
+        "departure": "DJOUGOU",
+        "destination": "LOKOSSA",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Lokossa",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00106",
+      "text": "from chaourou to hearinhi",
+      "gold": {
+        "departure": "tchaourou",
+        "destination": "ouinhi",
+        "via": []
+      },
+      "pred": {
+        "departure": "chaourou",
+        "destination": "hearinhi",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00219",
+      "text": "Take me to the comedy and I'm in Niamey, please.",
+      "gold": {
+        "departure": "niamey",
+        "destination": "comè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Niamey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00237",
+      "text": "I want to go to the dogbo department by bus.",
+      "gold": {
+        "departure": "dogbo",
+        "destination": "ze",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "dogbo",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00117",
+      "text": "Bjr, I want to reach zangnanado by adjohoun and tanguieta, without passing by savalou.",
+      "gold": {
+        "departure": null,
+        "destination": "zangnanado",
+        "via": [
+          "adjohoun",
+          "tanguiéta"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "zangnanado",
+        "via": [
+          "adjohoun",
+          "tanguieta",
+          "savalou"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00179",
+      "text": "Hi, I'm leaving Tori Station and take me to Adjahonme tomorrow morning.",
+      "gold": {
+        "departure": "Tori Gare",
+        "destination": "Adjahonme",
+        "via": []
+      },
+      "pred": {
+        "departure": "Tori Station",
+        "destination": "Adjahonme",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00135",
+      "text": "Take me to toffo and I'll be on the coast by bus.",
+      "gold": {
+        "departure": "littoral",
+        "destination": "toffo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "toffo",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00187",
+      "text": "Hi, I'm going back to the village at Akpro-Misserete, Nikki's, thank you.",
+      "gold": {
+        "departure": "Nikki",
+        "destination": "Akpro-Misserete",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Akpro-Misserete",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00019",
+      "text": "Hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey",
+      "gold": {
+        "departure": "save",
+        "destination": "come",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00261",
+      "text": "Hello, I want to reach Kuande by Ottola and Zou, without passing through Dakar.",
+      "gold": {
+        "departure": null,
+        "destination": "kouande",
+        "via": [
+          "ottola",
+          "zou"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kuande",
+        "via": [
+          "Ottola",
+          "Zou",
+          "Dakar"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00132",
+      "text": "Good afternoon, Guinagourou-Peulh Boukoumbe",
+      "gold": {
+        "departure": "Guinagourou-Peulh",
+        "destination": "Boukoumbe",
+        "via": []
+      },
+      "pred": {
+        "departure": "Guinagourou",
+        "destination": "Peulh Boukoumbe",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00043",
+      "text": "Zem avlekete alibori, thank you",
+      "gold": {
+        "departure": "avlekete",
+        "destination": "alibori",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "alibori",
+        "via": [
+          "avlekete"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00039",
+      "text": "I'm in Chalinga and I'd like to join Nikki, please.",
+      "gold": {
+        "departure": "Tchalinga",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "Chalinga",
+        "destination": "Nikki",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00126",
+      "text": "Well, I'd like a ticket to the memorial department when I get to Kandy, if you'll excuse me.",
+      "gold": {
+        "departure": "BEMBÈRÈKÈ",
+        "destination": "KANDI",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kandy",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00230",
+      "text": "Hi, how are we going?",
+      "gold": {
+        "departure": null,
+        "destination": "bante",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00172",
+      "text": "I'd like to join the comé by borgou and bembereque, but not by plateau.",
+      "gold": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "borgou",
+          "bembèrèkè"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "comé",
+        "via": [
+          "borgou",
+          "bembereque"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00196",
+      "text": "bjr, d'ais-en-provence a ifangni",
+      "gold": {
+        "departure": "aix-en-provence",
+        "destination": "ifangni",
+        "via": []
+      },
+      "pred": {
+        "departure": "ais-en-provence",
+        "destination": "ifangni",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00081",
+      "text": "Hello, I'd like a ticket to the Abomey-Kalavi Gogounou on the bus.",
+      "gold": {
+        "departure": "gogounou",
+        "destination": "abomey-calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Gogounou",
+        "destination": "Abomey-Kalavi Gogounou",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00090",
+      "text": "I'm leaving the coma and I'm going to zangnanado, thank you.",
+      "gold": {
+        "departure": "comè",
+        "destination": "zangnanado",
+        "via": []
+      },
+      "pred": {
+        "departure": "coma",
+        "destination": "zangnanado",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00153",
+      "text": "Hello, I'm in Ifanni but I'm going back to the village to Saint-Etienne.",
+      "gold": {
+        "departure": "ifangni",
+        "destination": "saint-étienne",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ifanni",
+        "destination": "Saint-Etienne",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00272",
+      "text": "I live in Kempomasse, Copargo with my friend Kofi.",
+      "gold": {
+        "departure": "COPARGO",
+        "destination": "KPOMASSÈ",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kempomasse",
+        "destination": "Copargo",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00274",
+      "text": "Hi, I want to go as soon as I get to Paris from Natingou.",
+      "gold": {
+        "departure": "natitingou",
+        "destination": "paris",
+        "via": []
+      },
+      "pred": {
+        "departure": "Natingou",
+        "destination": "Paris",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00070",
+      "text": "Please, I want to reach Abuja by djakotomey and huayyogbe, without passing through cove.",
+      "gold": {
+        "departure": null,
+        "destination": "abuja",
+        "via": [
+          "djakotomey",
+          "houéyogbé"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Abuja",
+        "via": [
+          "djakotomey",
+          "huayyogbe",
+          "cove"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00122",
+      "text": "Hello, I'd like to go to Zé, Agégué, please.",
+      "gold": {
+        "departure": "aguégués",
+        "destination": "zè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Agégué",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00171",
+      "text": "Please, there's a bus arriving at Toviklin from Chaurou with my friend Gbaguidi.",
+      "gold": {
+        "departure": "Tchaourou",
+        "destination": "Toviklin",
+        "via": []
+      },
+      "pred": {
+        "departure": "Chaurou",
+        "destination": "Toviklin",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00016",
+      "text": "Zem ko-koumolou nikki please",
+      "gold": {
+        "departure": "ko-koumolou",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zem ko",
+        "destination": "nikki",
+        "via": [
+          "koumolou"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00300",
+      "text": "Hello, I want to go to the department of Oesse with arrie a rennes, thank you.",
+      "gold": {
+        "departure": "ouesse",
+        "destination": "rennes",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Oesse",
+        "via": [
+          "rennes"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00243",
+      "text": "I want to take the bus to Brignamaro departure on Monday.",
+      "gold": {
+        "departure": "brignamaro",
+        "destination": "n'dasso",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Brignamaro",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00175",
+      "text": "Hello, I'm going back to the village of A cove but I find myself safe.",
+      "gold": {
+        "departure": "save",
+        "destination": "cove",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "A cove",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00184",
+      "text": "Take me to Toviklin, from Oume.",
+      "gold": {
+        "departure": "Oueme",
+        "destination": "Toviklin",
+        "via": []
+      },
+      "pred": {
+        "departure": "Oume",
+        "destination": "Toviklin",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00099",
+      "text": "I live in Galilee and I'd like to join Marseille.",
+      "gold": {
+        "departure": "galiel",
+        "destination": "marseille",
+        "via": []
+      },
+      "pred": {
+        "departure": "Galilee",
+        "destination": "Marseille",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00089",
+      "text": "I'd like a ticket to depart from St. Stephen's to Copargo, please.",
+      "gold": {
+        "departure": "Saint-Etienne",
+        "destination": "Copargo",
+        "via": []
+      },
+      "pred": {
+        "departure": "St. Stephen's",
+        "destination": "Copargo",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00292",
+      "text": "zem will add banikoara with my friend akpovi",
+      "gold": {
+        "departure": "accra",
+        "destination": "banikoara",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "banikoara",
+        "via": []
+      }
+    }
+  ]
+}

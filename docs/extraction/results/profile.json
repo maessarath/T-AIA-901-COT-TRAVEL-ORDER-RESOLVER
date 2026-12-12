@@ -1,0 +1,26 @@
+[
+  {
+    "backend": "rules",
+    "load_seconds": 0.03,
+    "ms_median": 0.18,
+    "ms_p95": 0.43,
+    "memory_mb": 2.0,
+    "n": 150
+  },
+  {
+    "backend": "spacy",
+    "load_seconds": 4.28,
+    "ms_median": 1.93,
+    "ms_p95": 2.53,
+    "memory_mb": 251.0,
+    "n": 150
+  },
+  {
+    "backend": "transformer",
+    "load_seconds": 9.02,
+    "ms_median": 154.77,
+    "ms_p95": 201.65,
+    "memory_mb": 1608.0,
+    "n": 100
+  }
+]

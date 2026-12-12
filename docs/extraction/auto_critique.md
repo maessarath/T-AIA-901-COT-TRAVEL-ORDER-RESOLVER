@@ -61,3 +61,16 @@ Revue critique de ce qui a été fait le 12 décembre 2026 : chaque faiblesse tr
 
 - Une ville **détruite par la traduction ou la reconnaissance vocale** (« boycott » pour Bohicon) : l'extraction peut rendre le mot à la bonne place, mais seule une correction en amont (prompt de Dara, protection des noms propres chez David) ou en aval (normalisation de Haryis) peut retrouver la ville.
 - Le **contexte de conversation** (« depuis chez moi », « là-bas ») : l'orchestrateur doit demander l'information manquante (`MISSING_PLACE`).
+
+## 5. Après la version 2 : ce qui reste imparfait
+
+- **Même auteur pour les formulations et les cas difficiles** : 8 des 67 phrases de `test_hard` ont une structure présente à
+  l'entraînement. Mesure sévère (`results/novel_structure.json`) : sur les seules phrases de structure nouvelle, mDeBERTa
+  réussit 93,5 à 100 % des phrases selon le jeu. Les jeux vraiment indépendants restent petits (31 phrases de Dara).
+- **Erreurs connues** : « Je veux aller au marché de Dantokpa » (Dantokpa pris pour le départ) ; « My friend Nikki lives in
+  Nikki, I am leaving Parakou to see her » (le modèle livré ne rend pas la destination). Les règles ignorent « je suis à X » :
+  non corrigé, pour ne pas régler les règles sur le jeu indépendant de Dara.
+- **Le modèle livré (`--final`) a vu toutes les formulations** : ses scores sur nos jeux de test ne mesurent plus la
+  généralisation. Les chiffres à citer sont ceux des graines 1 à 3 (benchmark.md).
+- **Intégration** : le module factice de l'étape 5 rejette « je monte sur Parakou » (`NOT_TRIP`) ; les étapes `via` sont
+  rendues dans l'ordre mais l'itinéraire ne les utilise pas encore.

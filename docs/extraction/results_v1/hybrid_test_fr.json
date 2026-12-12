@@ -1,0 +1,155 @@
+{
+  "backend": "hybrid",
+  "n": 144,
+  "departure": {
+    "precision": 0.9771,
+    "recall": 0.9697,
+    "f1": 0.9734,
+    "tp": 128,
+    "fp": 3,
+    "fn": 4
+  },
+  "destination": {
+    "precision": 0.9847,
+    "recall": 0.9773,
+    "f1": 0.981,
+    "tp": 129,
+    "fp": 2,
+    "fn": 3
+  },
+  "via": {
+    "precision": 0.8462,
+    "recall": 1.0,
+    "f1": 0.9167,
+    "tp": 11,
+    "fp": 2,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9809,
+    "recall": 0.9735,
+    "f1": 0.9772,
+    "tp": 257,
+    "fp": 5,
+    "fn": 7
+  },
+  "sentence_accuracy": 0.9514,
+  "ci95": {
+    "f1": [
+      0.9594,
+      0.9926
+    ],
+    "sentence_accuracy": [
+      0.9167,
+      0.9861
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 12,
+  "ms_per_sentence": 106.968,
+  "errors": [
+    {
+      "id": "testfr-00022",
+      "text": "SALUT, JE ME TROUVE À KLOUÉKANMEY, QUEL EST LE TRAJET LE PLUS RAPIDE VERS PARIS ?",
+      "gold": {
+        "departure": "KLOUÉKANMEY",
+        "destination": "PARIS",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "PARIS",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00024",
+      "text": "Bonjour, Billet pour Allada au depart de Kandi dimanche soir.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Allada",
+        "via": []
+      },
+      "pred": {
+        "departure": "Billet",
+        "destination": "Allada",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00034",
+      "text": "Zogba Trekou depuis Klouékanmey, s'il vous plaît.",
+      "gold": {
+        "departure": "Klouékanmey",
+        "destination": "Zogba Trekou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Klouékanmey",
+        "destination": "Trekou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00036",
+      "text": "Salut, Couffo depuis Kalale, s'il vous plait.",
+      "gold": {
+        "departure": "Kalale",
+        "destination": "Couffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kalale",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00056",
+      "text": "Trajet Come Sekou.",
+      "gold": {
+        "departure": "Come",
+        "destination": "Sekou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Trajet",
+        "destination": "Sekou",
+        "via": [
+          "Come"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00059",
+      "text": "Trajet Come Ze.",
+      "gold": {
+        "departure": "Come",
+        "destination": "Ze",
+        "via": []
+      },
+      "pred": {
+        "departure": "Trajet",
+        "destination": "Ze",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00061",
+      "text": "trajet dooke-sedje challa ogoi guedon.",
+      "gold": {
+        "departure": "dooke-sedje",
+        "destination": "challa ogoi guedon",
+        "via": []
+      },
+      "pred": {
+        "departure": "dooke-sedje",
+        "destination": "guedon",
+        "via": [
+          "challa ogoi"
+        ]
+      }
+    }
+  ]
+}

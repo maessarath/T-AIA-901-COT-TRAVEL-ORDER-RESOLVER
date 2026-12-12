@@ -1,0 +1,417 @@
+{
+  "backend": "spacy_pretrained",
+  "n": 31,
+  "departure": {
+    "precision": 0.5,
+    "recall": 0.08,
+    "f1": 0.1379,
+    "tp": 2,
+    "fp": 2,
+    "fn": 23
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 0.2857,
+    "f1": 0.4444,
+    "tp": 8,
+    "fp": 0,
+    "fn": 20
+  },
+  "via": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.8333,
+    "recall": 0.1887,
+    "f1": 0.3077,
+    "tp": 10,
+    "fp": 2,
+    "fn": 43
+  },
+  "sentence_accuracy": 0.1613,
+  "ci95": {
+    "f1": [
+      0.1613,
+      0.4444
+    ],
+    "sentence_accuracy": [
+      0.0323,
+      0.2903
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 3,
+  "ms_per_sentence": 8.83,
+  "errors": [
+    {
+      "id": "dara-0001",
+      "text": "Je veux aller de Cotonou à Parakou demain matin.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Parakou",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0002",
+      "text": "Je voudrais un billet de Porto-Novo pour Cotonou ce soir.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Cotonou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0003",
+      "text": "Comment aller d'Abomey-Calavi à Ouidah ?",
+      "gold": {
+        "departure": "Abomey-Calavi",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0004",
+      "text": "Je pars d'Abomey pour Bohicon samedi.",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0005",
+      "text": "Je dois être à Natitingou lundi, je pars de Djougou.",
+      "gold": {
+        "departure": "Djougou",
+        "destination": "Natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0006",
+      "text": "Y a-t-il un bus de Lokossa vers Allada ce matin ?",
+      "gold": {
+        "departure": "Lokossa",
+        "destination": "Allada",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Allada",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0007",
+      "text": "Réserve-moi une place de Kandi à Malanville, s'il te plaît.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Malanville",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0008",
+      "text": "Je voudrais rejoindre Savè en partant de Dassa-Zoumè.",
+      "gold": {
+        "departure": "Dassa-Zoumè",
+        "destination": "Savè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0009",
+      "text": "Un aller simple de Pobè à Kétou, s'il vous plaît.",
+      "gold": {
+        "departure": "Pobè",
+        "destination": "Kétou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0010",
+      "text": "Je veux quitter Parakou pour Cotonou le 24 décembre.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Cotonou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0011",
+      "text": "Quel est le trajet le plus rapide de Bohicon à Porto-Novo ?",
+      "gold": {
+        "departure": "Bohicon",
+        "destination": "Porto-Novo",
+        "via": []
+      },
+      "pred": {
+        "departure": "de Bohicon à",
+        "destination": "Porto-Novo",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0012",
+      "text": "Mon frère part de Ouidah et va à Lokossa vendredi.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "de Ouidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0013",
+      "text": "Je cherche un car de Malanville à Kandi pour demain.",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0014",
+      "text": "Je vais d'Allada à Abomey-Calavi cet après-midi.",
+      "gold": {
+        "departure": "Allada",
+        "destination": "Abomey-Calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0015",
+      "text": "Il me faut un billet de Kétou à Pobè pour la semaine prochaine.",
+      "gold": {
+        "departure": "Kétou",
+        "destination": "Pobè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0016",
+      "text": "Je pars de Dassa-Zoumè et je descends à Abomey.",
+      "gold": {
+        "departure": "Dassa-Zoumè",
+        "destination": "Abomey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0017",
+      "text": "Peux-tu me trouver un trajet de Savè à Djougou ?",
+      "gold": {
+        "departure": "Savè",
+        "destination": "Djougou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0019",
+      "text": "Mon père arrive de Porto-Novo, il va à Ouidah.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Ouidah",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0020",
+      "text": "De Cotonou à Abomey-Calavi, combien de temps faut-il ?",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Abomey-Calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0021",
+      "text": "Je rentre de Djougou à Natitingou ce soir.",
+      "gold": {
+        "departure": "Djougou",
+        "destination": "Natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0022",
+      "text": "Un aller-retour d'Abomey à Bohicon, s'il vous plaît.",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0023",
+      "text": "Je voudrais partir de Lokossa pour aller à Dassa-Zoumè.",
+      "gold": {
+        "departure": "Lokossa",
+        "destination": "Dassa-Zoumè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0024",
+      "text": "Je suis à Kandi et je veux aller à Savè.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Savè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0028",
+      "text": "Je veux aller au marché de Dantokpa.",
+      "gold": {
+        "departure": null,
+        "destination": "Dantokpa",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0029",
+      "text": "Je pars de Godomey pour aller à Ganhi.",
+      "gold": {
+        "departure": "Godomey",
+        "destination": "Ganhi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0031",
+      "text": "Je veux aller à Savalou.",
+      "gold": {
+        "departure": null,
+        "destination": "Savalou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

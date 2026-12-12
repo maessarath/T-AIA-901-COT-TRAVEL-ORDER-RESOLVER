@@ -1,0 +1,72 @@
+{
+  "backend": "hybrid",
+  "n": 300,
+  "departure": {
+    "precision": 0.9963,
+    "recall": 0.9963,
+    "f1": 0.9963,
+    "tp": 270,
+    "fp": 1,
+    "fn": 1
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 273,
+    "fp": 0,
+    "fn": 0
+  },
+  "via": {
+    "precision": 0.9167,
+    "recall": 1.0,
+    "f1": 0.9565,
+    "tp": 11,
+    "fp": 1,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9982,
+    "recall": 0.9982,
+    "f1": 0.9982,
+    "tp": 543,
+    "fp": 1,
+    "fn": 1
+  },
+  "sentence_accuracy": 0.9967,
+  "ci95": {
+    "f1": [
+      0.9944,
+      1.0
+    ],
+    "sentence_accuracy": [
+      0.99,
+      1.0
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 19,
+  "ms_per_sentence": 283.443,
+  "errors": [
+    {
+      "id": "testgen-00257",
+      "text": "Hey, Akpro-Misserete, Ahoyeye and then Save.",
+      "gold": {
+        "departure": "Akpro-Misserete",
+        "destination": "Save",
+        "via": [
+          "Ahoyeye"
+        ]
+      },
+      "pred": {
+        "departure": "Akpro",
+        "destination": "Save",
+        "via": [
+          "Misserete",
+          "Ahoyeye"
+        ]
+      }
+    }
+  ]
+}

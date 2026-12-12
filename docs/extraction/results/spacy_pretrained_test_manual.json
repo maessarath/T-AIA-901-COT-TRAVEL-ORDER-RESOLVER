@@ -1,0 +1,481 @@
+{
+  "backend": "spacy_pretrained",
+  "n": 40,
+  "departure": {
+    "precision": 0.95,
+    "recall": 0.4872,
+    "f1": 0.6441,
+    "tp": 19,
+    "fp": 1,
+    "fn": 20
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 0.4615,
+    "f1": 0.6316,
+    "tp": 18,
+    "fp": 0,
+    "fn": 21
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5,
+    "tp": 1,
+    "fp": 0,
+    "fn": 2
+  },
+  "micro_dep_arr": {
+    "precision": 0.9737,
+    "recall": 0.4744,
+    "f1": 0.6379,
+    "tp": 37,
+    "fp": 1,
+    "fn": 41
+  },
+  "sentence_accuracy": 0.25,
+  "ci95": {
+    "f1": [
+      0.5273,
+      0.7317
+    ],
+    "sentence_accuracy": [
+      0.125,
+      0.4
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 0,
+  "ms_per_sentence": 7.839,
+  "errors": [
+    {
+      "id": "manual-0001",
+      "text": "I want to go from Cotonou to Parakou.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Parakou",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0003",
+      "text": "I would like to go from Porto-Novo to Abomey tomorrow morning.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Abomey",
+        "via": []
+      },
+      "pred": {
+        "departure": "Porto-Novo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0004",
+      "text": "one ticket cotonou bohicon please",
+      "gold": {
+        "departure": "cotonou",
+        "destination": "bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0005",
+      "text": "I'm in Ouidah, take me to Grand-Popo.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0006",
+      "text": "Is there a nice bus to Come from Lokossa?",
+      "gold": {
+        "departure": "Lokossa",
+        "destination": "Come",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0007",
+      "text": "I want to come to Djougou from Bassila.",
+      "gold": {
+        "departure": "Bassila",
+        "destination": "Djougou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bassila",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0008",
+      "text": "Please save me a seat to Save, I am leaving Dassa-Zoume tonight.",
+      "gold": {
+        "departure": "Dassa-Zoume",
+        "destination": "Save",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0009",
+      "text": "My friend Nikki lives in Kandi and I start in Malanville.",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Malanville",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0010",
+      "text": "I need to be in Abomey-Calavi before noon, I am currently at Allada.",
+      "gold": {
+        "departure": "Allada",
+        "destination": "Abomey-Calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Allada",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0012",
+      "text": "To Parakou, from Cotonou.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Parakou",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0014",
+      "text": "I am leaving Pobè tomorrow.",
+      "gold": {
+        "departure": "Pobè",
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0015",
+      "text": "What is the fastest way from Sèmè-Kpodji to Ouidah through Cotonou?",
+      "gold": {
+        "departure": "Sèmè-Kpodji",
+        "destination": "Ouidah",
+        "via": [
+          "Cotonou"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Ouidah",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0016",
+      "text": "we are in tanguieta and want to reach natitingou",
+      "gold": {
+        "departure": "tanguieta",
+        "destination": "natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0017",
+      "text": "Bohicon - Savalou, two tickets.",
+      "gold": {
+        "departure": "Bohicon",
+        "destination": "Savalou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bohicon",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0018",
+      "text": "Can I travel to Lyon from Cotonou?",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Lyon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0020",
+      "text": "Train from Cotonou to Porto Novo at 8 am.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Porto Novo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0021",
+      "text": "Departure: Lokossa. Destination: Aplahoué.",
+      "gold": {
+        "departure": "Lokossa",
+        "destination": "Aplahoué",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0022",
+      "text": "I'm stuck in Kandi, I need to get home to Cotonou.",
+      "gold": {
+        "departure": "Kandi",
+        "destination": "Cotonou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0023",
+      "text": "Is there a way to get from Glazoue to Save on Sunday?",
+      "gold": {
+        "departure": "Glazoue",
+        "destination": "Save",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0024",
+      "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Parakou",
+        "via": [
+          "Dassa-Zoumè"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Parakou",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0025",
+      "text": "My mother is in Ouidah; I am in Cotonou and I want to join her.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0028",
+      "text": "how can i go to come from cotonou",
+      "gold": {
+        "departure": "cotonou",
+        "destination": "come",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0029",
+      "text": "Leaving Abomey this evening, arriving in Bohicon.",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0031",
+      "text": "Cotonou is where I am, I want to go to Porto-Novo.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Porto-Novo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Porto-Novo",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0032",
+      "text": "Please help me go to Natitingou, I'm coming from Djougou.",
+      "gold": {
+        "departure": "Djougou",
+        "destination": "Natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Natitingou",
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0033",
+      "text": "Is it far from Parakou to Kandi?",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0034",
+      "text": "I want to go to the city of Lokossa from the town of Comè.",
+      "gold": {
+        "departure": "Comè",
+        "destination": "Lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Comè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0036",
+      "text": "Tomorrow I go to Pobè, I am now in Sakété.",
+      "gold": {
+        "departure": "Sakété",
+        "destination": "Pobè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Sakété",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "manual-0037",
+      "text": "I want to leave Cotonou and go to Grand-Popo through Ouidah.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Grand-Popo",
+        "via": [
+          "Ouidah"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Grand-Popo",
+        "via": [
+          "Ouidah"
+        ]
+      }
+    },
+    {
+      "id": "manual-0038",
+      "text": "hello i want to go from porto-novo to cotonou",
+      "gold": {
+        "departure": "porto-novo",
+        "destination": "cotonou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

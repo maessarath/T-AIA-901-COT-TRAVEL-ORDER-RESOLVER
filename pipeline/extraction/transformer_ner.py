@@ -1,11 +1,11 @@
 """Modèle 3 : Transformer fine-tuné en classification de mots (étiquettes IOB DEP / ARR / VIA).
 
-Modèle de base : xlm-roberta-base (multilingue : lit l'anglais du pipeline, le français de l'évaluation
-de l'école et les noms de lieux fongbe). Chaque mot reçoit une étiquette O, B-DEP, I-DEP, B-ARR, I-ARR,
+Modèle de base : mDeBERTa-v3 (multilingue : lit l'anglais du pipeline, le français de l'évaluation de l'école et les
+noms de lieux fongbe), préféré à XLM-RoBERTa au réglage : F1 de validation 0,996 contre 0,989. Chaque mot reçoit une étiquette O, B-DEP, I-DEP, B-ARR, I-ARR,
 B-VIA ou I-VIA ; seule la première sous-unité d'un mot est étiquetée.
 
-Entraînement (CPU, environ une demi-heure ; GPU conseillé si disponible) :
-    python -m pipeline.extraction.transformer_ner --epochs 4
+Entraînement (GPU conseillé : 6 min sur un T4 ; notebooks/extraction/colab_benchmark.ipynb) :
+    python -m pipeline.extraction.transformer_ner --no-freeze
 Le modèle est écrit dans models/extraction/transformer/ (non versionné, voir .gitignore).
 La mesure « avant fine-tuning » est l'époque 0 de docs/extraction/results/transformer_training.json.
 """
@@ -28,7 +28,7 @@ DATA_DIR = ROOT / "data" / "extraction"
 # Dossier du modèle entraîné ; EXTRACTION_TRANSFORMER_DIR permet de le placer ailleurs (modèle partagé, autre disque).
 MODEL_DIR = Path(os.environ.get("EXTRACTION_TRANSFORMER_DIR") or ROOT / "models" / "extraction" / "transformer")
 RESULTS_DIR = ROOT / "docs" / "extraction" / "results"
-BASE_MODEL = "xlm-roberta-base"
+BASE_MODEL = "microsoft/mdeberta-v3-base"  # meilleure configuration du réglage (docs/extraction/colab_sweep.csv)
 TAGS = ["O", "B-DEP", "I-DEP", "B-ARR", "I-ARR", "B-VIA", "I-VIA"]
 MAX_LEN = 256  # sous-unités ; une demande dépasse rarement 60
 
@@ -201,9 +201,9 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Fine-tune le Transformer de l'étape 6.")
     parser.add_argument("--base-model", default=BASE_MODEL)
-    parser.add_argument("--epochs", type=int, default=4)
+    parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--lr", type=float, default=5e-5)
+    parser.add_argument("--lr", type=float, default=8e-5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out-dir", type=Path, default=MODEL_DIR)
     parser.add_argument("--tag", default="transformer", help="préfixe du rapport docs/extraction/results/<tag>_training.json")

@@ -1,0 +1,982 @@
+{
+  "backend": "rules",
+  "n": 210,
+  "departure": {
+    "precision": 0.9182,
+    "recall": 0.7807,
+    "f1": 0.8439,
+    "tp": 146,
+    "fp": 13,
+    "fn": 41
+  },
+  "destination": {
+    "precision": 0.9673,
+    "recall": 0.7475,
+    "f1": 0.8433,
+    "tp": 148,
+    "fp": 5,
+    "fn": 50
+  },
+  "via": {
+    "precision": 0.9091,
+    "recall": 0.9091,
+    "f1": 0.9091,
+    "tp": 10,
+    "fp": 1,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.9423,
+    "recall": 0.7636,
+    "f1": 0.8436,
+    "tp": 294,
+    "fp": 18,
+    "fn": 91
+  },
+  "sentence_accuracy": 0.681,
+  "ms_per_sentence": 0.189,
+  "errors": [
+    {
+      "id": "testgen-00016",
+      "text": "i'm currently in couffo, what's the fastest route to kpome?",
+      "gold": {
+        "departure": "couffo",
+        "destination": "kpome",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00024",
+      "text": "hi, ticket for ouémé leaving from abuja on sunday evening.",
+      "gold": {
+        "departure": "abuja",
+        "destination": "ouémé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00031",
+      "text": "please, ticket for ibadan leaving from savè on sunday evening.",
+      "gold": {
+        "departure": "savè",
+        "destination": "ibadan",
+        "via": []
+      },
+      "pred": {
+        "departure": "savè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00032",
+      "text": "Hi, Ticket for Allada Centre leaving from Plateau on Monday.",
+      "gold": {
+        "departure": "Plateau",
+        "destination": "Allada Centre",
+        "via": []
+      },
+      "pred": {
+        "departure": "Plateau",
+        "destination": "Allada",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00033",
+      "text": "please, ticket for nantes leaving from togazoun tomorrow.",
+      "gold": {
+        "departure": "togazoun",
+        "destination": "nantes",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00035",
+      "text": "Lyon from Karimama, please.",
+      "gold": {
+        "departure": "Karimama",
+        "destination": "Lyon",
+        "via": []
+      },
+      "pred": {
+        "departure": "Karimama",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00037",
+      "text": "Abuja from Parakou, please.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Abuja",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00041",
+      "text": "Collines from Massi, please.",
+      "gold": {
+        "departure": "Massi",
+        "destination": "Collines",
+        "via": []
+      },
+      "pred": {
+        "departure": "Massi",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00046",
+      "text": "hello, i have to reach clermont-ferrand on sunday evening, starting from ibadan.",
+      "gold": {
+        "departure": "ibadan",
+        "destination": "clermont-ferrand",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00052",
+      "text": "hello, i have to reach mono tonight, starting from covè.",
+      "gold": {
+        "departure": "covè",
+        "destination": "mono",
+        "via": []
+      },
+      "pred": {
+        "departure": "covè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00064",
+      "text": "good morning, we are in niamey and we would like to arrive in mono tonight.",
+      "gold": {
+        "departure": "niamey",
+        "destination": "mono",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00068",
+      "text": "hi, i want to see sena in rennes. i'm leaving accra tonight.",
+      "gold": {
+        "departure": "accra",
+        "destination": "rennes",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00073",
+      "text": "i want to see aïcha in zogbodomey centre. i'm leaving nikki tonight.",
+      "gold": {
+        "departure": "nikki",
+        "destination": "zogbodomey centre",
+        "via": []
+      },
+      "pred": {
+        "departure": "nikki",
+        "destination": "zogbodomey",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00074",
+      "text": "I want to see Marie in Lille. I'm leaving Atlantique as soon as possible.",
+      "gold": {
+        "departure": "Atlantique",
+        "destination": "Lille",
+        "via": []
+      },
+      "pred": {
+        "departure": "Atlantique",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00075",
+      "text": "I want to see Aïcha in Abuja. I'm leaving Aplahoué on Sunday evening.",
+      "gold": {
+        "departure": "Aplahoué",
+        "destination": "Abuja",
+        "via": []
+      },
+      "pred": {
+        "departure": "Aplahoué",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00077",
+      "text": "Hello, I want to see Lourdes in Tinou. I'm leaving Guilmaro next week.",
+      "gold": {
+        "departure": "Guilmaro",
+        "destination": "Tinou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Guilmaro",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00078",
+      "text": "Route Ouidah Dedome.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Dedome",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00079",
+      "text": "good morning, route ouaké donga.",
+      "gold": {
+        "departure": "ouaké",
+        "destination": "donga",
+        "via": []
+      },
+      "pred": {
+        "departure": "ouaké",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00080",
+      "text": "PLEASE, ROUTE SEHOUN TOVIKLIN.",
+      "gold": {
+        "departure": "SEHOUN",
+        "destination": "TOVIKLIN",
+        "via": []
+      },
+      "pred": {
+        "departure": "TOVIKLIN",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00081",
+      "text": "Hi, Route Comè Datori.",
+      "gold": {
+        "departure": "Comè",
+        "destination": "Datori",
+        "via": []
+      },
+      "pred": {
+        "departure": "Comè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00083",
+      "text": "Please, Route Natitingou Lyon.",
+      "gold": {
+        "departure": "Natitingou",
+        "destination": "Lyon",
+        "via": []
+      },
+      "pred": {
+        "departure": "Natitingou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00085",
+      "text": "Route Ahodjinnako Ouidah.",
+      "gold": {
+        "departure": "Ahodjinnako",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00086",
+      "text": "Hello, Route Mono Ouake.",
+      "gold": {
+        "departure": "Mono",
+        "destination": "Ouake",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouake",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00087",
+      "text": "Route Zè Atacora.",
+      "gold": {
+        "departure": "Zè",
+        "destination": "Atacora",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00088",
+      "text": "hello, route niamey houeyogbe.",
+      "gold": {
+        "departure": "niamey",
+        "destination": "houeyogbe",
+        "via": []
+      },
+      "pred": {
+        "departure": "houeyogbe",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00089",
+      "text": "please find me a way to segbana through adjido from accra.",
+      "gold": {
+        "departure": "accra",
+        "destination": "segbana",
+        "via": [
+          "adjido"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "segbana",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00101",
+      "text": "Hi, Out of Parakou, heading to Ouidah Ii at 8 am.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Ouidah Ii",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": "Ouidah",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00107",
+      "text": "hello, out of abomey-calavi, heading to bordeaux next week.",
+      "gold": {
+        "departure": "abomey-calavi",
+        "destination": "bordeaux",
+        "via": []
+      },
+      "pred": {
+        "departure": "abomey-calavi",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00112",
+      "text": "hello, can i come to djidja from orléans by train?",
+      "gold": {
+        "departure": "orléans",
+        "destination": "djidja",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "djidja",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00115",
+      "text": "Please, Can I come to Aix-en-Provence from Covè by train?",
+      "gold": {
+        "departure": "Covè",
+        "destination": "Aix-en-Provence",
+        "via": []
+      },
+      "pred": {
+        "departure": "Covè",
+        "destination": "Aix",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00117",
+      "text": "Can I come to Ze from Aix en Provence by train?",
+      "gold": {
+        "departure": "Aix en Provence",
+        "destination": "Ze",
+        "via": []
+      },
+      "pred": {
+        "departure": "Aix",
+        "destination": "Ze",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00121",
+      "text": "hi, can i come to bohicon from agatogbo by train?",
+      "gold": {
+        "departure": "agatogbo",
+        "destination": "bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00122",
+      "text": "please, where is the station? i must go to yarra-bariba.",
+      "gold": {
+        "departure": null,
+        "destination": "yarra-bariba",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00124",
+      "text": "hi, where is the station? i must go to monsey.",
+      "gold": {
+        "departure": null,
+        "destination": "monsey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00133",
+      "text": "Hi, Agbodonhouin => Bordeaux tonight",
+      "gold": {
+        "departure": "Agbodonhouin",
+        "destination": "Bordeaux",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00135",
+      "text": "Please, Cove => Allada tomorrow",
+      "gold": {
+        "departure": "Cove",
+        "destination": "Allada",
+        "via": []
+      },
+      "pred": {
+        "departure": "Allada",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00137",
+      "text": "Hello, Nikki => Lille at 8 am",
+      "gold": {
+        "departure": "Nikki",
+        "destination": "Lille",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00138",
+      "text": "GOOD MORNING, ITA-DJEBOU => PORTO-NOVO AS SOON AS POSSIBLE",
+      "gold": {
+        "departure": "ITA-DJEBOU",
+        "destination": "PORTO-NOVO",
+        "via": []
+      },
+      "pred": {
+        "departure": "PORTO-NOVO",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00139",
+      "text": "Good morning, Bohicon => Zoungbome Kpadjrakanme tomorrow",
+      "gold": {
+        "departure": "Bohicon",
+        "destination": "Zoungbome Kpadjrakanme",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bohicon",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00140",
+      "text": "ifangni => cove on sunday evening",
+      "gold": {
+        "departure": "ifangni",
+        "destination": "cove",
+        "via": []
+      },
+      "pred": {
+        "departure": "ifangni",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00143",
+      "text": "Nikki => Abidjan tonight",
+      "gold": {
+        "departure": "Nikki",
+        "destination": "Abidjan",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00144",
+      "text": "Hello, Return ticket Clermont-Ferrand Houin-Hounso.",
+      "gold": {
+        "departure": "Clermont-Ferrand",
+        "destination": "Houin-Hounso",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00145",
+      "text": "Hello, Return ticket Orléans Ouagadougou.",
+      "gold": {
+        "departure": "Orléans",
+        "destination": "Ouagadougou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00146",
+      "text": "Return ticket Djougou Pamou.",
+      "gold": {
+        "departure": "Djougou",
+        "destination": "Pamou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Djougou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00147",
+      "text": "Good morning, Return ticket Poitiers Towe.",
+      "gold": {
+        "departure": "Poitiers",
+        "destination": "Towe",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00148",
+      "text": "please, return ticket gbozoume mono.",
+      "gold": {
+        "departure": "gbozoume",
+        "destination": "mono",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00149",
+      "text": "Return ticket Dassa-Zoume Come.",
+      "gold": {
+        "departure": "Dassa-Zoume",
+        "destination": "Come",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dassa-Zoume",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00150",
+      "text": "Please, Return ticket Mono Ouémé.",
+      "gold": {
+        "departure": "Mono",
+        "destination": "Ouémé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00152",
+      "text": "Hello, Return ticket Ouagadougou Klouekanmey.",
+      "gold": {
+        "departure": "Ouagadougou",
+        "destination": "Klouekanmey",
+        "via": []
+      },
+      "pred": {
+        "departure": "Klouekanmey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00153",
+      "text": "Hello, Return ticket Littoral Lokossa.",
+      "gold": {
+        "departure": "Littoral",
+        "destination": "Lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lokossa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00157",
+      "text": "actually not grand popo, i want to go to abuja from save.",
+      "gold": {
+        "departure": "save",
+        "destination": "abuja",
+        "via": []
+      },
+      "pred": {
+        "departure": "save",
+        "destination": "grand popo",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00158",
+      "text": "please, actually not gogounou, i want to go to djidja from lyon.",
+      "gold": {
+        "departure": "lyon",
+        "destination": "djidja",
+        "via": []
+      },
+      "pred": {
+        "departure": "gogounou",
+        "destination": "djidja",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00159",
+      "text": "actually not couffo, i want to go to covè from kara.",
+      "gold": {
+        "departure": "kara",
+        "destination": "covè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "covè",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00160",
+      "text": "good morning, actually not banikoara, i want to go to savè from secome.",
+      "gold": {
+        "departure": "secome",
+        "destination": "savè",
+        "via": []
+      },
+      "pred": {
+        "departure": "banikoara",
+        "destination": "savè",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00161",
+      "text": "hi, actually not za-kpota, i want to go to come from ouagadougou.",
+      "gold": {
+        "departure": "ouagadougou",
+        "destination": "come",
+        "via": []
+      },
+      "pred": {
+        "departure": "za-kpota",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00173",
+      "text": "my cousin is in athiémé, but i travel from wassa to savè.",
+      "gold": {
+        "departure": "wassa",
+        "destination": "savè",
+        "via": []
+      },
+      "pred": {
+        "departure": "athiémé",
+        "destination": "savè",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00178",
+      "text": "HI, HOW LONG DOES IT TAKE TO GO FROM KARA TO ATHIÉMÉ?",
+      "gold": {
+        "departure": "KARA",
+        "destination": "ATHIÉMÉ",
+        "via": []
+      },
+      "pred": {
+        "departure": "KARA",
+        "destination": "ATHIÉMÉ",
+        "via": [
+          "GO"
+        ]
+      }
+    },
+    {
+      "id": "testgen-00181",
+      "text": "how long does it take to go from barei to toviklin?",
+      "gold": {
+        "departure": "barei",
+        "destination": "toviklin",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "toviklin",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00186",
+      "text": "hi, how long does it take to go from lille to gogounou?",
+      "gold": {
+        "departure": "lille",
+        "destination": "gogounou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "gogounou",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00188",
+      "text": "Hello, Hi, I'm stuck in Cove, any way to get to Collines on Monday? Regards, Nikki",
+      "gold": {
+        "departure": "Cove",
+        "destination": "Collines",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Collines",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00189",
+      "text": "Hi, Hi, I'm stuck in Dakar, any way to get to Grand-Popo tomorrow? Regards, Koffi",
+      "gold": {
+        "departure": "Dakar",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Grand-Popo",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00191",
+      "text": "hello, hi, i'm stuck in lome, any way to get to cobli tomorrow morning? regards, lourdes",
+      "gold": {
+        "departure": "lome",
+        "destination": "cobli",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "cobli",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00192",
+      "text": "Hi, I'm stuck in Littoral, any way to get to Dakar at 8 am? Regards, Nikki",
+      "gold": {
+        "departure": "Littoral",
+        "destination": "Dakar",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Dakar",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00193",
+      "text": "Please, Hi, I'm stuck in Monsourou, any way to get to Lagos next week? Regards, Paul",
+      "gold": {
+        "departure": "Monsourou",
+        "destination": "Lagos",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Lagos",
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00194",
+      "text": "hi, i'm stuck in allandohou, any way to get to couffo tonight? regards, sena",
+      "gold": {
+        "departure": "allandohou",
+        "destination": "couffo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00196",
+      "text": "hi, i'm stuck in ze, any way to get to tre this weekend? regards, sena",
+      "gold": {
+        "departure": "ze",
+        "destination": "tre",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testgen-00198",
+      "text": "Good morning, Hi, I'm stuck in Guinagourou-Peulh, any way to get to Za-Kpota this weekend? Regards, Aïcha",
+      "gold": {
+        "departure": "Guinagourou-Peulh",
+        "destination": "Za-Kpota",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Za-Kpota",
+        "via": []
+      }
+    }
+  ]
+}

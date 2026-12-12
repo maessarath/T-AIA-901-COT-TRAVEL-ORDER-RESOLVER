@@ -1,0 +1,44 @@
+{
+  "test_generated": {
+    "n_new_structure": 274,
+    "rules": 0.6898,
+    "spacy": 0.7518,
+    "transformer": 0.9964
+  },
+  "test_unseen": {
+    "n_new_structure": 274,
+    "rules": 0.7153,
+    "spacy": 0.6642,
+    "transformer": 0.9854
+  },
+  "test_noisy": {
+    "n_new_structure": 277,
+    "rules": 0.2491,
+    "spacy": 0.5848,
+    "transformer": 0.9531
+  },
+  "test_fr": {
+    "n_new_structure": 291,
+    "rules": 0.4605,
+    "spacy": 0.6838,
+    "transformer": 0.9347
+  },
+  "test_manual": {
+    "n_new_structure": 38,
+    "rules": 0.9737,
+    "spacy": 0.7895,
+    "transformer": 0.9737
+  },
+  "test_hard": {
+    "n_new_structure": 59,
+    "rules": 0.7458,
+    "spacy": 0.8136,
+    "transformer": 1.0
+  },
+  "test_real_fr": {
+    "n_new_structure": 29,
+    "rules": 0.931,
+    "spacy": 0.7586,
+    "transformer": 0.9655
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "backend": "hybrid",
+  "n": 198,
+  "departure": {
+    "precision": 0.984,
+    "recall": 0.984,
+    "f1": 0.984,
+    "tp": 184,
+    "fp": 3,
+    "fn": 3
+  },
+  "destination": {
+    "precision": 0.9897,
+    "recall": 0.9697,
+    "f1": 0.9796,
+    "tp": 192,
+    "fp": 2,
+    "fn": 6
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9869,
+    "recall": 0.9766,
+    "f1": 0.9817,
+    "tp": 376,
+    "fp": 5,
+    "fn": 9
+  },
+  "sentence_accuracy": 0.9697,
+  "ci95": {
+    "f1": [
+      0.963,
+      0.9961
+    ],
+    "sentence_accuracy": [
+      0.9444,
+      0.9899
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 0,
+  "ms_per_sentence": 124.664,
+  "errors": [
+    {
+      "id": "noisy-00035",
+      "text": "pèrèèr so from dasssa-zoumè please",
+      "gold": {
+        "departure": "dasssa-zoumè",
+        "destination": "pèrèèr",
+        "via": []
+      },
+      "pred": {
+        "departure": "dasssa-zoumè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00038",
+      "text": "Good morning, Alladda from Adjara, please.",
+      "gold": {
+        "departure": "Adjara",
+        "destination": "Alladda",
+        "via": []
+      },
+      "pred": {
+        "departure": "Adjara",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00040",
+      "text": "Hello, Kpoasse Centre from Dagnbo, please.",
+      "gold": {
+        "departure": "Dagnbo",
+        "destination": "Kpoasse Centre",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpoasse",
+        "destination": "Centre",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00042",
+      "text": "hello biaacou from so dakra please",
+      "gold": {
+        "departure": "dakra",
+        "destination": "biaacou",
+        "via": []
+      },
+      "pred": {
+        "departure": "biaacou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00043",
+      "text": "Good morning, Alllada from Mededdjonou, please.",
+      "gold": {
+        "departure": "Mededdjonou",
+        "destination": "Alllada",
+        "via": []
+      },
+      "pred": {
+        "departure": "Mededdjonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00151",
+      "text": "Good morning, Return ticket Ségabna Birni aLfia.",
+      "gold": {
+        "departure": "Ségabna",
+        "destination": "Birni aLfia",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ségabna Birni",
+        "destination": "aLfia",
+        "via": []
+      }
+    }
+  ]
+}

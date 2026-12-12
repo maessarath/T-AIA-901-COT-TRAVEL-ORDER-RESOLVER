@@ -1,0 +1,2186 @@
+{
+  "rules": {
+    "INV minuscules": {
+      "n": 80,
+      "failures": 10,
+      "failure_rate": 0.125,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "how can i go to come from cotonou",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "bonjour, je suis à Kandi pour le travail. je dois rentrer à Porto-Novo samedi. merci, grace",
+          "gold": {
+            "departure": "kandi",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "porto novo"
+          }
+        },
+        {
+          "text": "my friend nikki lives in Nikki, i am leaving Parakou to see her.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        },
+        {
+          "text": "je voudrais un billet Toulouse Paris.",
+          "gold": {
+            "departure": "toulouse",
+            "destination": "paris"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        },
+        {
+          "text": "je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè.",
+          "gold": {
+            "departure": "porto novo",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": "porto novo",
+            "destination": "dassa zoume"
+          }
+        }
+      ]
+    },
+    "INV sans accents": {
+      "n": 80,
+      "failures": 13,
+      "failure_rate": 0.1625,
+      "flip_rate": 0.0875,
+      "examples": [
+        {
+          "text": "how can i go to come from cotonou",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Comment me rendre a Port-Boulet depuis Tours ?",
+          "gold": {
+            "departure": "tours",
+            "destination": "port boulet"
+          },
+          "pred": {
+            "departure": "tours",
+            "destination": null
+          }
+        },
+        {
+          "text": "Je veux aller voir mon ami Albert a Tours en partant de Bordeaux.",
+          "gold": {
+            "departure": "bordeaux",
+            "destination": "tours"
+          },
+          "pred": {
+            "departure": "bordeaux",
+            "destination": null
+          }
+        },
+        {
+          "text": "Je voudrais un billet Toulouse Paris.",
+          "gold": {
+            "departure": "toulouse",
+            "destination": "paris"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV sans ponctuation": {
+      "n": 80,
+      "failures": 10,
+      "failure_rate": 0.125,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "how can i go to come from cotonou",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Bonjour je suis à Kandi pour le travail Je dois rentrer à Porto-Novo samedi Merci Grace",
+          "gold": {
+            "departure": "kandi",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "porto novo"
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Nikki I am leaving Parakou to see her",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Je voudrais un billet Toulouse Paris",
+          "gold": {
+            "departure": "toulouse",
+            "destination": "paris"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        },
+        {
+          "text": "Je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè",
+          "gold": {
+            "departure": "porto novo",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": "porto novo",
+            "destination": "dassa zoume"
+          }
+        }
+      ]
+    },
+    "INV politesse au début": {
+      "n": 80,
+      "failures": 10,
+      "failure_rate": 0.125,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "Hello, how can i go to come from cotonou",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Bonjour, bonjour, je suis à Kandi pour le travail. Je dois rentrer à Porto-Novo samedi. Merci, Grace",
+          "gold": {
+            "departure": "kandi",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "porto novo"
+          }
+        },
+        {
+          "text": "Hello, my friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, je voudrais un billet Toulouse Paris.",
+          "gold": {
+            "departure": "toulouse",
+            "destination": "paris"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        },
+        {
+          "text": "Bonjour, je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè.",
+          "gold": {
+            "departure": "porto novo",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": "porto novo",
+            "destination": "dassa zoume"
+          }
+        }
+      ]
+    },
+    "INV moment à la fin": {
+      "n": 80,
+      "failures": 10,
+      "failure_rate": 0.125,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "how can i go to come from cotonou tomorrow morning.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Bonjour, je suis à Kandi pour le travail. Je dois rentrer à Porto-Novo samedi. Merci, Grace demain matin.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "porto novo"
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her tomorrow morning.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Je voudrais un billet Toulouse Paris tomorrow morning.",
+          "gold": {
+            "departure": "toulouse",
+            "destination": "paris"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        },
+        {
+          "text": "Je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè demain matin.",
+          "gold": {
+            "departure": "porto novo",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": "porto novo",
+            "destination": "dassa zoume"
+          }
+        }
+      ]
+    },
+    "INV faute hors des lieux": {
+      "n": 80,
+      "failures": 13,
+      "failure_rate": 0.1625,
+      "flip_rate": 0.0375,
+      "examples": [
+        {
+          "text": "My friend Nkiki lives in Kandi and I strat in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": "malanville"
+          }
+        },
+        {
+          "text": "I need to be in Abomey-Calavi before noon, I am curretnly at Allada.",
+          "gold": {
+            "departure": "allada",
+            "destination": "abomey calavi"
+          },
+          "pred": {
+            "departure": "abomey calavi",
+            "destination": "allada"
+          }
+        },
+        {
+          "text": "how can i go to come from cotonou",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Bonojur, je suis à Kandi pour le traavil. Je dois rentrer à Porto-Novo samedi. Mreci, Grace",
+          "gold": {
+            "departure": "kandi",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "porto novo"
+          }
+        },
+        {
+          "text": "My freind Nikki lives in Nikki, I am laeving Parakou to see her.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "DIR lieux échangés": {
+      "n": 76,
+      "failures": 8,
+      "failure_rate": 0.1053,
+      "flip_rate": 0.1184,
+      "examples": [
+        {
+          "text": "Bonjour, je suis à Porto-Novo pour le travail. Je dois rentrer à Kandi samedi. Merci, Grace",
+          "gold": {
+            "departure": "porto novo",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "kandi"
+          }
+        },
+        {
+          "text": "Can Paul go from allada to ze?",
+          "gold": {
+            "departure": "allada",
+            "destination": "ze"
+          },
+          "pred": {
+            "departure": "allada",
+            "destination": null
+          }
+        },
+        {
+          "text": "Je voudrais un billet Paris Toulouse.",
+          "gold": {
+            "departure": "paris",
+            "destination": "toulouse"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        },
+        {
+          "text": "Je veux aller de Natitingou à Porto-Novo avec un arrêt à Dassa-Zoumè.",
+          "gold": {
+            "departure": "natitingou",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": "natitingou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "I want to go to Bohicon and come back to Abomey in the evening.",
+          "gold": {
+            "departure": "abomey",
+            "destination": "bohicon"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "abomey"
+          }
+        }
+      ]
+    },
+    "MFT lieux inventés": {
+      "n": 80,
+      "failures": 26,
+      "failure_rate": 0.325,
+      "flip_rate": null,
+      "examples": [
+        {
+          "text": "one ticket Bonsalé Tchiroukou please",
+          "gold": {
+            "departure": "bonsale",
+            "destination": "tchiroukou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Tekpanu and I start in Ilomba.",
+          "gold": {
+            "departure": "ilomba",
+            "destination": "tekpanu"
+          },
+          "pred": {
+            "departure": "ilomba",
+            "destination": null
+          }
+        },
+        {
+          "text": "I need to be in Zalimbé before noon, I am currently at Ouanzo.",
+          "gold": {
+            "departure": "ouanzo",
+            "destination": "zalimbe"
+          },
+          "pred": {
+            "departure": "ouanzo",
+            "destination": null
+          }
+        },
+        {
+          "text": "Ouanzo - Hétonvi, two tickets.",
+          "gold": {
+            "departure": "ouanzo",
+            "destination": "hetonvi"
+          },
+          "pred": {
+            "departure": null,
+            "destination": null
+          }
+        },
+        {
+          "text": "I'd like to visit Albert in Ilomba, leaving from Gbevoli.",
+          "gold": {
+            "departure": "gbevoli",
+            "destination": "ilomba"
+          },
+          "pred": {
+            "departure": "gbevoli",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV autre prénom": {
+      "n": 8,
+      "failures": 1,
+      "failure_rate": 0.125,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "Bonjour, je suis à Kandi pour le travail. Je dois rentrer à Porto-Novo samedi. Merci, Esther",
+          "gold": {
+            "departure": "kandi",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "porto novo"
+          }
+        }
+      ]
+    },
+    "MFT aucun lieu": {
+      "n": 8,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "flip_rate": null,
+      "examples": []
+    }
+  },
+  "spacy": {
+    "INV minuscules": {
+      "n": 80,
+      "failures": 19,
+      "failure_rate": 0.2375,
+      "flip_rate": 0.025,
+      "examples": [
+        {
+          "text": "my friend nikki lives in Kandi and i start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "malanville",
+            "destination": null
+          }
+        },
+        {
+          "text": "from N'Dali to Nikki by road.",
+          "gold": {
+            "departure": "n dali",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "n dali",
+            "destination": "road"
+          }
+        },
+        {
+          "text": "we are in tanguieta and want to reach natitingou",
+          "gold": {
+            "departure": "tanguieta",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "natitingou"
+          }
+        },
+        {
+          "text": "i'm stuck in Kandi, i need to get home to Cotonou.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "cotonou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "cotonou"
+          }
+        },
+        {
+          "text": "i want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        }
+      ]
+    },
+    "INV sans accents": {
+      "n": 80,
+      "failures": 20,
+      "failure_rate": 0.25,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "malanville",
+            "destination": null
+          }
+        },
+        {
+          "text": "From N'Dali to Nikki by road.",
+          "gold": {
+            "departure": "n dali",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "n dali",
+            "destination": "road"
+          }
+        },
+        {
+          "text": "we are in tanguieta and want to reach natitingou",
+          "gold": {
+            "departure": "tanguieta",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "natitingou"
+          }
+        },
+        {
+          "text": "I'm stuck in Kandi, I need to get home to Cotonou.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "cotonou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "cotonou"
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        }
+      ]
+    },
+    "INV sans ponctuation": {
+      "n": 80,
+      "failures": 19,
+      "failure_rate": 0.2375,
+      "flip_rate": 0.025,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "malanville",
+            "destination": null
+          }
+        },
+        {
+          "text": "we are in tanguieta and want to reach natitingou",
+          "gold": {
+            "departure": "tanguieta",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "natitingou"
+          }
+        },
+        {
+          "text": "I'm stuck in Kandi I need to get home to Cotonou",
+          "gold": {
+            "departure": "kandi",
+            "destination": "cotonou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "cotonou"
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "grand popo",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV politesse au début": {
+      "n": 80,
+      "failures": 21,
+      "failure_rate": 0.2625,
+      "flip_rate": 0.05,
+      "examples": [
+        {
+          "text": "Hello, my friend Nikki lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "malanville",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, from N'Dali to Nikki by road.",
+          "gold": {
+            "departure": "n dali",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "n dali",
+            "destination": "road"
+          }
+        },
+        {
+          "text": "Hello, we are in tanguieta and want to reach natitingou",
+          "gold": {
+            "departure": "tanguieta",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "natitingou"
+          }
+        },
+        {
+          "text": "Hello, bohicon - Savalou, two tickets.",
+          "gold": {
+            "departure": "bohicon",
+            "destination": "savalou"
+          },
+          "pred": {
+            "departure": "bohicon savalou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, i'm stuck in Kandi, I need to get home to Cotonou.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "cotonou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "cotonou"
+          }
+        }
+      ]
+    },
+    "INV moment à la fin": {
+      "n": 80,
+      "failures": 22,
+      "failure_rate": 0.275,
+      "flip_rate": 0.0625,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville tomorrow morning.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "malanville"
+          }
+        },
+        {
+          "text": "From N'Dali to Nikki by road tomorrow morning.",
+          "gold": {
+            "departure": "n dali",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "n dali",
+            "destination": "road"
+          }
+        },
+        {
+          "text": "What is the fastest way from Sèmè-Kpodji to Ouidah through Cotonou tomorrow morning.",
+          "gold": {
+            "departure": "seme kpodji",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "seme kpodji",
+            "destination": "cotonou"
+          }
+        },
+        {
+          "text": "we are in tanguieta and want to reach natitingou tomorrow morning.",
+          "gold": {
+            "departure": "tanguieta",
+            "destination": "natitingou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "natitingou"
+          }
+        },
+        {
+          "text": "I'm stuck in Kandi, I need to get home to Cotonou tomorrow morning.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "cotonou"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "cotonou"
+          }
+        }
+      ]
+    },
+    "INV faute hors des lieux": {
+      "n": 80,
+      "failures": 36,
+      "failure_rate": 0.45,
+      "flip_rate": 0.3,
+      "examples": [
+        {
+          "text": "one tikcet cotonou bohicon plaese",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "bohicon"
+          },
+          "pred": {
+            "departure": "tikcet",
+            "destination": "plaese"
+          }
+        },
+        {
+          "text": "Plaese save me a seat to Save, I am laeving Dassa-Zoume toinght.",
+          "gold": {
+            "departure": "dassa zoume",
+            "destination": "save"
+          },
+          "pred": {
+            "departure": "plaese",
+            "destination": "save"
+          }
+        },
+        {
+          "text": "My friend Nkiki lives in Kandi and I strat in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "malanville"
+          }
+        },
+        {
+          "text": "From N'Dali to Nikki by road.",
+          "gold": {
+            "departure": "n dali",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "n dali",
+            "destination": "road"
+          }
+        },
+        {
+          "text": "What is the fastset way from Sèmè-Kpodji to Ouidah thruogh Cotonou?",
+          "gold": {
+            "departure": "seme kpodji",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "seme kpodji",
+            "destination": "cotonou"
+          }
+        }
+      ]
+    },
+    "DIR lieux échangés": {
+      "n": 76,
+      "failures": 21,
+      "failure_rate": 0.2763,
+      "flip_rate": 0.2763,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Malanville and I start in Kandi.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "malanville"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "From Nikki to N'Dali by road.",
+          "gold": {
+            "departure": "nikki",
+            "destination": "n dali"
+          },
+          "pred": {
+            "departure": "nikki",
+            "destination": "road"
+          }
+        },
+        {
+          "text": "we are in natitingou and want to reach tanguieta",
+          "gold": {
+            "departure": "natitingou",
+            "destination": "tanguieta"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "tanguieta"
+          }
+        },
+        {
+          "text": "Savalou - Bohicon, two tickets.",
+          "gold": {
+            "departure": "savalou",
+            "destination": "bohicon"
+          },
+          "pred": {
+            "departure": "savalou bohicon",
+            "destination": null
+          }
+        },
+        {
+          "text": "I'm stuck in Cotonou, I need to get home to Kandi.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "kandi"
+          }
+        }
+      ]
+    },
+    "MFT lieux inventés": {
+      "n": 80,
+      "failures": 21,
+      "failure_rate": 0.2625,
+      "flip_rate": null,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Tekpanu and I start in Ilomba.",
+          "gold": {
+            "departure": "ilomba",
+            "destination": "tekpanu"
+          },
+          "pred": {
+            "departure": "ilomba",
+            "destination": null
+          }
+        },
+        {
+          "text": "From Assinkro to Kourdami by road.",
+          "gold": {
+            "departure": "assinkro",
+            "destination": "kourdami"
+          },
+          "pred": {
+            "departure": "assinkro",
+            "destination": "road"
+          }
+        },
+        {
+          "text": "we are in Tekpanu and want to reach Ilomba",
+          "gold": {
+            "departure": "tekpanu",
+            "destination": "ilomba"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "ilomba"
+          }
+        },
+        {
+          "text": "Ouanzo - Hétonvi, two tickets.",
+          "gold": {
+            "departure": "ouanzo",
+            "destination": "hetonvi"
+          },
+          "pred": {
+            "departure": "ouanzo hetonvi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I'm stuck in Mélintou, I need to get home to Yovokan.",
+          "gold": {
+            "departure": "melintou",
+            "destination": "yovokan"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "yovokan"
+          }
+        }
+      ]
+    },
+    "INV autre prénom": {
+      "n": 8,
+      "failures": 5,
+      "failure_rate": 0.625,
+      "flip_rate": 0.5,
+      "examples": [
+        {
+          "text": "My friend Rachida lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "malanville",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Ouidah with Esther from Allada.",
+          "gold": {
+            "departure": "allada",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "allada",
+            "destination": "esther"
+          }
+        },
+        {
+          "text": "Rachida and I want to go from Kandi to Banikoara.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "banikoara"
+          },
+          "pred": {
+            "departure": "rachida",
+            "destination": "banikoara"
+          }
+        },
+        {
+          "text": "Hello, I hope you are well. I am currently in Lokossa. Next Friday I must attend a wedding in Ouidah. Can you suggest a route? Best regards, Florent",
+          "gold": {
+            "departure": "lokossa",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "lokossa",
+            "destination": "florent"
+          }
+        },
+        {
+          "text": "Bonjour, je suis à Kandi pour le travail. Je dois rentrer à Porto-Novo samedi. Merci, Esther",
+          "gold": {
+            "departure": "kandi",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": "samedi"
+          }
+        }
+      ]
+    },
+    "MFT aucun lieu": {
+      "n": 8,
+      "failures": 3,
+      "failure_rate": 0.375,
+      "flip_rate": null,
+      "examples": [
+        {
+          "text": "Je veux aller de la banque à la boulangerie.",
+          "gold": {
+            "departure": null,
+            "destination": null
+          },
+          "pred": {
+            "departure": "banque",
+            "destination": null
+          }
+        },
+        {
+          "text": "Emmène-moi du garage à l'église.",
+          "gold": {
+            "departure": null,
+            "destination": null
+          },
+          "pred": {
+            "departure": "emmene",
+            "destination": "l eglise"
+          }
+        },
+        {
+          "text": "Comment aller de l'hôtel à la plage ?",
+          "gold": {
+            "departure": null,
+            "destination": null
+          },
+          "pred": {
+            "departure": "l hotel",
+            "destination": null
+          }
+        }
+      ]
+    }
+  },
+  "transformer": {
+    "INV minuscules": {
+      "n": 80,
+      "failures": 7,
+      "failure_rate": 0.0875,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "my friend nikki lives in Kandi and i start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "i want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "my mother is in Ouidah; i am in Cotonou and i want to join her.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "i will come back to Comè from Grand-Popo on sunday.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV sans accents": {
+      "n": 80,
+      "failures": 8,
+      "failure_rate": 0.1,
+      "flip_rate": 0.0125,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "My mother is in Ouidah; I am in Cotonou and I want to join her.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "I will come back to Comè from Grand-Popo on Sunday.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV sans ponctuation": {
+      "n": 80,
+      "failures": 7,
+      "failure_rate": 0.0875,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "My mother is in Ouidah I am in Cotonou and I want to join her",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "I will come back to Comè from Grand-Popo on Sunday",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV politesse au début": {
+      "n": 80,
+      "failures": 6,
+      "failure_rate": 0.075,
+      "flip_rate": 0.05,
+      "examples": [
+        {
+          "text": "Hello, my friend Nikki lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, i want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa"
+          }
+        },
+        {
+          "text": "Hello, my mother is in Ouidah; I am in Cotonou and I want to join her.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, grand Popo from Ouidah please.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, i will come back to Comè from Grand-Popo on Sunday.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV moment à la fin": {
+      "n": 80,
+      "failures": 8,
+      "failure_rate": 0.1,
+      "flip_rate": 0.0125,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville tomorrow morning.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè tomorrow morning.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "My mother is in Ouidah; I am in Cotonou and I want to join her tomorrow morning.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please tomorrow morning.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "I will come back to Comè from Grand-Popo on Sunday tomorrow morning.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV faute hors des lieux": {
+      "n": 80,
+      "failures": 24,
+      "failure_rate": 0.3,
+      "flip_rate": 0.2625,
+      "examples": [
+        {
+          "text": "one tikcet cotonou bohicon plaese",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "bohicon"
+          },
+          "pred": {
+            "departure": "tikcet",
+            "destination": "plaese"
+          }
+        },
+        {
+          "text": "Plaese save me a seat to Save, I am laeving Dassa-Zoume toinght.",
+          "gold": {
+            "departure": "dassa zoume",
+            "destination": "save"
+          },
+          "pred": {
+            "departure": "dassa zoume toinght",
+            "destination": "save"
+          }
+        },
+        {
+          "text": "My friend Nkiki lives in Kandi and I strat in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I am leaivng Pobè tomrorow.",
+          "gold": {
+            "departure": "pobe",
+            "destination": null
+          },
+          "pred": {
+            "departure": "leaivng",
+            "destination": "tomrorow"
+          }
+        },
+        {
+          "text": "What is the fastset way from Sèmè-Kpodji to Ouidah thruogh Cotonou?",
+          "gold": {
+            "departure": "seme kpodji",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "seme kpodji",
+            "destination": "ouidah thruogh cotonou"
+          }
+        }
+      ]
+    },
+    "DIR lieux échangés": {
+      "n": 76,
+      "failures": 7,
+      "failure_rate": 0.0921,
+      "flip_rate": 0.1053,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Malanville and I start in Kandi.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "malanville"
+          },
+          "pred": {
+            "departure": "malanville",
+            "destination": null
+          }
+        },
+        {
+          "text": "My mother is in Cotonou; I am in Ouidah and I want to join her.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "cotonou"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": null
+          }
+        },
+        {
+          "text": "Ouidah from Grand Popo please.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "grand popo",
+            "destination": null
+          }
+        },
+        {
+          "text": "I will come back to Grand-Popo from Comè on Sunday.",
+          "gold": {
+            "departure": "come",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "grand popo",
+            "destination": null
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Parakou, I am leaving Nikki to see her.",
+          "gold": {
+            "departure": "nikki",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "nikki",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "MFT lieux inventés": {
+      "n": 80,
+      "failures": 9,
+      "failure_rate": 0.1125,
+      "flip_rate": null,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Tekpanu and I start in Ilomba.",
+          "gold": {
+            "departure": "ilomba",
+            "destination": "tekpanu"
+          },
+          "pred": {
+            "departure": "tekpanu",
+            "destination": null
+          }
+        },
+        {
+          "text": "Ouanzo - Hétonvi, two tickets.",
+          "gold": {
+            "departure": "ouanzo",
+            "destination": "hetonvi"
+          },
+          "pred": {
+            "departure": "ouanzo hetonvi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Lagbéto from Tekpanu and stop in Ilomba.",
+          "gold": {
+            "departure": "tekpanu",
+            "destination": "lagbeto"
+          },
+          "pred": {
+            "departure": "tekpanu",
+            "destination": "ilomba"
+          }
+        },
+        {
+          "text": "My mother is in Sorikanda; I am in Mélintou and I want to join her.",
+          "gold": {
+            "departure": "melintou",
+            "destination": "sorikanda"
+          },
+          "pred": {
+            "departure": "melintou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Ilomba is where I am, I want to go to Gbevoli.",
+          "gold": {
+            "departure": "ilomba",
+            "destination": "gbevoli"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "gbevoli"
+          }
+        }
+      ]
+    },
+    "INV autre prénom": {
+      "n": 8,
+      "failures": 1,
+      "failure_rate": 0.125,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "My friend Rachida lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "MFT aucun lieu": {
+      "n": 8,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "flip_rate": null,
+      "examples": []
+    }
+  },
+  "hybrid": {
+    "INV minuscules": {
+      "n": 80,
+      "failures": 6,
+      "failure_rate": 0.075,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "my friend nikki lives in Kandi and i start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "i want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "i will come back to Comè from Grand-Popo on sunday.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        },
+        {
+          "text": "my friend nikki lives in Nikki, i am leaving Parakou to see her.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV sans accents": {
+      "n": 80,
+      "failures": 7,
+      "failure_rate": 0.0875,
+      "flip_rate": 0.0125,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "I will come back to Comè from Grand-Popo on Sunday.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV sans ponctuation": {
+      "n": 80,
+      "failures": 6,
+      "failure_rate": 0.075,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "I will come back to Comè from Grand-Popo on Sunday",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Nikki I am leaving Parakou to see her",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV politesse au début": {
+      "n": 80,
+      "failures": 4,
+      "failure_rate": 0.05,
+      "flip_rate": 0.05,
+      "examples": [
+        {
+          "text": "Hello, my friend Nikki lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, i want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa"
+          }
+        },
+        {
+          "text": "Hello, i will come back to Comè from Grand-Popo on Sunday.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        },
+        {
+          "text": "Hello, my friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "nikki",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV moment à la fin": {
+      "n": 80,
+      "failures": 7,
+      "failure_rate": 0.0875,
+      "flip_rate": 0.0125,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Kandi and I start in Malanville tomorrow morning.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè tomorrow morning.",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "parakou"
+          },
+          "pred": {
+            "departure": "cotonou",
+            "destination": "dassa zoume"
+          }
+        },
+        {
+          "text": "Grand Popo from Ouidah please tomorrow morning.",
+          "gold": {
+            "departure": "ouidah",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "ouidah",
+            "destination": "popo"
+          }
+        },
+        {
+          "text": "I will come back to Comè from Grand-Popo on Sunday tomorrow morning.",
+          "gold": {
+            "departure": "grand popo",
+            "destination": "come"
+          },
+          "pred": {
+            "departure": "come",
+            "destination": null
+          }
+        },
+        {
+          "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her tomorrow morning.",
+          "gold": {
+            "departure": "parakou",
+            "destination": "nikki"
+          },
+          "pred": {
+            "departure": "parakou",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "INV faute hors des lieux": {
+      "n": 80,
+      "failures": 23,
+      "failure_rate": 0.2875,
+      "flip_rate": 0.2625,
+      "examples": [
+        {
+          "text": "one tikcet cotonou bohicon plaese",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "bohicon"
+          },
+          "pred": {
+            "departure": "tikcet",
+            "destination": "plaese"
+          }
+        },
+        {
+          "text": "Plaese save me a seat to Save, I am laeving Dassa-Zoume toinght.",
+          "gold": {
+            "departure": "dassa zoume",
+            "destination": "save"
+          },
+          "pred": {
+            "departure": "dassa zoume toinght",
+            "destination": "save"
+          }
+        },
+        {
+          "text": "My friend Nkiki lives in Kandi and I strat in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": "malanville"
+          }
+        },
+        {
+          "text": "I am leaivng Pobè tomrorow.",
+          "gold": {
+            "departure": "pobe",
+            "destination": null
+          },
+          "pred": {
+            "departure": "leaivng",
+            "destination": "tomrorow"
+          }
+        },
+        {
+          "text": "What is the fastset way from Sèmè-Kpodji to Ouidah thruogh Cotonou?",
+          "gold": {
+            "departure": "seme kpodji",
+            "destination": "ouidah"
+          },
+          "pred": {
+            "departure": "seme kpodji",
+            "destination": "ouidah thruogh cotonou"
+          }
+        }
+      ]
+    },
+    "DIR lieux échangés": {
+      "n": 76,
+      "failures": 4,
+      "failure_rate": 0.0526,
+      "flip_rate": 0.0921,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Malanville and I start in Kandi.",
+          "gold": {
+            "departure": "kandi",
+            "destination": "malanville"
+          },
+          "pred": {
+            "departure": "malanville",
+            "destination": null
+          }
+        },
+        {
+          "text": "I will come back to Grand-Popo from Comè on Sunday.",
+          "gold": {
+            "departure": "come",
+            "destination": "grand popo"
+          },
+          "pred": {
+            "departure": "grand popo",
+            "destination": null
+          }
+        },
+        {
+          "text": "Is there a bus from the Cotonou region to Borgou?",
+          "gold": {
+            "departure": "cotonou",
+            "destination": "borgou"
+          },
+          "pred": {
+            "departure": "cotonou region",
+            "destination": "borgou"
+          }
+        },
+        {
+          "text": "Je veux aller de Natitingou à Porto-Novo avec un arrêt à Dassa-Zoumè.",
+          "gold": {
+            "departure": "natitingou",
+            "destination": "porto novo"
+          },
+          "pred": {
+            "departure": "natitingou",
+            "destination": "dassa zoume"
+          }
+        }
+      ]
+    },
+    "MFT lieux inventés": {
+      "n": 80,
+      "failures": 9,
+      "failure_rate": 0.1125,
+      "flip_rate": null,
+      "examples": [
+        {
+          "text": "My friend Nikki lives in Tekpanu and I start in Ilomba.",
+          "gold": {
+            "departure": "ilomba",
+            "destination": "tekpanu"
+          },
+          "pred": {
+            "departure": "tekpanu",
+            "destination": null
+          }
+        },
+        {
+          "text": "Ouanzo - Hétonvi, two tickets.",
+          "gold": {
+            "departure": "ouanzo",
+            "destination": "hetonvi"
+          },
+          "pred": {
+            "departure": "ouanzo hetonvi",
+            "destination": null
+          }
+        },
+        {
+          "text": "I want to go to Lagbéto from Tekpanu and stop in Ilomba.",
+          "gold": {
+            "departure": "tekpanu",
+            "destination": "lagbeto"
+          },
+          "pred": {
+            "departure": "tekpanu",
+            "destination": "ilomba"
+          }
+        },
+        {
+          "text": "My mother is in Sorikanda; I am in Mélintou and I want to join her.",
+          "gold": {
+            "departure": "melintou",
+            "destination": "sorikanda"
+          },
+          "pred": {
+            "departure": "melintou",
+            "destination": null
+          }
+        },
+        {
+          "text": "Ilomba is where I am, I want to go to Gbevoli.",
+          "gold": {
+            "departure": "ilomba",
+            "destination": "gbevoli"
+          },
+          "pred": {
+            "departure": null,
+            "destination": "gbevoli"
+          }
+        }
+      ]
+    },
+    "INV autre prénom": {
+      "n": 8,
+      "failures": 1,
+      "failure_rate": 0.125,
+      "flip_rate": 0.0,
+      "examples": [
+        {
+          "text": "My friend Rachida lives in Kandi and I start in Malanville.",
+          "gold": {
+            "departure": "malanville",
+            "destination": "kandi"
+          },
+          "pred": {
+            "departure": "kandi",
+            "destination": null
+          }
+        }
+      ]
+    },
+    "MFT aucun lieu": {
+      "n": 8,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "flip_rate": null,
+      "examples": []
+    }
+  }
+}

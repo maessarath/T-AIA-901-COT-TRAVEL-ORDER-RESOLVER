@@ -1,0 +1,461 @@
+{
+  "rules/test_generated": {
+    "evaluable": 73,
+    "correct": 67,
+    "lost": 5,
+    "wrong": 1,
+    "correct_rate": 0.9178,
+    "wrong_rate": 0.0137,
+    "wrong_examples": [
+      {
+        "text": "good morning, actually not banikoara, i want to go to savè from secome.",
+        "expected": [
+          "Comè",
+          "Savè"
+        ],
+        "got": [
+          "Banikoara",
+          "Savè"
+        ]
+      }
+    ]
+  },
+  "rules/test_unseen": {
+    "evaluable": 80,
+    "correct": 69,
+    "lost": 10,
+    "wrong": 1,
+    "correct_rate": 0.8625,
+    "wrong_rate": 0.0125,
+    "wrong_examples": [
+      {
+        "text": "please, actually not pobe, i want to go to come from akpro-misserete.",
+        "expected": [
+          "Akpro-Missérété",
+          "Comè"
+        ],
+        "got": [
+          "Akpro-Missérété",
+          "Pobè"
+        ]
+      }
+    ]
+  },
+  "rules/test_noisy": {
+    "evaluable": 75,
+    "correct": 17,
+    "lost": 56,
+    "wrong": 2,
+    "correct_rate": 0.2267,
+    "wrong_rate": 0.0267,
+    "wrong_examples": [
+      {
+        "text": "Hi, Ticket for Abomey-aClavi leaving from Saavè on Monday.",
+        "expected": [
+          "Savè",
+          "Abomey-Calavi"
+        ],
+        "got": [
+          "Savè",
+          "Abomey"
+        ]
+      },
+      {
+        "text": "hi actually not ouessè so i want to go to zè from dinguo",
+        "expected": [
+          "Dangbo",
+          "Zè"
+        ],
+        "got": [
+          "Ouessè",
+          "Zè"
+        ]
+      }
+    ]
+  },
+  "rules/test_fr": {
+    "evaluable": 54,
+    "correct": 38,
+    "lost": 12,
+    "wrong": 4,
+    "correct_rate": 0.7037,
+    "wrong_rate": 0.0741,
+    "wrong_examples": [
+      {
+        "text": "salut, non pas segbana, je veux aller a glazoue depuis adja ouere.",
+        "expected": [
+          "Adja-Ouèrè",
+          "Glazoué"
+        ],
+        "got": [
+          "Adja-Ouèrè",
+          "Ségbana"
+        ]
+      },
+      {
+        "text": "S'il vous plait, Non pas Materi, je veux aller a Karimama depuis Allada.",
+        "expected": [
+          "Allada",
+          "Karimama"
+        ],
+        "got": [
+          "Allada",
+          "Matéri"
+        ]
+      },
+      {
+        "text": "salut, non pas gogounou, je veux aller a come depuis banikoara.",
+        "expected": [
+          "Banikoara",
+          "Comè"
+        ],
+        "got": [
+          "Banikoara",
+          "Gogounou"
+        ]
+      },
+      {
+        "text": "S'il vous plait, Ma sœur vit a Bohicon, mais je voyage de Nikki a Kandi.",
+        "expected": [
+          "Nikki",
+          "Kandi"
+        ],
+        "got": [
+          "Nikki",
+          "Bohicon"
+        ]
+      }
+    ]
+  },
+  "rules/test_manual": {
+    "evaluable": 37,
+    "correct": 36,
+    "lost": 1,
+    "wrong": 0,
+    "correct_rate": 0.973,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "rules/test_hard": {
+    "evaluable": 32,
+    "correct": 25,
+    "lost": 3,
+    "wrong": 4,
+    "correct_rate": 0.7812,
+    "wrong_rate": 0.125,
+    "wrong_examples": [
+      {
+        "text": "Je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè.",
+        "expected": [
+          "Porto-Novo",
+          "Natitingou"
+        ],
+        "got": [
+          "Porto-Novo",
+          "Dassa-Zoumè"
+        ]
+      },
+      {
+        "text": "I want to go to Kandi, sorry, I mean Kalalé, from Parakou.",
+        "expected": [
+          "Parakou",
+          "Kalalé"
+        ],
+        "got": [
+          "Parakou",
+          "Kandi"
+        ]
+      },
+      {
+        "text": "I'm originally from Ouidah but I live in Cotonou, how do I get to Djougou?",
+        "expected": [
+          "Cotonou",
+          "Djougou"
+        ],
+        "got": [
+          "Ouidah",
+          "Djougou"
+        ]
+      },
+      {
+        "text": "Cotonou Bohicon Parakou",
+        "expected": [
+          "Cotonou",
+          "Parakou"
+        ],
+        "got": [
+          "Cotonou",
+          "Bohicon"
+        ]
+      }
+    ]
+  },
+  "spacy/test_generated": {
+    "evaluable": 73,
+    "correct": 57,
+    "lost": 15,
+    "wrong": 1,
+    "correct_rate": 0.7808,
+    "wrong_rate": 0.0137,
+    "wrong_examples": [
+      {
+        "text": "Good morning, Please find me a way to Nikki through Come from Toukountouna.",
+        "expected": [
+          "Toukountouna",
+          "Nikki"
+        ],
+        "got": [
+          "Toukountouna",
+          "Comè"
+        ]
+      }
+    ]
+  },
+  "spacy/test_unseen": {
+    "evaluable": 80,
+    "correct": 56,
+    "lost": 23,
+    "wrong": 1,
+    "correct_rate": 0.7,
+    "wrong_rate": 0.0125,
+    "wrong_examples": [
+      {
+        "text": "HELLO, TICKET FOR SÔ-AVA LEAVING FROM AKPRO MISSÉRÉTÉ AT 8 AM.",
+        "expected": [
+          "Akpro-Missérété",
+          "Sô-Ava"
+        ],
+        "got": [
+          "Akpro-Missérété",
+          "Akpro-Missérété"
+        ]
+      }
+    ]
+  },
+  "spacy/test_noisy": {
+    "evaluable": 75,
+    "correct": 53,
+    "lost": 21,
+    "wrong": 1,
+    "correct_rate": 0.7067,
+    "wrong_rate": 0.0133,
+    "wrong_examples": [
+      {
+        "text": "please find me a way to ifangi through nikki from za-kptoa",
+        "expected": [
+          "Za-Kpota",
+          "Ifangni"
+        ],
+        "got": [
+          "Za-Kpota",
+          "Nikki"
+        ]
+      }
+    ]
+  },
+  "spacy/test_fr": {
+    "evaluable": 54,
+    "correct": 33,
+    "lost": 21,
+    "wrong": 0,
+    "correct_rate": 0.6111,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "spacy/test_manual": {
+    "evaluable": 37,
+    "correct": 24,
+    "lost": 10,
+    "wrong": 3,
+    "correct_rate": 0.6486,
+    "wrong_rate": 0.0811,
+    "wrong_examples": [
+      {
+        "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+        "expected": [
+          "Cotonou",
+          "Parakou"
+        ],
+        "got": [
+          "Cotonou",
+          "Dassa-Zoumè"
+        ]
+      },
+      {
+        "text": "I need two seats for Parakou out of Bohicon.",
+        "expected": [
+          "Bohicon",
+          "Parakou"
+        ],
+        "got": [
+          "Parakou",
+          "Bohicon"
+        ]
+      },
+      {
+        "text": "Nikki and I want to go from Kandi to Banikoara.",
+        "expected": [
+          "Kandi",
+          "Banikoara"
+        ],
+        "got": [
+          "Nikki",
+          "Banikoara"
+        ]
+      }
+    ]
+  },
+  "spacy/test_hard": {
+    "evaluable": 32,
+    "correct": 25,
+    "lost": 6,
+    "wrong": 1,
+    "correct_rate": 0.7812,
+    "wrong_rate": 0.0312,
+    "wrong_examples": [
+      {
+        "text": "Je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè.",
+        "expected": [
+          "Porto-Novo",
+          "Natitingou"
+        ],
+        "got": [
+          "Porto-Novo",
+          "Dassa-Zoumè"
+        ]
+      }
+    ]
+  },
+  "transformer/test_generated": {
+    "evaluable": 73,
+    "correct": 71,
+    "lost": 2,
+    "wrong": 0,
+    "correct_rate": 0.9726,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "transformer/test_unseen": {
+    "evaluable": 80,
+    "correct": 77,
+    "lost": 3,
+    "wrong": 0,
+    "correct_rate": 0.9625,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "transformer/test_noisy": {
+    "evaluable": 75,
+    "correct": 73,
+    "lost": 2,
+    "wrong": 0,
+    "correct_rate": 0.9733,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "transformer/test_fr": {
+    "evaluable": 54,
+    "correct": 53,
+    "lost": 1,
+    "wrong": 0,
+    "correct_rate": 0.9815,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "transformer/test_manual": {
+    "evaluable": 37,
+    "correct": 34,
+    "lost": 2,
+    "wrong": 1,
+    "correct_rate": 0.9189,
+    "wrong_rate": 0.027,
+    "wrong_examples": [
+      {
+        "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+        "expected": [
+          "Cotonou",
+          "Parakou"
+        ],
+        "got": [
+          "Cotonou",
+          "Dassa-Zoumè"
+        ]
+      }
+    ]
+  },
+  "transformer/test_hard": {
+    "evaluable": 32,
+    "correct": 30,
+    "lost": 2,
+    "wrong": 0,
+    "correct_rate": 0.9375,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "hybrid/test_generated": {
+    "evaluable": 73,
+    "correct": 73,
+    "lost": 0,
+    "wrong": 0,
+    "correct_rate": 1.0,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "hybrid/test_unseen": {
+    "evaluable": 80,
+    "correct": 79,
+    "lost": 1,
+    "wrong": 0,
+    "correct_rate": 0.9875,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "hybrid/test_noisy": {
+    "evaluable": 75,
+    "correct": 73,
+    "lost": 2,
+    "wrong": 0,
+    "correct_rate": 0.9733,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "hybrid/test_fr": {
+    "evaluable": 54,
+    "correct": 53,
+    "lost": 1,
+    "wrong": 0,
+    "correct_rate": 0.9815,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  },
+  "hybrid/test_manual": {
+    "evaluable": 37,
+    "correct": 35,
+    "lost": 1,
+    "wrong": 1,
+    "correct_rate": 0.9459,
+    "wrong_rate": 0.027,
+    "wrong_examples": [
+      {
+        "text": "I want to go to Parakou from Cotonou and stop in Dassa-Zoumè.",
+        "expected": [
+          "Cotonou",
+          "Parakou"
+        ],
+        "got": [
+          "Cotonou",
+          "Dassa-Zoumè"
+        ]
+      }
+    ]
+  },
+  "hybrid/test_hard": {
+    "evaluable": 32,
+    "correct": 30,
+    "lost": 2,
+    "wrong": 0,
+    "correct_rate": 0.9375,
+    "wrong_rate": 0.0,
+    "wrong_examples": []
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "backend": "hybrid",
+  "n": 198,
+  "departure": {
+    "precision": 0.9893,
+    "recall": 0.9893,
+    "f1": 0.9893,
+    "tp": 185,
+    "fp": 2,
+    "fn": 2
+  },
+  "destination": {
+    "precision": 0.9841,
+    "recall": 0.9394,
+    "f1": 0.9612,
+    "tp": 186,
+    "fp": 3,
+    "fn": 12
+  },
+  "via": {
+    "precision": 0.9167,
+    "recall": 1.0,
+    "f1": 0.9565,
+    "tp": 11,
+    "fp": 1,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9867,
+    "recall": 0.9636,
+    "f1": 0.975,
+    "tp": 371,
+    "fp": 5,
+    "fn": 14
+  },
+  "sentence_accuracy": 0.9343,
+  "ci95": {
+    "f1": [
+      0.9603,
+      0.9895
+    ],
+    "sentence_accuracy": [
+      0.899,
+      0.9646
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 0,
+  "ms_per_sentence": 74.324,
+  "errors": [
+    {
+      "id": "unseen-00007",
+      "text": "please, could you tell me how to get from pehunco to so-ava?",
+      "gold": {
+        "departure": "pehunco",
+        "destination": "so-ava",
+        "via": []
+      },
+      "pred": {
+        "departure": "pehunco",
+        "destination": "-ava",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00034",
+      "text": "good morning, alibori from couffo, please.",
+      "gold": {
+        "departure": "couffo",
+        "destination": "alibori",
+        "via": []
+      },
+      "pred": {
+        "departure": "couffo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00037",
+      "text": "Betoumey from Ayou, please.",
+      "gold": {
+        "departure": "Ayou",
+        "destination": "Betoumey",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ayou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00039",
+      "text": "Good morning, Kozounvi from Tchaourou, please.",
+      "gold": {
+        "departure": "Tchaourou",
+        "destination": "Kozounvi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Tchaourou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00040",
+      "text": "hello, abomey from nice, please.",
+      "gold": {
+        "departure": "nice",
+        "destination": "abomey",
+        "via": []
+      },
+      "pred": {
+        "departure": "abomey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00043",
+      "text": "Hi, Thio from Port-Boulet, please.",
+      "gold": {
+        "departure": "Port-Boulet",
+        "destination": "Thio",
+        "via": []
+      },
+      "pred": {
+        "departure": "Port-Boulet",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00044",
+      "text": "Hi, Sirarou from Pehunco, please.",
+      "gold": {
+        "departure": "Pehunco",
+        "destination": "Sirarou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Pehunco",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00050",
+      "text": "I HAVE TO REACH COLLINES TOMORROW, STARTING FROM SOKODÉ.",
+      "gold": {
+        "departure": "SOKODÉ",
+        "destination": "COLLINES",
+        "via": []
+      },
+      "pred": {
+        "departure": "SOKODÉ",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00052",
+      "text": "hello, i have to reach nice as soon as possible, starting from pehunco.",
+      "gold": {
+        "departure": "pehunco",
+        "destination": "nice",
+        "via": []
+      },
+      "pred": {
+        "departure": "pehunco",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00053",
+      "text": "HI, I HAVE TO REACH AKPRO MISSÉRÉTÉ TOMORROW, STARTING FROM DODJI-BATA.",
+      "gold": {
+        "departure": "DODJI-BATA",
+        "destination": "AKPRO MISSÉRÉTÉ",
+        "via": []
+      },
+      "pred": {
+        "departure": "DODJI-BATA",
+        "destination": "MISSÉRÉTÉ",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00094",
+      "text": "please find me a way to come through dogbo from so-ava.",
+      "gold": {
+        "departure": "so-ava",
+        "destination": "come",
+        "via": [
+          "dogbo"
+        ]
+      },
+      "pred": {
+        "departure": "ava",
+        "destination": null,
+        "via": [
+          "dogbo"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00100",
+      "text": "hello, out of tchaourou, heading to so-ava tomorrow.",
+      "gold": {
+        "departure": "tchaourou",
+        "destination": "so-ava",
+        "via": []
+      },
+      "pred": {
+        "departure": "tchaourou",
+        "destination": "-ava",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00111",
+      "text": "HELLO, CAN I COME TO BANTÈ FROM PÉHUNCO BY TRAIN?",
+      "gold": {
+        "departure": "PÉHUNCO",
+        "destination": "BANTÈ",
+        "via": []
+      },
+      "pred": {
+        "departure": "PÉHUNCO",
+        "destination": "BANTÈ",
+        "via": [
+          "TRAIN"
+        ]
+      }
+    }
+  ]
+}

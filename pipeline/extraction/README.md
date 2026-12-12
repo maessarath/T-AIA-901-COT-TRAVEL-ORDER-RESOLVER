@@ -37,7 +37,7 @@ Choisis par la variable `EXTRACTION_BACKEND` :
 | `rules` (défaut) | règles + liste des communes | aucune |
 | `spacy_pretrained` | spaCy générique (`en_core_web_sm`) + indices des règles : **avant** fine-tuning | spaCy 3.7.5 |
 | `spacy` | `en_core_web_sm` ré-entraîné sur DEP / ARR / VIA : **après** fine-tuning | spaCy 3.7.5 |
-| `transformer` | `xlm-roberta-base` fine-tuné en classification de mots | torch, transformers |
+| `transformer` | `mDeBERTa-v3` fine-tuné en classification de mots | torch, transformers |
 | `hybrid` | `transformer`, complété par les règles quand il laisse une case vide | torch, transformers |
 | `dual` | `hybrid` lu sur la phrase traduite **et** sur la phrase d'origine (français ou anglais) | torch, transformers |
 | `transformer_raw`, `transformer_int8` | sans corrections après coup ; quantifié en entiers 8 bits (mesures) | torch, transformers |
@@ -56,7 +56,8 @@ spaCy est épinglé en **3.7.5** : le Contrôle intelligent des applications de 
 ```bash
 python -m pipeline.extraction.generate          # régénère data/extraction/*.jsonl (graine fixe)
 python -m pipeline.extraction.spacy_ner         # ≈ 10 min sur CPU → models/extraction/spacy/
-python -m pipeline.extraction.transformer_ner   # ≈ 30 min sur CPU → models/extraction/transformer/
+python -m pipeline.extraction.generate --final --out-dir data/extraction/final  # données du modèle livré
+python -m pipeline.extraction.transformer_ner --no-freeze   # ≈ 6 min sur GPU T4 → models/extraction/transformer/
 python -m pipeline.extraction.evaluate --backends rules spacy_pretrained spacy transformer hybrid \
        --table docs/extraction/benchmark.md
 ```
@@ -90,7 +91,7 @@ Résultats : [docs/extraction/benchmark.md](../../docs/extraction/benchmark.md) 
 | `module.py` | `run(req)`, choix du modèle, repli sur les règles |
 | `rules.py` | modèle 1 : règles + liste des lieux (indices anglais et français) |
 | `spacy_ner.py` | modèle 2 : spaCy avant / après fine-tuning, entraînement |
-| `transformer_ner.py` | modèle 3 : XLM-RoBERTa, entraînement et décodage IOB |
+| `transformer_ner.py` | modèle 3 : mDeBERTa-v3, entraînement et décodage IOB |
 | `hybrid.py` | modèle 3 complété par les règles |
 | `dual.py` | double lecture : phrase traduite et phrase d'origine |
 | `postprocess.py` | corrections après coup : noms composés coupés, particule « -là », mots courants |
@@ -102,3 +103,13 @@ Résultats : [docs/extraction/benchmark.md](../../docs/extraction/benchmark.md) 
 | `evaluate.py`, `batch.py` | benchmark ; format du sujet |
 | `resources/communes_benin.txt` | 77 communes officielles (HDX) + variantes |
 | `resources/extra_places_benin.txt` | départements, arrondissements, quartiers : génération des données seulement |
+
+## Résultats (12 décembre 2026)
+
+mDeBERTa + double lecture : F1 de 0,976 à 1,000 selon le jeu, 0,989 sur les phrases traduites par NLLB (0,848 sans la
+double lecture). Avec la normalisation de Haryis : 1 mauvais lieu sur 615 phrases. Sur le laptop : 155 ms par phrase,
+1,6 Go de mémoire, 9 s de chargement. Détails : [benchmark](../../docs/extraction/benchmark.md),
+[chaîne](../../docs/extraction/chain_colab.md), [auto-critique](../../docs/extraction/auto_critique.md).
+
+Pour utiliser le modèle : `EXTRACTION_BACKEND=dual`, et le modèle entraîné dans `models/extraction/transformer/` ou dans le
+dossier désigné par `EXTRACTION_TRANSFORMER_DIR`. Charger le module au démarrage évite 9 s d'attente à la première phrase.

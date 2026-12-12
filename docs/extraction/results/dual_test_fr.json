@@ -1,0 +1,453 @@
+{
+  "backend": "dual",
+  "n": 300,
+  "departure": {
+    "precision": 0.9798,
+    "recall": 0.9758,
+    "f1": 0.9778,
+    "tp": 242,
+    "fp": 5,
+    "fn": 6
+  },
+  "destination": {
+    "precision": 0.9964,
+    "recall": 0.9964,
+    "f1": 0.9964,
+    "tp": 273,
+    "fp": 1,
+    "fn": 1
+  },
+  "via": {
+    "precision": 0.7465,
+    "recall": 1.0,
+    "f1": 0.8548,
+    "tp": 53,
+    "fp": 18,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9885,
+    "recall": 0.9866,
+    "f1": 0.9875,
+    "tp": 515,
+    "fp": 6,
+    "fn": 7
+  },
+  "sentence_accuracy": 0.93,
+  "ci95": {
+    "f1": [
+      0.9756,
+      0.9962
+    ],
+    "sentence_accuracy": [
+      0.9,
+      0.9567
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 15,
+  "ms_per_sentence": 296.918,
+  "errors": [
+    {
+      "id": "testfr-00016",
+      "text": "zem ko-koumolou nikki s'il vous plaît",
+      "gold": {
+        "departure": "ko-koumolou",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "ko",
+        "destination": "nikki",
+        "via": [
+          "koumolou"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00048",
+      "text": "SALUT, JE VEUX REJOINDRE SÔ-AVA PAR ZÈ ET BORDEAUX-LÀ, SANS PASSER PAR NIKKI.",
+      "gold": {
+        "departure": null,
+        "destination": "SÔ-AVA",
+        "via": [
+          "ZÈ",
+          "BORDEAUX"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "SÔ-AVA",
+        "via": [
+          "ZÈ",
+          "BORDEAUX",
+          "NIKKI"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00051",
+      "text": "Je veux rejoindre Kouandé par Djidja et Lyon-là, sans passer par Karimama.",
+      "gold": {
+        "departure": null,
+        "destination": "Kouandé",
+        "via": [
+          "Djidja",
+          "Lyon"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kouandé",
+        "via": [
+          "Djidja",
+          "Lyon",
+          "Karimama"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00069",
+      "text": "Je veux rejoindre Donga par Glazoue et Midombo, sans passer par Gbegbome Ouekekome.",
+      "gold": {
+        "departure": null,
+        "destination": "Donga",
+        "via": [
+          "Glazoue",
+          "Midombo"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Donga",
+        "via": [
+          "Glazoue",
+          "Midombo",
+          "Gbegbome Ouekekome"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00070",
+      "text": "s'il vous plaît, je veux rejoindre abuja par djakotomey et houéyogbé, sans passer par covè.",
+      "gold": {
+        "departure": null,
+        "destination": "abuja",
+        "via": [
+          "djakotomey",
+          "houéyogbé"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "abuja",
+        "via": [
+          "djakotomey",
+          "houéyogbé",
+          "covè"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00104",
+      "text": "Zem Affame Kandi le 24 decembre",
+      "gold": {
+        "departure": "Affame",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kandi",
+        "via": [
+          "Affame"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00117",
+      "text": "bjr, jveux rejoindre zangnanado par adjohoun et tanguiéta, sans passer par savalou.",
+      "gold": {
+        "departure": null,
+        "destination": "zangnanado",
+        "via": [
+          "adjohoun",
+          "tanguiéta"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "zangnanado",
+        "via": [
+          "adjohoun",
+          "tanguiéta",
+          "savalou"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00132",
+      "text": "Bonsoir, Guinagourou-Peulh Boukoumbe",
+      "gold": {
+        "departure": "Guinagourou-Peulh",
+        "destination": "Boukoumbe",
+        "via": []
+      },
+      "pred": {
+        "departure": "Guinagourou",
+        "destination": "Peulh Boukoumbe",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00139",
+      "text": "Bonjour, je veux aller a Banigbe Lokossa",
+      "gold": {
+        "departure": null,
+        "destination": "Banigbe Lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lokossa",
+        "destination": "Banigbe Lokossa",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00163",
+      "text": "excusez-moi, je veux rejoindre kpoto par sèmè-podji et adjohoun, sans passer par donga.",
+      "gold": {
+        "departure": null,
+        "destination": "kpoto",
+        "via": [
+          "sèmè-podji",
+          "adjohoun"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "kpoto",
+        "via": [
+          "sèmè-podji",
+          "adjohoun",
+          "donga"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00172",
+      "text": "jveux rejoindre comè par borgou et bembèrèkè, sans passer par plateau.",
+      "gold": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "borgou",
+          "bembèrèkè"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "borgou",
+          "bembèrèkè",
+          "plateau"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00216",
+      "text": "Salut, je veux rejoindre Abuja par Ifangni et Bassila, sans passer par Dakar.",
+      "gold": {
+        "departure": null,
+        "destination": "Abuja",
+        "via": [
+          "Ifangni",
+          "Bassila"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Abuja",
+        "via": [
+          "Ifangni",
+          "Bassila",
+          "Dakar"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00233",
+      "text": "zem adja-ouèrè toukountouna s'il vous plaît",
+      "gold": {
+        "departure": "adja-ouèrè",
+        "destination": "toukountouna",
+        "via": []
+      },
+      "pred": {
+        "departure": "adja",
+        "destination": "toukountouna",
+        "via": [
+          "ouèrè"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00241",
+      "text": "Salut, je veux rejoindre Avrankou-la par Nikki et Cove, sans passer par Ze.",
+      "gold": {
+        "departure": null,
+        "destination": "Avrankou",
+        "via": [
+          "Nikki",
+          "Cove"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Avrankou",
+        "via": [
+          "Nikki",
+          "Cove",
+          "Ze"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00246",
+      "text": "je veux rejoindre boukoumbé par paris et toffo, sans passer par plateau.",
+      "gold": {
+        "departure": null,
+        "destination": "boukoumbé",
+        "via": [
+          "paris",
+          "toffo"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "boukoumbé",
+        "via": [
+          "paris",
+          "toffo",
+          "plateau"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00256",
+      "text": "slt, zem zou gogounou en bus",
+      "gold": {
+        "departure": "zou",
+        "destination": "gogounou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "gogounou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00261",
+      "text": "bonsoir, je veux rejoindre kouande par ottola et zou, sans passer par dakar.",
+      "gold": {
+        "departure": null,
+        "destination": "kouande",
+        "via": [
+          "ottola",
+          "zou"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "kouande",
+        "via": [
+          "ottola",
+          "zou",
+          "dakar"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00263",
+      "text": "Ahouame-Ahito Zangnanado avec mon ami Albert",
+      "gold": {
+        "departure": "Ahouame-Ahito",
+        "destination": "Zangnanado",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ahouame",
+        "destination": "Zangnanado",
+        "via": [
+          "Ahito"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00264",
+      "text": "je veux rejoindre comè par covè et karimama, sans passer par lille.",
+      "gold": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "covè",
+          "karimama"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "covè",
+          "karimama",
+          "lille"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00283",
+      "text": "Je veux rejoindre Savè par Dakar et Lagos-là, sans passer par PK10.",
+      "gold": {
+        "departure": null,
+        "destination": "Savè",
+        "via": [
+          "Dakar",
+          "Lagos"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Savè",
+        "via": [
+          "Dakar",
+          "Lagos",
+          "PK10"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00285",
+      "text": "excusez-moi, je veux rejoindre niamey par ahodjinnako et pobe, sans passer par nikki.",
+      "gold": {
+        "departure": null,
+        "destination": "niamey",
+        "via": [
+          "ahodjinnako",
+          "pobe"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "niamey",
+        "via": [
+          "ahodjinnako",
+          "pobe",
+          "nikki"
+        ]
+      }
+    }
+  ]
+}

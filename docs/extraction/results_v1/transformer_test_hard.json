@@ -1,0 +1,113 @@
+{
+  "backend": "transformer",
+  "n": 45,
+  "departure": {
+    "precision": 0.9487,
+    "recall": 0.9487,
+    "f1": 0.9487,
+    "tp": 37,
+    "fp": 2,
+    "fn": 2
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 0.9487,
+    "f1": 0.9737,
+    "tp": 37,
+    "fp": 0,
+    "fn": 2
+  },
+  "via": {
+    "precision": 0.6667,
+    "recall": 0.6667,
+    "f1": 0.6667,
+    "tp": 2,
+    "fp": 1,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.9737,
+    "recall": 0.9487,
+    "f1": 0.961,
+    "tp": 74,
+    "fp": 2,
+    "fn": 4
+  },
+  "sentence_accuracy": 0.9111,
+  "ci95": {
+    "f1": [
+      0.9068,
+      1.0
+    ],
+    "sentence_accuracy": [
+      0.8222,
+      0.9778
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 5,
+  "ms_per_sentence": 90.323,
+  "errors": [
+    {
+      "id": "hard-0014",
+      "text": "I will come back to Comè from Grand-Popo on Sunday.",
+      "gold": {
+        "departure": "Grand-Popo",
+        "destination": "Comè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Comè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0016",
+      "text": "My friend Nikki lives in Nikki, I am leaving Parakou to see her.",
+      "gold": {
+        "departure": "Parakou",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "Parakou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0023",
+      "text": "Is there a bus from the Borgou region to Cotonou?",
+      "gold": {
+        "departure": "Borgou",
+        "destination": "Cotonou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Borgou region",
+        "destination": "Cotonou",
+        "via": []
+      }
+    },
+    {
+      "id": "hard-0030",
+      "text": "Je veux aller de Porto-Novo à Natitingou avec un arrêt à Dassa-Zoumè.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Natitingou",
+        "via": [
+          "Dassa-Zoumè"
+        ]
+      },
+      "pred": {
+        "departure": "Porto-Novo",
+        "destination": "Natitingou",
+        "via": [
+          "Dassa"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "model": "facebook/nllb-200-distilled-600M",
+  "sentences": 177,
+  "places": 318,
+  "places_kept": 280,
+  "kept_rate": 0.8805,
+  "seconds_per_sentence": 0.43,
+  "lost": [
+    {
+      "fr": "Il me faut un billet de Kétou à Pobè pour la semaine prochaine.",
+      "en": "I need a ticket from Ketu to Pobè for next week.",
+      "place": "Kétou"
+    },
+    {
+      "fr": "Je pars de Cadjèhoun pour aller à Ganvié.",
+      "en": "I'm leaving Cadjehun to go to Ganvié.",
+      "place": "Cadjèhoun"
+    },
+    {
+      "fr": "Un zem pour aller d'Akpakpa à Étoile Rouge.",
+      "en": "A zem to go from Akpakpa to Red Star.",
+      "place": "Étoile Rouge"
+    },
+    {
+      "fr": "il y a car au départ de glazoué avec arrivée à natitingou, merci.",
+      "en": "There's a bus on the way from Glazoé to Natitingou, thank you.",
+      "place": "glazoué"
+    },
+    {
+      "fr": "cmt alé a glazoué ?",
+      "en": "Did it get cold?",
+      "place": "glazoué"
+    },
+    {
+      "fr": "je veux aller au depart de ze a agbangnizoun-la, merci.",
+      "en": "I'd like to go to the department of agbangnizoun, thank you.",
+      "place": "ze"
+    },
+    {
+      "fr": "je veux aller de littoral avec arrivée à abomey-calavi avec mon ami ahouansou.",
+      "en": "I want to go from the coast as soon as I get to Abomey-Kalavi with my friend Ahouansou.",
+      "place": "littoral"
+    },
+    {
+      "fr": "je veux aller de littoral avec arrivée à abomey-calavi avec mon ami ahouansou.",
+      "en": "I want to go from the coast as soon as I get to Abomey-Kalavi with my friend Ahouansou.",
+      "place": "abomey-calavi"
+    },
+    {
+      "fr": "jveux prendre le bus avec arrivée a djidja au départ de littoral dmain matin.",
+      "en": "I want to take the bus as soon as I get to Djidja leaving the coast in the morning.",
+      "place": "littoral"
+    },
+    {
+      "fr": "je vais à houéyogbé mais en passant par bembèrèkè.",
+      "en": "I'm going to Hueyogbe, but I'm going through Bembereque.",
+      "place": "houéyogbé"
+    },
+    {
+      "fr": "JE VOUDRAIS UN BILLET À LOKOSSA DE DJOUGOU.",
+      "en": "I wish I had a ticket to Djogoo's Lokossa.",
+      "place": "DJOUGOU"
+    },
+    {
+      "fr": "de tchaourou a ouinhi",
+      "en": "from chaourou to hearinhi",
+      "place": "tchaourou"
+    },
+    {
+      "fr": "de tchaourou a ouinhi",
+      "en": "from chaourou to hearinhi",
+      "place": "ouinhi"
+    },
+    {
+      "fr": "je veux aller a ze au depart de dogbo en bus.",
+      "en": "I want to go to the dogbo department by bus.",
+      "place": "ze"
+    },
+    {
+      "fr": "Salut, je pars de Tori Gare et emmenez-moi a Adjahonme demain matin.",
+      "en": "Hi, I'm leaving Tori Station and take me to Adjahonme tomorrow morning.",
+      "place": "Tori Gare"
+    },
+    {
+      "fr": "emmenez-moi a toffo et je me trouve a littoral en bus.",
+      "en": "Take me to toffo and I'll be on the coast by bus.",
+      "place": "littoral"
+    },
+    {
+      "fr": "bonsoir, de save a come",
+      "en": "Hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey",
+      "place": "save"
+    },
+    {
+      "fr": "bonsoir, de save a come",
+      "en": "Hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey, hey",
+      "place": "come"
+    },
+    {
+      "fr": "bonsoir, je veux rejoindre kouande par ottola et zou, sans passer par dakar.",
+      "en": "Hello, I want to reach Kuande by Ottola and Zou, without passing through Dakar.",
+      "place": "kouande"
+    },
+    {
+      "fr": "Je me trouve à Tchalinga et je voudrais rejoindre Nikki s'il vous plaît.",
+      "en": "I'm in Chalinga and I'd like to join Nikki, please.",
+      "place": "Tchalinga"
+    },
+    {
+      "fr": "BONJOUR, JE VOUDRAIS UN BILLET AU DÉPART DE BEMBÈRÈKÈ AVEC ARRIVÉE À KANDI S'IL VOUS PLAÎT.",
+      "en": "Well, I'd like a ticket to the memorial department when I get to Kandy, if you'll excuse me.",
+      "place": "BEMBÈRÈKÈ"
+    },
+    {
+      "fr": "BONJOUR, JE VOUDRAIS UN BILLET AU DÉPART DE BEMBÈRÈKÈ AVEC ARRIVÉE À KANDI S'IL VOUS PLAÎT.",
+      "en": "Well, I'd like a ticket to the memorial department when I get to Kandy, if you'll excuse me.",
+      "place": "KANDI"
+    },
+    {
+      "fr": "salut, comment aller a bante ?",
+      "en": "Hi, how are we going?",
+      "place": "bante"
+    },
+    {
+      "fr": "bjr, d'aix-en-provence a ifangni",
+      "en": "bjr, d'ais-en-provence a ifangni",
+      "place": "aix-en-provence"
+    },
+    {
+      "fr": "bonsoir, je voudrais un billet a abomey-calavi de gogounou en bus.",
+      "en": "Hello, I'd like a ticket to the Abomey-Kalavi Gogounou on the bus.",
+      "place": "abomey-calavi"
+    },
+    {
+      "fr": "svp, je pars de comè et jveux alé a zangnanado, merci.",
+      "en": "I'm leaving the coma and I'm going to zangnanado, thank you.",
+      "place": "comè"
+    },
+    {
+      "fr": "bonjour, je me trouve à ifangni-là mais je rentre au village à saint-étienne-là.",
+      "en": "Hello, I'm in Ifanni but I'm going back to the village to Saint-Etienne.",
+      "place": "ifangni"
+    },
+    {
+      "fr": "JE VEUX ALLER À KPOMASSÈ, DE COPARGO AVEC MON AMI KOFFI.",
+      "en": "I live in Kempomasse, Copargo with my friend Kofi.",
+      "place": "KPOMASSÈ"
+    },
+    {
+      "fr": "salut, je veux aller avec arrivée à paris de natitingou.",
+      "en": "Hi, I want to go as soon as I get to Paris from Natingou.",
+      "place": "natitingou"
+    },
+    {
+      "fr": "salut, je veux aller à zè, d'aguégués s'il vous plaît.",
+      "en": "Hello, I'd like to go to Zé, Agégué, please.",
+      "place": "aguégués"
+    },
+    {
+      "fr": "S'il vous plaît, il y a car avec arrivée à Toviklin au départ de Tchaourou avec mon ami Gbaguidi.",
+      "en": "Please, there's a bus arriving at Toviklin from Chaurou with my friend Gbaguidi.",
+      "place": "Tchaourou"
+    },
+    {
+      "fr": "bonjour, je veux aller au depart d'ouesse avec arrivee a rennes, merci.",
+      "en": "Hello, I want to go to the department of Oesse with arrie a rennes, thank you.",
+      "place": "ouesse"
+    },
+    {
+      "fr": "je veux prendre le bus au depart de brignamaro a n'dasso lundi.",
+      "en": "I want to take the bus to Brignamaro departure on Monday.",
+      "place": "n'dasso"
+    },
+    {
+      "fr": "bonsoir, je rentre au village a cove mais je me trouve a save.",
+      "en": "Hello, I'm going back to the village of A cove but I find myself safe.",
+      "place": "save"
+    },
+    {
+      "fr": "Emmenez-moi a Toviklin, d'Oueme.",
+      "en": "Take me to Toviklin, from Oume.",
+      "place": "Oueme"
+    },
+    {
+      "fr": "j'habite à galiel et je voudrais rejoindre marseille.",
+      "en": "I live in Galilee and I'd like to join Marseille.",
+      "place": "galiel"
+    },
+    {
+      "fr": "Je voudrais un billet au depart de Saint-Etienne a Copargo s'il vous plait.",
+      "en": "I'd like a ticket to depart from St. Stephen's to Copargo, please.",
+      "place": "Saint-Etienne"
+    },
+    {
+      "fr": "zem accra banikoara avec mon ami akpovi",
+      "en": "zem will add banikoara with my friend akpovi",
+      "place": "accra"
+    }
+  ]
+}

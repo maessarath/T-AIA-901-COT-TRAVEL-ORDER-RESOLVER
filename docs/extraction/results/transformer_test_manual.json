@@ -1,0 +1,67 @@
+{
+  "backend": "transformer",
+  "n": 40,
+  "departure": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 39,
+    "fp": 0,
+    "fn": 0
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 0.9744,
+    "f1": 0.987,
+    "tp": 38,
+    "fp": 0,
+    "fn": 1
+  },
+  "via": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 3,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 1.0,
+    "recall": 0.9872,
+    "f1": 0.9935,
+    "tp": 77,
+    "fp": 0,
+    "fn": 1
+  },
+  "sentence_accuracy": 0.975,
+  "ci95": {
+    "f1": [
+      0.9799,
+      1.0
+    ],
+    "sentence_accuracy": [
+      0.925,
+      1.0
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 0,
+  "ms_per_sentence": 292.8,
+  "errors": [
+    {
+      "id": "manual-0025",
+      "text": "My mother is in Ouidah; I am in Cotonou and I want to join her.",
+      "gold": {
+        "departure": "Cotonou",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Cotonou",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

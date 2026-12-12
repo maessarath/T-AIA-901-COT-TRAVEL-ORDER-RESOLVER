@@ -1,0 +1,151 @@
+{
+  "backend": "spacy",
+  "n": 31,
+  "departure": {
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "tp": 20,
+    "fp": 5,
+    "fn": 5
+  },
+  "destination": {
+    "precision": 0.9643,
+    "recall": 0.9643,
+    "f1": 0.9643,
+    "tp": 27,
+    "fp": 1,
+    "fn": 1
+  },
+  "via": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.8868,
+    "recall": 0.8868,
+    "f1": 0.8868,
+    "tp": 47,
+    "fp": 6,
+    "fn": 6
+  },
+  "sentence_accuracy": 0.7742,
+  "ci95": {
+    "f1": [
+      0.8,
+      0.9608
+    ],
+    "sentence_accuracy": [
+      0.6129,
+      0.9032
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 1,
+  "no_place_sentences": 3,
+  "ms_per_sentence": 3.387,
+  "errors": [
+    {
+      "id": "dara-0003",
+      "text": "Comment aller d'Abomey-Calavi à Ouidah ?",
+      "gold": {
+        "departure": "Abomey-Calavi",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Abomey-Calavi",
+        "destination": "Ouidah",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0004",
+      "text": "Je pars d'Abomey pour Bohicon samedi.",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Abomey",
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0014",
+      "text": "Je vais d'Allada à Abomey-Calavi cet après-midi.",
+      "gold": {
+        "departure": "Allada",
+        "destination": "Abomey-Calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Allada",
+        "destination": "Abomey-Calavi",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0019",
+      "text": "Mon père arrive de Porto-Novo, il va à Ouidah.",
+      "gold": {
+        "departure": "Porto-Novo",
+        "destination": "Ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Ouidah",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0022",
+      "text": "Un aller-retour d'Abomey à Bohicon, s'il vous plaît.",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Abomey",
+        "destination": "Bohicon",
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0028",
+      "text": "Je veux aller au marché de Dantokpa.",
+      "gold": {
+        "departure": null,
+        "destination": "Dantokpa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dantokpa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "dara-0030",
+      "text": "Merci, ce sera tout pour aujourd'hui.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "aujourd'hui",
+        "via": []
+      }
+    }
+  ]
+}

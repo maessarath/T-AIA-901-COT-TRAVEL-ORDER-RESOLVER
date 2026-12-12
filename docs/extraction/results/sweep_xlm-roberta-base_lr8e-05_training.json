@@ -1,0 +1,55 @@
+{
+  "base_model": "xlm-roberta-base",
+  "epochs": 5,
+  "batch_size": 16,
+  "lr": 8e-05,
+  "seed": 42,
+  "max_len": 256,
+  "frozen": null,
+  "params_total": 277458439,
+  "params_trained": 277458439,
+  "train_size": 3600,
+  "dev_size": 300,
+  "best_dev_f1": 0.9881,
+  "best_epoch": 5,
+  "train_seconds": 248.1,
+  "device": "cuda",
+  "history": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "dev_f1": 0.0,
+      "dev_sentence_accuracy": 0.0
+    },
+    {
+      "epoch": 1,
+      "loss": 0.2993,
+      "dev_f1": 0.9604,
+      "dev_sentence_accuracy": 0.9133
+    },
+    {
+      "epoch": 2,
+      "loss": 0.0265,
+      "dev_f1": 0.9752,
+      "dev_sentence_accuracy": 0.9467
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0095,
+      "dev_f1": 0.9835,
+      "dev_sentence_accuracy": 0.9733
+    },
+    {
+      "epoch": 4,
+      "loss": 0.0049,
+      "dev_f1": 0.9844,
+      "dev_sentence_accuracy": 0.9767
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0018,
+      "dev_f1": 0.9881,
+      "dev_sentence_accuracy": 0.98
+    }
+  ]
+}

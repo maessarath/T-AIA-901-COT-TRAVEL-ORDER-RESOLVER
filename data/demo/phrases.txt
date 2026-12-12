@@ -1,0 +1,11 @@
+1,Je souhaite me rendre à Paris depuis Toulouse.
+2,comment me rendre a port boulet depuis tours ?
+3,Je vais à Kétou mais en passant par Pobè et Sakété.
+4,Je suis sur Cotonou, je monte sur Parakou-là demain matin.
+5,I wan go Parakou, I dey Cotonou.
+6,jveux alé a parakou dpuis kotonou stp
+7,Je veux aller de l'ordinateur au frigo.
+8,Not to Ouidah but to Grand-Popo, I'm leaving from Cotonou.
+9,Je suis de Savalou mais je vis à Cotonou, je rentre au village à Dassa samedi.
+10,Un zem pour aller d'Akpakpa à Étoile Rouge.
+11,Je pars de Cotonou pour Parakou en passant par Bohicon et Savè.

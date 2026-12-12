@@ -1,0 +1,1471 @@
+{
+  "backend": "spacy",
+  "n": 300,
+  "departure": {
+    "precision": 0.8383,
+    "recall": 0.8051,
+    "f1": 0.8214,
+    "tp": 223,
+    "fp": 43,
+    "fn": 54
+  },
+  "destination": {
+    "precision": 0.9251,
+    "recall": 0.75,
+    "f1": 0.8284,
+    "tp": 210,
+    "fp": 17,
+    "fn": 70
+  },
+  "via": {
+    "precision": 0.4,
+    "recall": 0.4,
+    "f1": 0.4,
+    "tp": 4,
+    "fp": 6,
+    "fn": 6
+  },
+  "micro_dep_arr": {
+    "precision": 0.8783,
+    "recall": 0.7774,
+    "f1": 0.8248,
+    "tp": 433,
+    "fp": 60,
+    "fn": 124
+  },
+  "sentence_accuracy": 0.67,
+  "ci95": {
+    "f1": [
+      0.7886,
+      0.8596
+    ],
+    "sentence_accuracy": [
+      0.6167,
+      0.72
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 3,
+  "no_place_sentences": 13,
+  "ms_per_sentence": 2.949,
+  "errors": [
+    {
+      "id": "unseen-00004",
+      "text": "Hi, is there a bus to the city of Covè stopping in Bamako right from Ouaké by train?",
+      "gold": {
+        "departure": "Ouaké",
+        "destination": "Covè",
+        "via": [
+          "Bamako"
+        ]
+      },
+      "pred": {
+        "departure": "Covè",
+        "destination": "Bamako",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00014",
+      "text": "Good morning, I was born in Dassa-Zoume, but today I go from Strasbourg to Atacora.",
+      "gold": {
+        "departure": "Strasbourg",
+        "destination": "Atacora",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dassa-Zoume",
+        "destination": "Atacora",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00020",
+      "text": "Hello, how can I get setting off from Strasbourg to the city of Tori-Bossito please?",
+      "gold": {
+        "departure": "Strasbourg",
+        "destination": "Tori-Bossito",
+        "via": []
+      },
+      "pred": {
+        "departure": "Strasbourg",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00026",
+      "text": "WHAT'S THE BEST WAY TO GO TO THE CITY OF GBODEDJI AT THE DEPARTURE OF TORI-BOSSITO BY TRAIN?",
+      "gold": {
+        "departure": "TORI-BOSSITO",
+        "destination": "GBODEDJI",
+        "via": []
+      },
+      "pred": {
+        "departure": "TORI-BOSSITO",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00029",
+      "text": "Mougnon - Bonou",
+      "gold": {
+        "departure": "Mougnon",
+        "destination": "Bonou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Mougnon - Bonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00030",
+      "text": "Good morning, is there a bush taxi bound for Grand-Popo right from Ségbana?",
+      "gold": {
+        "departure": "Ségbana",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "bound",
+        "destination": "Grand-Popo",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00031",
+      "text": "i was born in bonou, but today i go from kerou to ouake.",
+      "gold": {
+        "departure": "kerou",
+        "destination": "ouake",
+        "via": []
+      },
+      "pred": {
+        "departure": "bonou",
+        "destination": "ouake",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00032",
+      "text": "Excuse me, I'm leaving Péhunco, so I have a meeting in Covè.",
+      "gold": {
+        "departure": "Péhunco",
+        "destination": "Covè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Péhunco",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00034",
+      "text": "What's the best way to go at the departure of Dassa-Zoumè to the city of Allada?",
+      "gold": {
+        "departure": "Dassa-Zoumè",
+        "destination": "Allada",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dassa-Zoumè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00035",
+      "text": "Hey, is there coffee from the machine?",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "coffee",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00037",
+      "text": "I have a meeting in Aplahoue, I'm leaving Tori-Bossito please.",
+      "gold": {
+        "departure": "Tori-Bossito",
+        "destination": "Aplahoue",
+        "via": []
+      },
+      "pred": {
+        "departure": "Aplahoue",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00038",
+      "text": "Hi, I have a meeting in Kpebie, setting off from Dassa Zoume by bus.",
+      "gold": {
+        "departure": "Dassa Zoume",
+        "destination": "Kpebie",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpebie",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00039",
+      "text": "Excuse me, I leave from Nikki. I have a meeting in Kumasi by bus.",
+      "gold": {
+        "departure": "Nikki",
+        "destination": "Kumasi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Nikki",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00041",
+      "text": "please, my son needs to go from conakry to the city of allada, thanks.",
+      "gold": {
+        "departure": "conakry",
+        "destination": "allada",
+        "via": []
+      },
+      "pred": {
+        "departure": "conakry",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00042",
+      "text": "Hello, I have a meeting in Grand Popo but me I am in Klouekanmey by train.",
+      "gold": {
+        "departure": "Klouekanmey",
+        "destination": "Grand Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Grand Popo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00054",
+      "text": "excuse me, i want to go to sokodé setting off from port-boulet.",
+      "gold": {
+        "departure": "port-boulet",
+        "destination": "sokodé",
+        "via": []
+      },
+      "pred": {
+        "departure": "port-boulet",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00056",
+      "text": "how can i get bound for nikki right from nice via tamale by train?",
+      "gold": {
+        "departure": "nice",
+        "destination": "nikki",
+        "via": [
+          "tamale"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "nikki",
+        "via": [
+          "tamale"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00068",
+      "text": "Hi, I'm stuck in Malanville, any way to get to Kodekpeme on Monday? Regards, Zinsou",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Kodekpeme",
+        "via": []
+      },
+      "pred": {
+        "departure": "Malanville",
+        "destination": "Zinsou",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00073",
+      "text": "Hey, change of plan: no longer Aplahoué, I go to Lalo from Alibori.",
+      "gold": {
+        "departure": "Alibori",
+        "destination": "Lalo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Aplahoué",
+        "destination": "Lalo",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00075",
+      "text": "Good morning, please I beg you, I want to go setting off from Strasbourg bound for Lalo by train.",
+      "gold": {
+        "departure": "Strasbourg",
+        "destination": "Lalo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Strasbourg bound",
+        "destination": "Lalo",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00080",
+      "text": "hi, how can i get bound for sokode from segbana stopping in grand-popo?",
+      "gold": {
+        "departure": "segbana",
+        "destination": "sokode",
+        "via": [
+          "grand-popo"
+        ]
+      },
+      "pred": {
+        "departure": "segbana",
+        "destination": "sokode",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00081",
+      "text": "segbana sokode with my friend marie",
+      "gold": {
+        "departure": "segbana",
+        "destination": "sokode",
+        "via": []
+      },
+      "pred": {
+        "departure": "segbana",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00082",
+      "text": "i want to go to the city of djidja centre at the departure of segbana please.",
+      "gold": {
+        "departure": "segbana",
+        "destination": "djidja centre",
+        "via": []
+      },
+      "pred": {
+        "departure": "djidja centre",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00086",
+      "text": "Is there a bush taxi bound for Allada setting off from Nikki?",
+      "gold": {
+        "departure": "Nikki",
+        "destination": "Allada",
+        "via": []
+      },
+      "pred": {
+        "departure": "bound",
+        "destination": "Allada",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00090",
+      "text": "HI, I AM LEAVING FROM PÉHUNCO AS SOON AS POSSIBLE",
+      "gold": {
+        "departure": "PÉHUNCO",
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "PÉHUNCO",
+        "destination": null,
+        "via": [
+          "SOON"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00096",
+      "text": "I have a meeting in Save and I'm leaving Klouekanmey by bus.",
+      "gold": {
+        "departure": "Klouekanmey",
+        "destination": "Save",
+        "via": []
+      },
+      "pred": {
+        "departure": "Save",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00103",
+      "text": "Please, I have a meeting in Ségbana but we start in Tori-Bossito.",
+      "gold": {
+        "departure": "Tori-Bossito",
+        "destination": "Ségbana",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ségbana",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00105",
+      "text": "Good morning, I have a meeting in Kano, setting off from Kerou please.",
+      "gold": {
+        "departure": "Kerou",
+        "destination": "Kano",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kano",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00108",
+      "text": "I have a meeting in Lalo and me I am in Pamou with my friend Albert.",
+      "gold": {
+        "departure": "Pamou",
+        "destination": "Lalo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lalo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00112",
+      "text": "Is there a bus to the city of Kpakpalare right from Agbomey-Takplikpo?",
+      "gold": {
+        "departure": "Agbomey-Takplikpo",
+        "destination": "Kpakpalare",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpakpalare",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00114",
+      "text": "hello, i'm leaving bonou and i have a meeting in comè by train.",
+      "gold": {
+        "departure": "bonou",
+        "destination": "comè",
+        "via": []
+      },
+      "pred": {
+        "departure": "bonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00116",
+      "text": "I have a meeting in Fandjigahoue, setting off from Tours by bus.",
+      "gold": {
+        "departure": "Tours",
+        "destination": "Fandjigahoue",
+        "via": []
+      },
+      "pred": {
+        "departure": "Fandjigahoue",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00118",
+      "text": "excuse me, i have a meeting in allada and me i am in awai, thanks.",
+      "gold": {
+        "departure": "awai",
+        "destination": "allada",
+        "via": []
+      },
+      "pred": {
+        "departure": "allada",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00121",
+      "text": "please, i'm in grand-popo and i have a meeting in dassa-zoumè.",
+      "gold": {
+        "departure": "grand-popo",
+        "destination": "dassa-zoumè",
+        "via": []
+      },
+      "pred": {
+        "departure": "grand-popo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00123",
+      "text": "Good morning, my son needs to go setting off from Bonou to the city of Materi.",
+      "gold": {
+        "departure": "Bonou",
+        "destination": "Materi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00125",
+      "text": "tamale, materi and then nice.",
+      "gold": {
+        "departure": "tamale",
+        "destination": "nice",
+        "via": [
+          "materi"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": [
+          "materi"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00126",
+      "text": "RETURN TICKET COVÈ KOKOHOUE.",
+      "gold": {
+        "departure": "COVÈ",
+        "destination": "KOKOHOUE",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "COVÈ KOKOHOUE",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00130",
+      "text": "my son needs to go to the city of aplahoué from kérou please.",
+      "gold": {
+        "departure": "kérou",
+        "destination": "aplahoué",
+        "via": []
+      },
+      "pred": {
+        "departure": "kérou",
+        "destination": null,
+        "via": [
+          "aplahoué"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00131",
+      "text": "hello, is there coffee from the machine?",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "coffee",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00133",
+      "text": "Hello, is there a bush taxi at the departure of Winra to the city of Ze?",
+      "gold": {
+        "departure": "Winra",
+        "destination": "Ze",
+        "via": []
+      },
+      "pred": {
+        "departure": "Winra",
+        "destination": "bush",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00135",
+      "text": "Hello, Bonou Grand-Popo please",
+      "gold": {
+        "departure": "Bonou",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bonou Grand-Popo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00140",
+      "text": "Hi, what's the best way to go to the city of Coroncore from Grand-Popo stopping in Kérou by train?",
+      "gold": {
+        "departure": "Grand-Popo",
+        "destination": "Coroncore",
+        "via": [
+          "Kérou"
+        ]
+      },
+      "pred": {
+        "departure": "Grand-Popo",
+        "destination": null,
+        "via": [
+          "Coroncore"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00142",
+      "text": "Hey, what's the best way to go from Tori Bossito to the city of Sokode by bus?",
+      "gold": {
+        "departure": "Tori Bossito",
+        "destination": "Sokode",
+        "via": []
+      },
+      "pred": {
+        "departure": "Tori Bossito",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00146",
+      "text": "how can i get right from montpellier to tatonnonkon please?",
+      "gold": {
+        "departure": "montpellier",
+        "destination": "tatonnonkon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "tatonnonkon",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00148",
+      "text": "I'm in Ouidah IV but take me to Littoral by train.",
+      "gold": {
+        "departure": "Ouidah IV",
+        "destination": "Littoral",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouidah",
+        "destination": "Littoral",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00149",
+      "text": "hi, how can i get from tori-bossito to the city of segbana?",
+      "gold": {
+        "departure": "tori-bossito",
+        "destination": "segbana",
+        "via": []
+      },
+      "pred": {
+        "departure": "tori-bossito",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00150",
+      "text": "Please, get me to Klouékanmey, so I leave from Tours.",
+      "gold": {
+        "departure": "Tours",
+        "destination": "Klouékanmey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Klouékanmey",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00151",
+      "text": "hi, what's the best way to go at the departure of bamako to the city of collines?",
+      "gold": {
+        "departure": "bamako",
+        "destination": "collines",
+        "via": []
+      },
+      "pred": {
+        "departure": "bamako",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00154",
+      "text": "what's the best way to go setting off from ouaké bound for gnelsanda by bus?",
+      "gold": {
+        "departure": "ouaké",
+        "destination": "gnelsanda",
+        "via": []
+      },
+      "pred": {
+        "departure": "bound",
+        "destination": "gnelsanda",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00157",
+      "text": "PLEASE, I WANT TO GO TO THE CITY OF MALANVILLE RIGHT FROM ZA-KPOTA THIS WEEKEND.",
+      "gold": {
+        "departure": "ZA-KPOTA",
+        "destination": "MALANVILLE",
+        "via": []
+      },
+      "pred": {
+        "departure": "ZA-KPOTA",
+        "destination": null,
+        "via": [
+          "MALANVILLE"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00159",
+      "text": "I'm in Lalo, I have a meeting in Segbana by bus.",
+      "gold": {
+        "departure": "Lalo",
+        "destination": "Segbana",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lalo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00162",
+      "text": "How can I get right from Tamale to the city of Tours this weekend?",
+      "gold": {
+        "departure": "Tamale",
+        "destination": "Tours",
+        "via": []
+      },
+      "pred": {
+        "departure": "Tamale",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00163",
+      "text": "Please I beg you, I want to go from Nice to the city of Tanto.",
+      "gold": {
+        "departure": "Nice",
+        "destination": "Tanto",
+        "via": []
+      },
+      "pred": {
+        "departure": "Nice",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00170",
+      "text": "hello, i have a meeting in port-boulet, so i leave from zè tonight.",
+      "gold": {
+        "departure": "zè",
+        "destination": "port-boulet",
+        "via": []
+      },
+      "pred": {
+        "departure": "port-boulet",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00173",
+      "text": "Is there a bush taxi at the departure of Dekin to the city of Montpellier, thanks?",
+      "gold": {
+        "departure": "Dekin",
+        "destination": "Montpellier",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dekin",
+        "destination": "bush",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00180",
+      "text": "please, my son needs to go setting off from kérou to the city of grand popo, thanks.",
+      "gold": {
+        "departure": "kérou",
+        "destination": "grand popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "kérou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00186",
+      "text": "PLEASE, I LEAVE FROM DASSA-ZOUMÈ, SO I WANT TO VISIT GRAND POPO.",
+      "gold": {
+        "departure": "DASSA-ZOUMÈ",
+        "destination": "GRAND POPO",
+        "via": []
+      },
+      "pred": {
+        "departure": "DASSA-ZOUMÈ",
+        "destination": "VISIT GRAND",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00187",
+      "text": "hey, is there a bush taxi to sokodé setting off from tori-bossito by train?",
+      "gold": {
+        "departure": "tori-bossito",
+        "destination": "sokodé",
+        "via": []
+      },
+      "pred": {
+        "departure": "tori-bossito",
+        "destination": "bush",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00190",
+      "text": "Hi, Strasbourg Dassa-Zoumè please",
+      "gold": {
+        "departure": "Strasbourg",
+        "destination": "Dassa-Zoumè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Strasbourg Dassa-Zoumè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00195",
+      "text": "GOOD MORNING, I WANT TO GO TO THE CITY OF COVÈ FROM STRASBOURG NEXT WEEK.",
+      "gold": {
+        "departure": "STRASBOURG",
+        "destination": "COVÈ",
+        "via": []
+      },
+      "pred": {
+        "departure": "STRASBOURG",
+        "destination": null,
+        "via": [
+          "COVÈ"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00197",
+      "text": "Hey, is there a bush taxi to the city of Dassa-Zoumè at the departure of Ouaké on December 24?",
+      "gold": {
+        "departure": "Ouaké",
+        "destination": "Dassa-Zoumè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dassa-Zoumè",
+        "destination": "bush",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00199",
+      "text": "I want to visit Péhunco, we start in Savè.",
+      "gold": {
+        "departure": "Savè",
+        "destination": "Péhunco",
+        "via": []
+      },
+      "pred": {
+        "departure": "Savè",
+        "destination": "visit Péhunco",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00200",
+      "text": "hey, ségbana gbozoume",
+      "gold": {
+        "departure": "ségbana",
+        "destination": "gbozoume",
+        "via": []
+      },
+      "pred": {
+        "departure": "ségbana",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00205",
+      "text": "I'm leaving Bonou but I have a meeting in Malanville.",
+      "gold": {
+        "departure": "Bonou",
+        "destination": "Malanville",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00208",
+      "text": "trip yokpo deme centre by train",
+      "gold": {
+        "departure": "yokpo",
+        "destination": "deme centre",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "yokpo deme centre",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00211",
+      "text": "péhunco, tokpa-dome and then kérou.",
+      "gold": {
+        "departure": "péhunco",
+        "destination": "kérou",
+        "via": [
+          "tokpa-dome"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "kérou",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00213",
+      "text": "Is there a bus to the city of Matéri at the departure of Bonou, thanks?",
+      "gold": {
+        "departure": "Bonou",
+        "destination": "Matéri",
+        "via": []
+      },
+      "pred": {
+        "departure": "Matéri",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00217",
+      "text": "good morning, please i beg you, i want to go from savè bound for idjabo please.",
+      "gold": {
+        "departure": "savè",
+        "destination": "idjabo",
+        "via": []
+      },
+      "pred": {
+        "departure": "savè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00222",
+      "text": "Hello, is there a bush taxi bound for Segbana from Djomon?",
+      "gold": {
+        "departure": "Djomon",
+        "destination": "Segbana",
+        "via": []
+      },
+      "pred": {
+        "departure": "bound",
+        "destination": "Segbana",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00225",
+      "text": "Please, is there a bus to the city of Nice setting off from Couffo?",
+      "gold": {
+        "departure": "Couffo",
+        "destination": "Nice",
+        "via": []
+      },
+      "pred": {
+        "departure": "Nice",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00226",
+      "text": "HELLO, I WANT TO GO FROM TINOU TO THE CITY OF BONOU BY BUS.",
+      "gold": {
+        "departure": "TINOU",
+        "destination": "BONOU",
+        "via": []
+      },
+      "pred": {
+        "departure": "TINOU",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00229",
+      "text": "How can I get from Covè to the city of Péhunco by bus?",
+      "gold": {
+        "departure": "Covè",
+        "destination": "Péhunco",
+        "via": []
+      },
+      "pred": {
+        "departure": "Covè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00231",
+      "text": "excuse me, i have a meeting in zebou -masse and i leave from matéri.",
+      "gold": {
+        "departure": "matéri",
+        "destination": "zebou -masse",
+        "via": []
+      },
+      "pred": {
+        "departure": "zebou -masse",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00233",
+      "text": "is there a bush taxi to the city of kérou setting off from aplahoué on december 24?",
+      "gold": {
+        "departure": "aplahoué",
+        "destination": "kérou",
+        "via": []
+      },
+      "pred": {
+        "departure": "kérou",
+        "destination": "bush",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00234",
+      "text": "hi, i have a meeting in bamako, right from houegamey, thanks.",
+      "gold": {
+        "departure": "houegamey",
+        "destination": "bamako",
+        "via": []
+      },
+      "pred": {
+        "departure": "bamako",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00235",
+      "text": "Is there a bus to the city of Kumasi at the departure of Come by train?",
+      "gold": {
+        "departure": "Come",
+        "destination": "Kumasi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kumasi",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00236",
+      "text": "Hi, I want to go right from Nice bound for Littoral tomorrow.",
+      "gold": {
+        "departure": "Nice",
+        "destination": "Littoral",
+        "via": []
+      },
+      "pred": {
+        "departure": "Nice bound",
+        "destination": "Littoral",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00237",
+      "text": "is there a bus at the departure of littoral to the city of sokodé?",
+      "gold": {
+        "departure": "littoral",
+        "destination": "sokodé",
+        "via": []
+      },
+      "pred": {
+        "departure": "littoral",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00239",
+      "text": "Hello, please I beg you, I want to go from Péhunco to the city of Klouékanmey with my friend Sena.",
+      "gold": {
+        "departure": "Péhunco",
+        "destination": "Klouékanmey",
+        "via": []
+      },
+      "pred": {
+        "departure": "Péhunco",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00240",
+      "text": "excuse me, is there coffee from the machine?",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "coffee",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00245",
+      "text": "is there a bush taxi to the city of tori-bossito right from grand-popo?",
+      "gold": {
+        "departure": "grand-popo",
+        "destination": "tori-bossito",
+        "via": []
+      },
+      "pred": {
+        "departure": "tori-bossito",
+        "destination": "bush",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00246",
+      "text": "Excuse me, hi, I'm stuck in Segbana, any way to get to Malanville on Monday? Regards, Agossou",
+      "gold": {
+        "departure": "Segbana",
+        "destination": "Malanville",
+        "via": []
+      },
+      "pred": {
+        "departure": "Segbana",
+        "destination": "Agossou",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00249",
+      "text": "WHAT'S THE BEST WAY TO GO TO THE CITY OF OUAKÉ RIGHT FROM SAVÈ, THANKS?",
+      "gold": {
+        "departure": "SAVÈ",
+        "destination": "OUAKÉ",
+        "via": []
+      },
+      "pred": {
+        "departure": "OUAKÉ",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00251",
+      "text": "hi, trip nice cove, thanks",
+      "gold": {
+        "departure": "nice",
+        "destination": "cove",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "cove",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00252",
+      "text": "Trip Malanville Yarakeou by train",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Yarakeou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Yarakeou",
+        "via": [
+          "Malanville"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00253",
+      "text": "please i beg you, i want to go from kano to the city of tours.",
+      "gold": {
+        "departure": "kano",
+        "destination": "tours",
+        "via": []
+      },
+      "pred": {
+        "departure": "kano",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00255",
+      "text": "I have a meeting in Kerou, so we start in Garou-Beri.",
+      "gold": {
+        "departure": "Garou-Beri",
+        "destination": "Kerou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kerou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00263",
+      "text": "Montpellier Sinaourarou-Gah",
+      "gold": {
+        "departure": "Montpellier",
+        "destination": "Sinaourarou-Gah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Montpellier Sinaourarou-Gah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00268",
+      "text": "hey, please i beg you, i want to go setting off from biro to the city of matéri with my friend ahouansou.",
+      "gold": {
+        "departure": "biro",
+        "destination": "matéri",
+        "via": []
+      },
+      "pred": {
+        "departure": "biro",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00273",
+      "text": "Hey, I was born in Lalo, but today I go from Malanville to Borgou.",
+      "gold": {
+        "departure": "Malanville",
+        "destination": "Borgou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Lalo",
+        "destination": "Borgou",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00276",
+      "text": "Excuse me, I was born in Save, but today I go from Materi to Klouekanmey.",
+      "gold": {
+        "departure": "Materi",
+        "destination": "Klouekanmey",
+        "via": []
+      },
+      "pred": {
+        "departure": "Save",
+        "destination": "Klouekanmey",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00279",
+      "text": "TORI-BOSSITO TO ZEBOU -MASSE",
+      "gold": {
+        "departure": "TORI-BOSSITO",
+        "destination": "ZEBOU -MASSE",
+        "via": []
+      },
+      "pred": {
+        "departure": "TORI-BOSSITO",
+        "destination": "ZEBOU",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00280",
+      "text": "excuse me, is there a bus from toulouse and stop at come on the way to the city of kano by train?",
+      "gold": {
+        "departure": "toulouse",
+        "destination": "kano",
+        "via": [
+          "come"
+        ]
+      },
+      "pred": {
+        "departure": "toulouse and stop",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00283",
+      "text": "hello, péhunco to za-kpota by train",
+      "gold": {
+        "departure": "péhunco",
+        "destination": "za-kpota",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "za-kpota",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00286",
+      "text": "How can I get from Allada stopping in Péhunco bound for Za-Kpota, thanks?",
+      "gold": {
+        "departure": "Allada",
+        "destination": "Za-Kpota",
+        "via": [
+          "Péhunco"
+        ]
+      },
+      "pred": {
+        "departure": "Allada",
+        "destination": "Za-Kpota",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00287",
+      "text": "change of plan: no longer grand-popo, i go to pehunco from kerou.",
+      "gold": {
+        "departure": "kerou",
+        "destination": "pehunco",
+        "via": []
+      },
+      "pred": {
+        "departure": "grand-popo",
+        "destination": "pehunco",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00288",
+      "text": "is there a bush taxi bound for dame from tours please?",
+      "gold": {
+        "departure": "tours",
+        "destination": "dame",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "dame",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00294",
+      "text": "EXCUSE ME, DASSA-ZOUMÈ ALLADA THIS WEEKEND",
+      "gold": {
+        "departure": "DASSA-ZOUMÈ",
+        "destination": "ALLADA",
+        "via": []
+      },
+      "pred": {
+        "departure": "DASSA",
+        "destination": "ALLADA",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00299",
+      "text": "Hey, Dassa-Zoumè Covè by bus",
+      "gold": {
+        "departure": "Dassa-Zoumè",
+        "destination": "Covè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dassa",
+        "destination": "Covè",
+        "via": []
+      }
+    }
+  ]
+}

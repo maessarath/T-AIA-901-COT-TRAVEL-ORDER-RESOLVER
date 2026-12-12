@@ -1,0 +1,287 @@
+{
+  "backend": "dual",
+  "n": 177,
+  "departure": {
+    "precision": 0.9805,
+    "recall": 0.9869,
+    "f1": 0.9837,
+    "tp": 151,
+    "fp": 3,
+    "fn": 2
+  },
+  "destination": {
+    "precision": 0.9939,
+    "recall": 0.9939,
+    "f1": 0.9939,
+    "tp": 164,
+    "fp": 1,
+    "fn": 1
+  },
+  "via": {
+    "precision": 0.7027,
+    "recall": 1.0,
+    "f1": 0.8254,
+    "tp": 26,
+    "fp": 11,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9875,
+    "recall": 0.9906,
+    "f1": 0.989,
+    "tp": 315,
+    "fp": 4,
+    "fn": 3
+  },
+  "sentence_accuracy": 0.9266,
+  "ci95": {
+    "f1": [
+      0.9732,
+      1.0
+    ],
+    "sentence_accuracy": [
+      0.887,
+      0.9661
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 8,
+  "ms_per_sentence": 584.033,
+  "errors": [
+    {
+      "id": "tr-dara-0028",
+      "text": "I want to go to the Dantokpa market.",
+      "gold": {
+        "departure": null,
+        "destination": "Dantokpa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dantokpa",
+        "destination": "Dantokpa",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-hard-0060",
+      "text": "I'm going to Agossou's in Bohicon. I'm leaving Porto.",
+      "gold": {
+        "departure": "Porto",
+        "destination": "Bohicon",
+        "via": []
+      },
+      "pred": {
+        "departure": "Porto",
+        "destination": "Bohicon",
+        "via": [
+          "Bohicon"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00218",
+      "text": "I'm going back to the village of Semè-Podji, Athiémé.",
+      "gold": {
+        "departure": "Athiémé",
+        "destination": "Sèmè-Podji",
+        "via": []
+      },
+      "pred": {
+        "departure": "Athiémé",
+        "destination": "Sèmè-Podji",
+        "via": [
+          "Podji"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00069",
+      "text": "I want to get to Donga through Glazoue and Midombo, not through Gbegbome Ouekekome.",
+      "gold": {
+        "departure": null,
+        "destination": "Donga",
+        "via": [
+          "Glazoue",
+          "Midombo"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Donga",
+        "via": [
+          "Glazoue",
+          "Midombo",
+          "Gbegbome Ouekekome"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00117",
+      "text": "Bjr, I want to reach zangnanado by adjohoun and tanguieta, without passing by savalou.",
+      "gold": {
+        "departure": null,
+        "destination": "zangnanado",
+        "via": [
+          "adjohoun",
+          "tanguiéta"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "zangnanado",
+        "via": [
+          "adjohoun",
+          "tanguiéta",
+          "savalou"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00283",
+      "text": "I want to get to Savé through Dakar and Lagos, not PK10.",
+      "gold": {
+        "departure": null,
+        "destination": "Savè",
+        "via": [
+          "Dakar",
+          "Lagos"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Savè",
+        "via": [
+          "Dakar",
+          "Lagos",
+          "PK10"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00261",
+      "text": "Hello, I want to reach Kuande by Ottola and Zou, without passing through Dakar.",
+      "gold": {
+        "departure": null,
+        "destination": "kouande",
+        "via": [
+          "ottola",
+          "zou"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "kouande",
+        "via": [
+          "ottola",
+          "zou",
+          "dakar"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00132",
+      "text": "Good afternoon, Guinagourou-Peulh Boukoumbe",
+      "gold": {
+        "departure": "Guinagourou-Peulh",
+        "destination": "Boukoumbe",
+        "via": []
+      },
+      "pred": {
+        "departure": "Guinagourou",
+        "destination": "Peulh Boukoumbe",
+        "via": []
+      }
+    },
+    {
+      "id": "tr-testfr-00043",
+      "text": "Zem avlekete alibori, thank you",
+      "gold": {
+        "departure": "avlekete",
+        "destination": "alibori",
+        "via": []
+      },
+      "pred": {
+        "departure": "avlekete",
+        "destination": "alibori",
+        "via": [
+          "avlekete"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00172",
+      "text": "I'd like to join the comé by borgou and bembereque, but not by plateau.",
+      "gold": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "borgou",
+          "bembèrèkè"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "borgou",
+          "bembèrèkè",
+          "plateau"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00070",
+      "text": "Please, I want to reach Abuja by djakotomey and huayyogbe, without passing through cove.",
+      "gold": {
+        "departure": null,
+        "destination": "abuja",
+        "via": [
+          "djakotomey",
+          "houéyogbé"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "abuja",
+        "via": [
+          "djakotomey",
+          "houéyogbé",
+          "covè"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00016",
+      "text": "Zem ko-koumolou nikki please",
+      "gold": {
+        "departure": "ko-koumolou",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "ko",
+        "destination": "nikki",
+        "via": [
+          "koumolou"
+        ]
+      }
+    },
+    {
+      "id": "tr-testfr-00300",
+      "text": "Hello, I want to go to the department of Oesse with arrie a rennes, thank you.",
+      "gold": {
+        "departure": "ouesse",
+        "destination": "rennes",
+        "via": []
+      },
+      "pred": {
+        "departure": "ouesse",
+        "destination": "rennes",
+        "via": [
+          "rennes"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1462 @@
+{
+  "backend": "spacy",
+  "n": 300,
+  "departure": {
+    "precision": 0.7194,
+    "recall": 0.7339,
+    "f1": 0.7265,
+    "tp": 182,
+    "fp": 71,
+    "fn": 66
+  },
+  "destination": {
+    "precision": 0.9392,
+    "recall": 0.9015,
+    "f1": 0.9199,
+    "tp": 247,
+    "fp": 16,
+    "fn": 27
+  },
+  "via": {
+    "precision": 0.7162,
+    "recall": 1.0,
+    "f1": 0.8346,
+    "tp": 53,
+    "fp": 21,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.8314,
+    "recall": 0.8218,
+    "f1": 0.8266,
+    "tp": 429,
+    "fp": 87,
+    "fn": 93
+  },
+  "sentence_accuracy": 0.6933,
+  "ci95": {
+    "f1": [
+      0.7945,
+      0.8585
+    ],
+    "sentence_accuracy": [
+      0.6433,
+      0.7433
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 8,
+  "no_place_sentences": 15,
+  "ms_per_sentence": 3.436,
+  "errors": [
+    {
+      "id": "testfr-00002",
+      "text": "JE VEUX PRENDRE LE BUS À MARSEILLE-LÀ DE SEDJE-HOUEGOUDO.",
+      "gold": {
+        "departure": "SEDJE-HOUEGOUDO",
+        "destination": "MARSEILLE",
+        "via": []
+      },
+      "pred": {
+        "departure": "MARSEILLE",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00007",
+      "text": "slt, je me trouve a bohicon. je rentre au village a djidja svp.",
+      "gold": {
+        "departure": "bohicon",
+        "destination": "djidja",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "djidja",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00009",
+      "text": "bonsoir, je vais de ma chambre a la boutique.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "boutique",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00015",
+      "text": "je me trouve à dowa aliogbogo mais je voudrais rejoindre sèmè-podji, merci.",
+      "gold": {
+        "departure": "dowa aliogbogo",
+        "destination": "sèmè-podji",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "sèmè-podji",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00016",
+      "text": "zem ko-koumolou nikki s'il vous plaît",
+      "gold": {
+        "departure": "ko-koumolou",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "ko-koumolou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00026",
+      "text": "Bonjour, je pars d'Adja-Ouere et je veux aller a Saint Michel.",
+      "gold": {
+        "departure": "Adja-Ouere",
+        "destination": "Saint Michel",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Adja-Ouere",
+        "destination": "Saint Michel",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00034",
+      "text": "Bonjour, je me trouve à Sèmè Podji mais emmenez-moi à Kalalé avec mon ami Dossou.",
+      "gold": {
+        "departure": "Sèmè Podji",
+        "destination": "Kalalé",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "Kalalé",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00037",
+      "text": "je pars d'abomey le 24 décembre",
+      "gold": {
+        "departure": "abomey",
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "d'abomey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00038",
+      "text": "Bonsoir, je veux prendre le bus au départ d'Aix-en-Provence à N'Dali-là ce week-end.",
+      "gold": {
+        "departure": "Aix-en-Provence",
+        "destination": "N'Dali",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Aix-en-Provence",
+        "destination": "N'Dali",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00039",
+      "text": "Je me trouve à Tchalinga et je voudrais rejoindre Nikki s'il vous plaît.",
+      "gold": {
+        "departure": "Tchalinga",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "Nikki",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00041",
+      "text": "jveux alé a ifangni mais je me trouve a ouémé lundi.",
+      "gold": {
+        "departure": "ouémé",
+        "destination": "ifangni",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "ouémé",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00048",
+      "text": "SALUT, JE VEUX REJOINDRE SÔ-AVA PAR ZÈ ET BORDEAUX-LÀ, SANS PASSER PAR NIKKI.",
+      "gold": {
+        "departure": null,
+        "destination": "SÔ-AVA",
+        "via": [
+          "ZÈ",
+          "BORDEAUX"
+        ]
+      },
+      "pred": {
+        "departure": "SANS PASSER",
+        "destination": "SÔ-AVA",
+        "via": [
+          "ZÈ",
+          "BORDEAUX",
+          "NIKKI"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00051",
+      "text": "Je veux rejoindre Kouandé par Djidja et Lyon-là, sans passer par Karimama.",
+      "gold": {
+        "departure": null,
+        "destination": "Kouandé",
+        "via": [
+          "Djidja",
+          "Lyon"
+        ]
+      },
+      "pred": {
+        "departure": "Kouandé",
+        "destination": "sans",
+        "via": [
+          "Djidja",
+          "Lyon",
+          "Karimama"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00052",
+      "text": "Excusez-moi, comment aller avec arrivée à Kalalé via Djidja au départ d'Ouidah-là?",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Kalalé",
+        "via": [
+          "Djidja"
+        ]
+      },
+      "pred": {
+        "departure": "d'Ouidah",
+        "destination": "Kalalé",
+        "via": [
+          "Djidja"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00054",
+      "text": "je me trouve a akodeha et je voudrais rejoindre bopa svp.",
+      "gold": {
+        "departure": "akodeha",
+        "destination": "bopa",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "bopa",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00055",
+      "text": "excusez-moi, je me trouve à bordeaux-là mais je veux aller à sô-ava s'il vous plaît.",
+      "gold": {
+        "departure": "bordeaux",
+        "destination": "sô-ava",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "sô-ava",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00064",
+      "text": "Salut, je veux prendre le bus au départ d'Abuja avec arrivée à Koussoukpa.",
+      "gold": {
+        "departure": "Abuja",
+        "destination": "Koussoukpa",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Abuja",
+        "destination": "Koussoukpa",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00067",
+      "text": "Il me faut un taxi avec arrivée à Comè au départ d'Athiémé.",
+      "gold": {
+        "departure": "Athiémé",
+        "destination": "Comè",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Athiémé",
+        "destination": "Comè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00069",
+      "text": "Je veux rejoindre Donga par Glazoue et Midombo, sans passer par Gbegbome Ouekekome.",
+      "gold": {
+        "departure": null,
+        "destination": "Donga",
+        "via": [
+          "Glazoue",
+          "Midombo"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": [
+          "Glazoue",
+          "Midombo",
+          "sans",
+          "Gbegbome"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00070",
+      "text": "s'il vous plaît, je veux rejoindre abuja par djakotomey et houéyogbé, sans passer par covè.",
+      "gold": {
+        "departure": null,
+        "destination": "abuja",
+        "via": [
+          "djakotomey",
+          "houéyogbé"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "sans",
+        "via": [
+          "djakotomey",
+          "houéyogbé",
+          "covè"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00072",
+      "text": "Il me faut un taxi d'Ouémé à Ouessè, merci.",
+      "gold": {
+        "departure": "Ouémé",
+        "destination": "Ouessè",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouémé",
+        "destination": "Ouessè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00073",
+      "text": "bjr, ouidah, au départ d'abuja avec mon ami gbaguidi",
+      "gold": {
+        "departure": "abuja",
+        "destination": "ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "ouidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00074",
+      "text": "Bonjour, d'Ouagadougou à Tohouin s'il vous plaît",
+      "gold": {
+        "departure": "Ouagadougou",
+        "destination": "Tohouin",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouagadougou",
+        "destination": "Tohouin",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00085",
+      "text": "Je veux aller d'Abomey a Senade Sekou s'il vous plait.",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Senade Sekou",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Abomey",
+        "destination": "Senade Sekou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00086",
+      "text": "Bonsoir, je pars d'Athiémé demain matin",
+      "gold": {
+        "departure": "Athiémé",
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Athiémé",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00088",
+      "text": "bonsoir, kandi, au départ de nantes demain matin",
+      "gold": {
+        "departure": "nantes",
+        "destination": "kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "kandi",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00091",
+      "text": "Excusez-moi, je me trouve à Donkparawi. Je veux aller à Ifangni s'il vous plaît.",
+      "gold": {
+        "departure": "Donkparawi",
+        "destination": "Ifangni",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "Ifangni",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00094",
+      "text": "Je veux prendre le bus d'Accra avec arrivée à Sô-Ava avec mon ami Sena.",
+      "gold": {
+        "departure": "Accra",
+        "destination": "Sô-Ava",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Accra",
+        "destination": "Sô-Ava",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00097",
+      "text": "JE VOUDRAIS UN BILLET À LOKOSSA DE DJOUGOU.",
+      "gold": {
+        "departure": "DJOUGOU",
+        "destination": "LOKOSSA",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "DJOUGOU",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00102",
+      "text": "Excusez-moi, je voudrais un billet avec arrivee a Ouagadougou au depart d'Atlantique.",
+      "gold": {
+        "departure": "Atlantique",
+        "destination": "Ouagadougou",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Atlantique",
+        "destination": "Ouagadougou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00104",
+      "text": "Zem Affame Kandi le 24 decembre",
+      "gold": {
+        "departure": "Affame",
+        "destination": "Kandi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zem",
+        "destination": "Kandi",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00105",
+      "text": "Je me trouve à Agbangnizoun et je voudrais rejoindre Alibori-là le 24 décembre.",
+      "gold": {
+        "departure": "Agbangnizoun",
+        "destination": "Alibori",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "Alibori",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00109",
+      "text": "S'il vous plait, je vais de ma chambre a la boutique.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "boutique",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00116",
+      "text": "je voudrais rejoindre glazoué, d'akpro-missérété en bus.",
+      "gold": {
+        "departure": "akpro-missérété",
+        "destination": "glazoué",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'akpro-missérété",
+        "destination": "glazoué",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00117",
+      "text": "bjr, jveux rejoindre zangnanado par adjohoun et tanguiéta, sans passer par savalou.",
+      "gold": {
+        "departure": null,
+        "destination": "zangnanado",
+        "via": [
+          "adjohoun",
+          "tanguiéta"
+        ]
+      },
+      "pred": {
+        "departure": "zangnanado",
+        "destination": null,
+        "via": [
+          "adjohoun",
+          "tanguiéta",
+          "sans",
+          "savalou"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00122",
+      "text": "salut, je veux aller à zè, d'aguégués s'il vous plaît.",
+      "gold": {
+        "departure": "aguégués",
+        "destination": "zè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "zè",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00133",
+      "text": "Je veux aller au départ d'Ouémé avec arrivée à Kpome.",
+      "gold": {
+        "departure": "Ouémé",
+        "destination": "Kpome",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouémé",
+        "destination": "Kpome",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00135",
+      "text": "emmenez-moi a toffo et je me trouve a littoral en bus.",
+      "gold": {
+        "departure": "littoral",
+        "destination": "toffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "littoral",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00137",
+      "text": "Il y a car d'Ouidah a Djakotomey.",
+      "gold": {
+        "departure": "Ouidah",
+        "destination": "Djakotomey",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouidah",
+        "destination": "Djakotomey",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00138",
+      "text": "Zem Save-la Couffo",
+      "gold": {
+        "departure": "Save",
+        "destination": "Couffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Save",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00140",
+      "text": "Il me faut un taxi au depart d'Ouinhi a Toukountouna en bus.",
+      "gold": {
+        "departure": "Ouinhi",
+        "destination": "Toukountouna",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouinhi",
+        "destination": "Toukountouna",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00141",
+      "text": "je vais de ma chambre a la boutique.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "boutique",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00145",
+      "text": "zem hondjin boukoumbe",
+      "gold": {
+        "departure": "hondjin",
+        "destination": "boukoumbe",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "boukoumbe",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00153",
+      "text": "bonjour, je me trouve à ifangni-là mais je rentre au village à saint-étienne-là.",
+      "gold": {
+        "departure": "ifangni",
+        "destination": "saint-étienne",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "saint-étienne",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00158",
+      "text": "Je me trouve a Godohou et emmenez-moi a Zangnanado le 24 decembre.",
+      "gold": {
+        "departure": "Godohou",
+        "destination": "Zangnanado",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "Zangnanado",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00160",
+      "text": "BONJOUR, JE VEUX PRENDRE LE BUS D'AVAZOUNKPA À COBLI.",
+      "gold": {
+        "departure": "AVAZOUNKPA",
+        "destination": "COBLI",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "COBLI",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00163",
+      "text": "excusez-moi, je veux rejoindre kpoto par sèmè-podji et adjohoun, sans passer par donga.",
+      "gold": {
+        "departure": null,
+        "destination": "kpoto",
+        "via": [
+          "sèmè-podji",
+          "adjohoun"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": [
+          "sèmè-podji",
+          "adjohoun",
+          "sans",
+          "donga"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00167",
+      "text": "JE VEUX ALLER D'ASSARADE À ALEGLETA S'IL VOUS PLAÎT.",
+      "gold": {
+        "departure": "ASSARADE",
+        "destination": "ALEGLETA",
+        "via": []
+      },
+      "pred": {
+        "departure": "D'ASSARADE",
+        "destination": "ALEGLETA",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00170",
+      "text": "Je me trouve a Save. Je voudrais rejoindre Niamey-la avec mon ami Sena.",
+      "gold": {
+        "departure": "Save",
+        "destination": "Niamey",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "Niamey",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00172",
+      "text": "jveux rejoindre comè par borgou et bembèrèkè, sans passer par plateau.",
+      "gold": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "borgou",
+          "bembèrèkè"
+        ]
+      },
+      "pred": {
+        "departure": "comè",
+        "destination": "sans passer par",
+        "via": [
+          "borgou",
+          "bembèrèkè",
+          "plateau"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00175",
+      "text": "bonsoir, je rentre au village a cove mais je me trouve a save.",
+      "gold": {
+        "departure": "save",
+        "destination": "cove",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "save",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00182",
+      "text": "bonjour, je voudrais un billet au départ d'accra avec arrivée à ouidah.",
+      "gold": {
+        "departure": "accra",
+        "destination": "ouidah",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'accra",
+        "destination": "ouidah",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00184",
+      "text": "Emmenez-moi a Toviklin, d'Oueme.",
+      "gold": {
+        "departure": "Oueme",
+        "destination": "Toviklin",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "d'Oueme",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00190",
+      "text": "excusez-moi, jveux alé a lokossa-là, au départ d'ouidah ce soir.",
+      "gold": {
+        "departure": "ouidah",
+        "destination": "lokossa",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'ouidah",
+        "destination": "lokossa",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00191",
+      "text": "Je voudrais un billet au départ d'Agbangnizoun avec arrivée à Rennes s'il vous plaît.",
+      "gold": {
+        "departure": "Agbangnizoun",
+        "destination": "Rennes",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Agbangnizoun",
+        "destination": "Rennes",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00192",
+      "text": "je me trouve à ouessè mais je rentre au village à littoral.",
+      "gold": {
+        "departure": "ouessè",
+        "destination": "littoral",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "littoral",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00193",
+      "text": "Je me trouve à Bantè, je rentre au village à Lagos, merci.",
+      "gold": {
+        "departure": "Bantè",
+        "destination": "Lagos",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "Lagos",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00194",
+      "text": "Excusez-moi, Toffo-là, au départ de Covè s'il vous plaît",
+      "gold": {
+        "departure": "Covè",
+        "destination": "Toffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Toffo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00196",
+      "text": "bjr, d'aix-en-provence a ifangni",
+      "gold": {
+        "departure": "aix-en-provence",
+        "destination": "ifangni",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'aix-en-provence",
+        "destination": "ifangni",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00197",
+      "text": "bonsoir, il y a car d'abomey-calavi avec arrivée a kalalé.",
+      "gold": {
+        "departure": "abomey-calavi",
+        "destination": "kalalé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "kalalé",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00199",
+      "text": "Reserve une table pour deux dans deux jours.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "deux",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00213",
+      "text": "s'il vous plait, il me faut un taxi avec arrivee a abomey-calavi au depart d'adja-ouere, merci.",
+      "gold": {
+        "departure": "adja-ouere",
+        "destination": "abomey-calavi",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'adja-ouere",
+        "destination": "abomey-calavi",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00215",
+      "text": "s'il vous plait, zem clermont-ferrand-la borgou a 8 h",
+      "gold": {
+        "departure": "clermont-ferrand",
+        "destination": "borgou",
+        "via": []
+      },
+      "pred": {
+        "departure": "clermont-ferrand",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00216",
+      "text": "Salut, je veux rejoindre Abuja par Ifangni et Bassila, sans passer par Dakar.",
+      "gold": {
+        "departure": null,
+        "destination": "Abuja",
+        "via": [
+          "Ifangni",
+          "Bassila"
+        ]
+      },
+      "pred": {
+        "departure": "Abuja",
+        "destination": null,
+        "via": [
+          "Ifangni",
+          "Bassila",
+          "sans"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00218",
+      "text": "Je rentre au village à Sèmè-Podji, d'Athiémé.",
+      "gold": {
+        "departure": "Athiémé",
+        "destination": "Sèmè-Podji",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Athiémé",
+        "destination": "Sèmè-Podji",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00221",
+      "text": "bjr, jveux alé d'igbidi-là avec arrivée a banikoara, merci.",
+      "gold": {
+        "departure": "igbidi",
+        "destination": "banikoara",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'igbidi",
+        "destination": "banikoara",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00223",
+      "text": "s'il vous plaît, je me trouve à houéyogbé mais je veux aller à vidole la semaine prochaine.",
+      "gold": {
+        "departure": "houéyogbé",
+        "destination": "vidole",
+        "via": []
+      },
+      "pred": {
+        "departure": "trouve",
+        "destination": "houéyogbé",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00224",
+      "text": "Je veux aller a Adjarra, je pars d'Orleans, merci.",
+      "gold": {
+        "departure": "Orleans",
+        "destination": "Adjarra",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Orleans",
+        "destination": "Adjarra",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00227",
+      "text": "zem pelebina rennes s'il vous plaît",
+      "gold": {
+        "departure": "pelebina",
+        "destination": "rennes",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "rennes",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00235",
+      "text": "Salut, il me faut un taxi d'Aix-en-Provence en passant par Copargo et Anoum à Paris avec mon ami Aïcha.",
+      "gold": {
+        "departure": "Aix-en-Provence",
+        "destination": "Paris",
+        "via": [
+          "Copargo",
+          "Anoum"
+        ]
+      },
+      "pred": {
+        "departure": "d'Aix-en-Provence",
+        "destination": "Paris",
+        "via": [
+          "Copargo",
+          "Anoum"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00238",
+      "text": "Je veux prendre le bus d'Abomey-Calavi-la a Ikemon s'il vous plait.",
+      "gold": {
+        "departure": "Abomey-Calavi",
+        "destination": "Ikemon",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Abomey-Calavi",
+        "destination": "Ikemon",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00239",
+      "text": "bjr, bantè, au départ de covè",
+      "gold": {
+        "departure": "covè",
+        "destination": "bantè",
+        "via": []
+      },
+      "pred": {
+        "departure": "bantè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00240",
+      "text": "il me faut un taxi d'ouinhi avec arrivée a ibadan svp.",
+      "gold": {
+        "departure": "ouinhi",
+        "destination": "ibadan",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'ouinhi",
+        "destination": "ibadan",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00241",
+      "text": "Salut, je veux rejoindre Avrankou-la par Nikki et Cove, sans passer par Ze.",
+      "gold": {
+        "departure": null,
+        "destination": "Avrankou",
+        "via": [
+          "Nikki",
+          "Cove"
+        ]
+      },
+      "pred": {
+        "departure": "Avrankou",
+        "destination": null,
+        "via": [
+          "Nikki",
+          "Cove",
+          "sans",
+          "Ze"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00246",
+      "text": "je veux rejoindre boukoumbé par paris et toffo, sans passer par plateau.",
+      "gold": {
+        "departure": null,
+        "destination": "boukoumbé",
+        "via": [
+          "paris",
+          "toffo"
+        ]
+      },
+      "pred": {
+        "departure": "boukoumbé",
+        "destination": null,
+        "via": [
+          "paris",
+          "toffo",
+          "sans",
+          "plateau"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00248",
+      "text": "Excusez-moi, il y a car d'Ouinhi a Glazoue, merci.",
+      "gold": {
+        "departure": "Ouinhi",
+        "destination": "Glazoue",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ouinhi",
+        "destination": "Glazoue",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00257",
+      "text": "bonjour, je pars d'ouinhi mais je rentre au village à sèmè-podji en bus.",
+      "gold": {
+        "departure": "ouinhi",
+        "destination": "sèmè-podji",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'ouinhi",
+        "destination": "sèmè-podji",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00259",
+      "text": "Salut, je voudrais rejoindre Djidja, au départ d'Ibadan.",
+      "gold": {
+        "departure": "Ibadan",
+        "destination": "Djidja",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ibadan",
+        "destination": "Djidja",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00260",
+      "text": "JE VAIS DE MA CHAMBRE À LA BOUTIQUE.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "CHAMBRE",
+        "destination": "BOUTIQUE",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00261",
+      "text": "bonsoir, je veux rejoindre kouande par ottola et zou, sans passer par dakar.",
+      "gold": {
+        "departure": null,
+        "destination": "kouande",
+        "via": [
+          "ottola",
+          "zou"
+        ]
+      },
+      "pred": {
+        "departure": "kouande",
+        "destination": null,
+        "via": [
+          "ottola",
+          "zou",
+          "sans",
+          "dakar"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00264",
+      "text": "je veux rejoindre comè par covè et karimama, sans passer par lille.",
+      "gold": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "covè",
+          "karimama"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "comè",
+        "via": [
+          "covè",
+          "karimama",
+          "sans",
+          "lille"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00277",
+      "text": "Emmenez-moi à Poitiers et je pars d'Accra en bus.",
+      "gold": {
+        "departure": "Accra",
+        "destination": "Poitiers",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Accra",
+        "destination": "Poitiers",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00280",
+      "text": "salut, je vais de ma chambre à la boutique.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "boutique",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00281",
+      "text": "bonjour, je pars d'abidjan demain",
+      "gold": {
+        "departure": "abidjan",
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "d'abidjan",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00282",
+      "text": "Bonsoir, je veux prendre le bus à Nikki au départ d'Ibadan en passant par Bassila et Comè.",
+      "gold": {
+        "departure": "Ibadan",
+        "destination": "Nikki",
+        "via": [
+          "Bassila",
+          "Comè"
+        ]
+      },
+      "pred": {
+        "departure": "d'Ibadan",
+        "destination": "Nikki",
+        "via": [
+          "Bassila",
+          "Comè"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00283",
+      "text": "Je veux rejoindre Savè par Dakar et Lagos-là, sans passer par PK10.",
+      "gold": {
+        "departure": null,
+        "destination": "Savè",
+        "via": [
+          "Dakar",
+          "Lagos"
+        ]
+      },
+      "pred": {
+        "departure": "Savè",
+        "destination": "sans",
+        "via": [
+          "Dakar",
+          "Lagos"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00284",
+      "text": "Je vais de ma chambre à la boutique.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "boutique",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00285",
+      "text": "excusez-moi, je veux rejoindre niamey par ahodjinnako et pobe, sans passer par nikki.",
+      "gold": {
+        "departure": null,
+        "destination": "niamey",
+        "via": [
+          "ahodjinnako",
+          "pobe"
+        ]
+      },
+      "pred": {
+        "departure": "niamey",
+        "destination": null,
+        "via": [
+          "ahodjinnako",
+          "pobe",
+          "sans",
+          "nikki"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00293",
+      "text": "Comment aller d'Ibadan à Agbangnizoun?",
+      "gold": {
+        "departure": "Ibadan",
+        "destination": "Agbangnizoun",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'Ibadan",
+        "destination": "Agbangnizoun",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00295",
+      "text": "salut, zem accra come",
+      "gold": {
+        "departure": "accra",
+        "destination": "come",
+        "via": []
+      },
+      "pred": {
+        "departure": "accra",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00299",
+      "text": "Je vais de ma chambre a la boutique.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "boutique",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00300",
+      "text": "bonjour, je veux aller au depart d'ouesse avec arrivee a rennes, merci.",
+      "gold": {
+        "departure": "ouesse",
+        "destination": "rennes",
+        "via": []
+      },
+      "pred": {
+        "departure": "d'ouesse",
+        "destination": "rennes",
+        "via": []
+      }
+    }
+  ]
+}

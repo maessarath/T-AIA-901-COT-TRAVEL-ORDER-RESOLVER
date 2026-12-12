@@ -1,0 +1,1106 @@
+{
+  "backend": "rules",
+  "n": 198,
+  "departure": {
+    "precision": 0.9259,
+    "recall": 0.8021,
+    "f1": 0.8596,
+    "tp": 150,
+    "fp": 12,
+    "fn": 37
+  },
+  "destination": {
+    "precision": 0.9793,
+    "recall": 0.7172,
+    "f1": 0.828,
+    "tp": 142,
+    "fp": 3,
+    "fn": 56
+  },
+  "via": {
+    "precision": 0.7692,
+    "recall": 0.9091,
+    "f1": 0.8333,
+    "tp": 10,
+    "fp": 3,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.9511,
+    "recall": 0.7584,
+    "f1": 0.8439,
+    "tp": 292,
+    "fp": 15,
+    "fn": 93
+  },
+  "sentence_accuracy": 0.6212,
+  "ms_per_sentence": 0.179,
+  "errors": [
+    {
+      "id": "unseen-00001",
+      "text": "could you tell me how to get from abomey to toulouse?",
+      "gold": {
+        "departure": "abomey",
+        "destination": "toulouse",
+        "via": []
+      },
+      "pred": {
+        "departure": "abomey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00003",
+      "text": "hi, could you tell me how to get from cove to zalli?",
+      "gold": {
+        "departure": "cove",
+        "destination": "zalli",
+        "via": []
+      },
+      "pred": {
+        "departure": "cove",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00019",
+      "text": "good morning, i'm currently in kumasi, what's the fastest route to abomey?",
+      "gold": {
+        "departure": "kumasi",
+        "destination": "abomey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "abomey",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00021",
+      "text": "good morning, i'm currently in nice, what's the fastest route to kérou?",
+      "gold": {
+        "departure": "nice",
+        "destination": "kérou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "kérou",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00022",
+      "text": "hello, i'm currently in donga, what's the fastest route to kano?",
+      "gold": {
+        "departure": "donga",
+        "destination": "kano",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00024",
+      "text": "good morning, ticket for nikki leaving from couffo next week.",
+      "gold": {
+        "departure": "couffo",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "nikki",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00034",
+      "text": "good morning, alibori from couffo, please.",
+      "gold": {
+        "departure": "couffo",
+        "destination": "alibori",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00037",
+      "text": "Betoumey from Ayou, please.",
+      "gold": {
+        "departure": "Ayou",
+        "destination": "Betoumey",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ayou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00039",
+      "text": "Good morning, Kozounvi from Tchaourou, please.",
+      "gold": {
+        "departure": "Tchaourou",
+        "destination": "Kozounvi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Tchaourou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00040",
+      "text": "hello, abomey from nice, please.",
+      "gold": {
+        "departure": "nice",
+        "destination": "abomey",
+        "via": []
+      },
+      "pred": {
+        "departure": "abomey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00041",
+      "text": "mono from pobè, please.",
+      "gold": {
+        "departure": "pobè",
+        "destination": "mono",
+        "via": []
+      },
+      "pred": {
+        "departure": "pobè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00042",
+      "text": "Please, Kano from Zogbodome, please.",
+      "gold": {
+        "departure": "Zogbodome",
+        "destination": "Kano",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zogbodome",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00043",
+      "text": "Hi, Thio from Port-Boulet, please.",
+      "gold": {
+        "departure": "Port-Boulet",
+        "destination": "Thio",
+        "via": []
+      },
+      "pred": {
+        "departure": "Port-Boulet",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00044",
+      "text": "Hi, Sirarou from Pehunco, please.",
+      "gold": {
+        "departure": "Pehunco",
+        "destination": "Sirarou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Pehunco",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00046",
+      "text": "i have to reach akpro-misserete as soon as possible, starting from sokode.",
+      "gold": {
+        "departure": "sokode",
+        "destination": "akpro-misserete",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "akpro-misserete",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00048",
+      "text": "hi, i have to reach dodji-bata tomorrow, starting from bembèrèkè.",
+      "gold": {
+        "departure": "bembèrèkè",
+        "destination": "dodji-bata",
+        "via": []
+      },
+      "pred": {
+        "departure": "bembèrèkè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00049",
+      "text": "i have to reach pehunco as soon as possible, starting from kumasi.",
+      "gold": {
+        "departure": "kumasi",
+        "destination": "pehunco",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "pehunco",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00052",
+      "text": "hello, i have to reach nice as soon as possible, starting from pehunco.",
+      "gold": {
+        "departure": "pehunco",
+        "destination": "nice",
+        "via": []
+      },
+      "pred": {
+        "departure": "pehunco",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00055",
+      "text": "i have to reach cove this weekend, starting from sokode.",
+      "gold": {
+        "departure": "sokode",
+        "destination": "cove",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "cove",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00057",
+      "text": "we are in bamako and we would like to arrive in kpomassè this weekend.",
+      "gold": {
+        "departure": "bamako",
+        "destination": "kpomassè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "kpomassè",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00059",
+      "text": "hi, we are in comè and we would like to arrive in kumasi this weekend.",
+      "gold": {
+        "departure": "comè",
+        "destination": "kumasi",
+        "via": []
+      },
+      "pred": {
+        "departure": "comè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00068",
+      "text": "Good morning, I want to see Sena in Sandehou. I'm leaving Toffo on Sunday evening.",
+      "gold": {
+        "departure": "Toffo",
+        "destination": "Sandehou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Toffo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00069",
+      "text": "hello, i want to see grace in nikki. i'm leaving savè on sunday evening.",
+      "gold": {
+        "departure": "savè",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "savè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00070",
+      "text": "Please, I want to see Grace in Come. I'm leaving Kpomasse this weekend.",
+      "gold": {
+        "departure": "Kpomasse",
+        "destination": "Come",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpomasse",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00075",
+      "text": "I WANT TO SEE KOFFI IN BANTÈ. I'M LEAVING ASSAGBININ BAKA THIS WEEKEND.",
+      "gold": {
+        "departure": "ASSAGBININ BAKA",
+        "destination": "BANTÈ",
+        "via": []
+      },
+      "pred": {
+        "departure": "ASSAGBININ BAKA THIS WEEKEND",
+        "destination": "SEE KOFFI",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00076",
+      "text": "i want to see marie in littoral. i'm leaving agbangnizoun tomorrow.",
+      "gold": {
+        "departure": "agbangnizoun",
+        "destination": "littoral",
+        "via": []
+      },
+      "pred": {
+        "departure": "agbangnizoun",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00078",
+      "text": "Route Donga Toffo.",
+      "gold": {
+        "departure": "Donga",
+        "destination": "Toffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Toffo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00082",
+      "text": "please, route kumasi toffo.",
+      "gold": {
+        "departure": "kumasi",
+        "destination": "toffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "toffo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00084",
+      "text": "Route Tchaourou Tours.",
+      "gold": {
+        "departure": "Tchaourou",
+        "destination": "Tours",
+        "via": []
+      },
+      "pred": {
+        "departure": "Tchaourou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00085",
+      "text": "Route Kumasi Kpomassè.",
+      "gold": {
+        "departure": "Kumasi",
+        "destination": "Kpomassè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpomassè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00086",
+      "text": "Hi, Route Bamako Port-Boulet.",
+      "gold": {
+        "departure": "Bamako",
+        "destination": "Port-Boulet",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00087",
+      "text": "route bopa laminou.",
+      "gold": {
+        "departure": "bopa",
+        "destination": "laminou",
+        "via": []
+      },
+      "pred": {
+        "departure": "bopa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00088",
+      "text": "Hello, Route Bembèrèkè Sakin.",
+      "gold": {
+        "departure": "Bembèrèkè",
+        "destination": "Sakin",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bembèrèkè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00093",
+      "text": "good morning, please find me a way to toulouse through pehunco from toffo.",
+      "gold": {
+        "departure": "toffo",
+        "destination": "toulouse",
+        "via": [
+          "pehunco"
+        ]
+      },
+      "pred": {
+        "departure": "toffo",
+        "destination": null,
+        "via": [
+          "pehunco"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00094",
+      "text": "please find me a way to come through dogbo from so-ava.",
+      "gold": {
+        "departure": "so-ava",
+        "destination": "come",
+        "via": [
+          "dogbo"
+        ]
+      },
+      "pred": {
+        "departure": "so-ava",
+        "destination": null,
+        "via": [
+          "dogbo"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00099",
+      "text": "please, please find me a way to dogbo through borgou from abomey.",
+      "gold": {
+        "departure": "abomey",
+        "destination": "dogbo",
+        "via": [
+          "borgou"
+        ]
+      },
+      "pred": {
+        "departure": "abomey",
+        "destination": "dogbo",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00105",
+      "text": "out of sinahou, heading to abomey as soon as possible.",
+      "gold": {
+        "departure": "sinahou",
+        "destination": "abomey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "abomey",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00108",
+      "text": "hi, out of pobe, heading to port-boulet this weekend.",
+      "gold": {
+        "departure": "pobe",
+        "destination": "port-boulet",
+        "via": []
+      },
+      "pred": {
+        "departure": "pobe",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00113",
+      "text": "hello, can i come to tamale from kérou by train?",
+      "gold": {
+        "departure": "kérou",
+        "destination": "tamale",
+        "via": []
+      },
+      "pred": {
+        "departure": "kérou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00114",
+      "text": "please, can i come to bantè from kano by train?",
+      "gold": {
+        "departure": "kano",
+        "destination": "bantè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "bantè",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00119",
+      "text": "hello, can i come to agbangnizoun from koni by train?",
+      "gold": {
+        "departure": "koni",
+        "destination": "agbangnizoun",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "agbangnizoun",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00121",
+      "text": "hi, can i come to kumasi from sokodé by train?",
+      "gold": {
+        "departure": "sokodé",
+        "destination": "kumasi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00123",
+      "text": "hi, where is the station? i must go to littoral.",
+      "gold": {
+        "departure": null,
+        "destination": "littoral",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00127",
+      "text": "where is the station? i must go to sakin.",
+      "gold": {
+        "departure": null,
+        "destination": "sakin",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00130",
+      "text": "please, where is the station? i must go to conakry.",
+      "gold": {
+        "departure": null,
+        "destination": "conakry",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00133",
+      "text": "good morning, garou => atlantique at 8 am",
+      "gold": {
+        "departure": "garou",
+        "destination": "atlantique",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00134",
+      "text": "Abomey => Sokodé next week",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Sokodé",
+        "via": []
+      },
+      "pred": {
+        "departure": "Abomey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00135",
+      "text": "good morning, dogbo => nikki at 8 am",
+      "gold": {
+        "departure": "dogbo",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "dogbo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00136",
+      "text": "Honhoue => Tamale as soon as possible",
+      "gold": {
+        "departure": "Honhoue",
+        "destination": "Tamale",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00138",
+      "text": "Kerou => Save this weekend",
+      "gold": {
+        "departure": "Kerou",
+        "destination": "Save",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kerou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00139",
+      "text": "Pehunco => Nikki this weekend",
+      "gold": {
+        "departure": "Pehunco",
+        "destination": "Nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": "Pehunco",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00140",
+      "text": "Zogbodome => Nice this weekend",
+      "gold": {
+        "departure": "Zogbodome",
+        "destination": "Nice",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zogbodome",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00142",
+      "text": "come => pobe next week",
+      "gold": {
+        "departure": "come",
+        "destination": "pobe",
+        "via": []
+      },
+      "pred": {
+        "departure": "pobe",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00143",
+      "text": "Please, Abomey => Tamale next week",
+      "gold": {
+        "departure": "Abomey",
+        "destination": "Tamale",
+        "via": []
+      },
+      "pred": {
+        "departure": "Abomey",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00144",
+      "text": "Good morning, Return ticket Toulouse Kano.",
+      "gold": {
+        "departure": "Toulouse",
+        "destination": "Kano",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00146",
+      "text": "Good morning, Return ticket Kpokissa Kpomassè.",
+      "gold": {
+        "departure": "Kpokissa",
+        "destination": "Kpomassè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpomassè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00147",
+      "text": "return ticket bembèrèkè collines.",
+      "gold": {
+        "departure": "bembèrèkè",
+        "destination": "collines",
+        "via": []
+      },
+      "pred": {
+        "departure": "bembèrèkè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00148",
+      "text": "Return ticket Koko Kpomassè.",
+      "gold": {
+        "departure": "Koko",
+        "destination": "Kpomassè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpomassè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00149",
+      "text": "hello, return ticket zè conakry.",
+      "gold": {
+        "departure": "zè",
+        "destination": "conakry",
+        "via": []
+      },
+      "pred": {
+        "departure": "zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00150",
+      "text": "Please, Return ticket Anoum Bopa.",
+      "gold": {
+        "departure": "Anoum",
+        "destination": "Bopa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bopa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00152",
+      "text": "Hello, Return ticket Kano So-Ava.",
+      "gold": {
+        "departure": "Kano",
+        "destination": "So-Ava",
+        "via": []
+      },
+      "pred": {
+        "departure": "So-Ava",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00153",
+      "text": "Hi, Return ticket Toulouse Kpomasse.",
+      "gold": {
+        "departure": "Toulouse",
+        "destination": "Kpomasse",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kpomasse",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00154",
+      "text": "return ticket conakry tchaourou.",
+      "gold": {
+        "departure": "conakry",
+        "destination": "tchaourou",
+        "via": []
+      },
+      "pred": {
+        "departure": "tchaourou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00155",
+      "text": "please, actually not pobe, i want to go to come from akpro-misserete.",
+      "gold": {
+        "departure": "akpro-misserete",
+        "destination": "come",
+        "via": []
+      },
+      "pred": {
+        "departure": "akpro-misserete",
+        "destination": "pobe",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00161",
+      "text": "HELLO, ACTUALLY NOT LITTORAL, I WANT TO GO TO DOGBO FROM PÉHUNCO.",
+      "gold": {
+        "departure": "PÉHUNCO",
+        "destination": "DOGBO",
+        "via": []
+      },
+      "pred": {
+        "departure": "PÉHUNCO",
+        "destination": "DOGBO",
+        "via": [
+          "GO"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00170",
+      "text": "my cousin is in kouve, but i travel from strasbourg to péhunco.",
+      "gold": {
+        "departure": "strasbourg",
+        "destination": "péhunco",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "péhunco",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00171",
+      "text": "my cousin is in laminou, but i travel from port-boulet to kilibo.",
+      "gold": {
+        "departure": "port-boulet",
+        "destination": "kilibo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00189",
+      "text": "HI, HI, I'M STUCK IN ZOU, ANY WAY TO GET TO ATLANTIQUE TOMORROW? REGARDS, ALBERT",
+      "gold": {
+        "departure": "ZOU",
+        "destination": "ATLANTIQUE",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "ATLANTIQUE",
+        "via": [
+          "GET"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00190",
+      "text": "Hi, I'm stuck in Alibori, any way to get to Cove this weekend? Regards, Sena",
+      "gold": {
+        "departure": "Alibori",
+        "destination": "Cove",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Cove",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00191",
+      "text": "GOOD MORNING, HI, I'M STUCK IN VEKPA, ANY WAY TO GET TO TOFFO AT 8 AM? REGARDS, ALBERT",
+      "gold": {
+        "departure": "VEKPA",
+        "destination": "TOFFO",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "TOFFO",
+        "via": [
+          "GET"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00192",
+      "text": "Hi, I'm stuck in Covè, any way to get to Ouinhi Centre as soon as possible? Regards, Koffi",
+      "gold": {
+        "departure": "Covè",
+        "destination": "Ouinhi Centre",
+        "via": []
+      },
+      "pred": {
+        "departure": "Covè",
+        "destination": "Ouinhi",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00194",
+      "text": "Hi, I'm stuck in Nikki, any way to get to Bembèrèkè on Monday? Regards, Lourdes",
+      "gold": {
+        "departure": "Nikki",
+        "destination": "Bembèrèkè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Bembèrèkè",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00195",
+      "text": "hello, hi, i'm stuck in comè, any way to get to kano tonight? regards, grace",
+      "gold": {
+        "departure": "comè",
+        "destination": "kano",
+        "via": []
+      },
+      "pred": {
+        "departure": "comè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00196",
+      "text": "Hi, I'm stuck in Alegleta, any way to get to Port-Boulet at 8 am? Regards, Koffi",
+      "gold": {
+        "departure": "Alegleta",
+        "destination": "Port-Boulet",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Port-Boulet",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00198",
+      "text": "Hi, I'm stuck in Atacora, any way to get to Kumasi as soon as possible? Regards, Paul",
+      "gold": {
+        "departure": "Atacora",
+        "destination": "Kumasi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kumasi",
+        "via": []
+      }
+    }
+  ]
+}

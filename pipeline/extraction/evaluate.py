@@ -125,8 +125,10 @@ SETS = ["test_generated", "test_unseen", "test_noisy", "test_fr", "test_manual",
 
 
 def _row(name: str, res: dict) -> str:
+    v = res["via"]
+    via = f"{v['f1']:.3f}" if v["tp"] + v["fp"] + v["fn"] else "—"  # aucun lieu d'étape attendu ni trouvé
     return (f"| {res['backend']} | {name} | {res['n']} | {res['departure']['f1']:.3f} | "
-            f"{res['destination']['f1']:.3f} | {res['via']['f1']:.3f} | {res['micro_dep_arr']['precision']:.3f} | "
+            f"{res['destination']['f1']:.3f} | {via} | {res['micro_dep_arr']['precision']:.3f} | "
             f"{res['micro_dep_arr']['recall']:.3f} | {res['micro_dep_arr']['f1']:.3f} | "
             f"{100 * res['sentence_accuracy']:.1f} % | [{res['ci95']['f1'][0]:.2f} ; {res['ci95']['f1'][1]:.2f}] | "
             f"{res['role_swaps']} | {res['ms_per_sentence']:.1f} |")

@@ -1,0 +1,477 @@
+{
+  "backend": "transformer_int8",
+  "n": 144,
+  "departure": {
+    "precision": 0.9583,
+    "recall": 0.8712,
+    "f1": 0.9127,
+    "tp": 115,
+    "fp": 5,
+    "fn": 17
+  },
+  "destination": {
+    "precision": 0.9055,
+    "recall": 0.8712,
+    "f1": 0.888,
+    "tp": 115,
+    "fp": 12,
+    "fn": 17
+  },
+  "via": {
+    "precision": 0.8333,
+    "recall": 0.4545,
+    "f1": 0.5882,
+    "tp": 5,
+    "fp": 1,
+    "fn": 6
+  },
+  "micro_dep_arr": {
+    "precision": 0.9312,
+    "recall": 0.8712,
+    "f1": 0.9002,
+    "tp": 230,
+    "fp": 17,
+    "fn": 34
+  },
+  "sentence_accuracy": 0.7986,
+  "ci95": {
+    "f1": [
+      0.8613,
+      0.9339
+    ],
+    "sentence_accuracy": [
+      0.7292,
+      0.8611
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 1,
+  "no_place_sentences": 12,
+  "ms_per_sentence": 34.418,
+  "errors": [
+    {
+      "id": "testfr-00005",
+      "text": "POUVEZ-VOUS ME DIRE COMMENT ALLER DE DJAKOTOMEY II À NIAMEY ?",
+      "gold": {
+        "departure": "DJAKOTOMEY II",
+        "destination": "NIAMEY",
+        "via": []
+      },
+      "pred": {
+        "departure": "DJAKOTOMEY",
+        "destination": "NIAMEY",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00012",
+      "text": "S'il vous plait, Je me trouve a Toviklin, quel est le trajet le plus rapide vers Natitingou ?",
+      "gold": {
+        "departure": "Toviklin",
+        "destination": "Natitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Natitingou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00014",
+      "text": "salut, je me trouve a oueme, quel est le trajet le plus rapide vers clermont-ferrand ?",
+      "gold": {
+        "departure": "oueme",
+        "destination": "clermont-ferrand",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "clermont-ferrand",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00015",
+      "text": "Je me trouve à Donga, quel est le trajet le plus rapide vers Kilibo-Gare ?",
+      "gold": {
+        "departure": "Donga",
+        "destination": "Kilibo-Gare",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kilibo-Gare",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00016",
+      "text": "Je me trouve à Covè, quel est le trajet le plus rapide vers Toui ?",
+      "gold": {
+        "departure": "Covè",
+        "destination": "Toui",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Toui",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00017",
+      "text": "JE ME TROUVE À SAVÈ, QUEL EST LE TRAJET LE PLUS RAPIDE VERS COBLI ?",
+      "gold": {
+        "departure": "SAVÈ",
+        "destination": "COBLI",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "COBLI",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00018",
+      "text": "je me trouve à zè, quel est le trajet le plus rapide vers alibori ?",
+      "gold": {
+        "departure": "zè",
+        "destination": "alibori",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "alibori",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00022",
+      "text": "SALUT, JE ME TROUVE À KLOUÉKANMEY, QUEL EST LE TRAJET LE PLUS RAPIDE VERS PARIS ?",
+      "gold": {
+        "departure": "KLOUÉKANMEY",
+        "destination": "PARIS",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "PARIS",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00033",
+      "text": "billet pour dipoli au depart de come lundi.",
+      "gold": {
+        "departure": "come",
+        "destination": "dipoli",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "come",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00034",
+      "text": "Zogba Trekou depuis Klouékanmey, s'il vous plaît.",
+      "gold": {
+        "departure": "Klouékanmey",
+        "destination": "Zogba Trekou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Klouékanmey",
+        "destination": "Trekou",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00036",
+      "text": "Salut, Couffo depuis Kalale, s'il vous plait.",
+      "gold": {
+        "departure": "Kalale",
+        "destination": "Couffo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Couffo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00039",
+      "text": "Djakotomey depuis Aguegues, s'il vous plait.",
+      "gold": {
+        "departure": "Aguegues",
+        "destination": "Djakotomey",
+        "via": []
+      },
+      "pred": {
+        "departure": "Aguegues",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00040",
+      "text": "S'il vous plaît, Covè depuis Rennes, s'il vous plaît.",
+      "gold": {
+        "departure": "Rennes",
+        "destination": "Covè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Rennes",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00043",
+      "text": "S'il vous plaît, N'Dali depuis Mangassa, s'il vous plaît.",
+      "gold": {
+        "departure": "Mangassa",
+        "destination": "N'Dali",
+        "via": []
+      },
+      "pred": {
+        "departure": "Mangassa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00044",
+      "text": "Kalale depuis Cove, s'il vous plait.",
+      "gold": {
+        "departure": "Cove",
+        "destination": "Kalale",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kalale",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00058",
+      "text": "TRAJET ORLÉANS ADJA OUÈRÈ.",
+      "gold": {
+        "departure": "ORLÉANS",
+        "destination": "ADJA OUÈRÈ",
+        "via": []
+      },
+      "pred": {
+        "departure": "ORLÉANS",
+        "destination": "OUÈRÈ",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00059",
+      "text": "Trajet Come Ze.",
+      "gold": {
+        "departure": "Come",
+        "destination": "Ze",
+        "via": []
+      },
+      "pred": {
+        "departure": "Trajet",
+        "destination": "Ze",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00061",
+      "text": "trajet dooke-sedje challa ogoi guedon.",
+      "gold": {
+        "departure": "dooke-sedje",
+        "destination": "challa ogoi guedon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "guedon",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00069",
+      "text": "Je dois rejoindre Zou en passant par Save depuis Agonlin Houegbo.",
+      "gold": {
+        "departure": "Agonlin Houegbo",
+        "destination": "Zou",
+        "via": [
+          "Save"
+        ]
+      },
+      "pred": {
+        "departure": "Agonlin Houegbo",
+        "destination": "Save",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00070",
+      "text": "Je dois rejoindre Boukoumbe en passant par Atlantique depuis Djidja.",
+      "gold": {
+        "departure": "Djidja",
+        "destination": "Boukoumbe",
+        "via": [
+          "Atlantique"
+        ]
+      },
+      "pred": {
+        "departure": "Djidja",
+        "destination": "Atlantique",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00071",
+      "text": "Bonjour, Je dois rejoindre Zè en passant par Athiémé depuis Comè.",
+      "gold": {
+        "departure": "Comè",
+        "destination": "Zè",
+        "via": [
+          "Athiémé"
+        ]
+      },
+      "pred": {
+        "departure": "Comè",
+        "destination": "Athiémé",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00072",
+      "text": "Je dois rejoindre Tchalla en passant par Abidjan depuis Biacou.",
+      "gold": {
+        "departure": "Biacou",
+        "destination": "Tchalla",
+        "via": [
+          "Abidjan"
+        ]
+      },
+      "pred": {
+        "departure": "Biacou",
+        "destination": "Abidjan",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00073",
+      "text": "Bonjour, Je dois rejoindre Zoungame en passant par Porto Novo depuis Zè.",
+      "gold": {
+        "departure": "Zè",
+        "destination": "Zoungame",
+        "via": [
+          "Porto Novo"
+        ]
+      },
+      "pred": {
+        "departure": "Zè",
+        "destination": "Novo",
+        "via": [
+          "Porto"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00074",
+      "text": "S'il vous plaît, Je dois rejoindre Dassa-Zoumè en passant par Zè depuis Oke.",
+      "gold": {
+        "departure": "Oke",
+        "destination": "Dassa-Zoumè",
+        "via": [
+          "Zè"
+        ]
+      },
+      "pred": {
+        "departure": "Oke",
+        "destination": "Zoumè",
+        "via": [
+          "Zè"
+        ]
+      }
+    },
+    {
+      "id": "testfr-00077",
+      "text": "Je dois rejoindre Lalo en passant par Zangnanado depuis Accra.",
+      "gold": {
+        "departure": "Accra",
+        "destination": "Lalo",
+        "via": [
+          "Zangnanado"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Accra",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00124",
+      "text": "JE VOUDRAIS UN BILLET SAVÈ ALIBORI.",
+      "gold": {
+        "departure": "SAVÈ",
+        "destination": "ALIBORI",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "SAVÈ",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00125",
+      "text": "Bonjour, Je voudrais un billet Adjaha Kara.",
+      "gold": {
+        "departure": "Adjaha",
+        "destination": "Kara",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kara",
+        "via": []
+      }
+    },
+    {
+      "id": "testfr-00131",
+      "text": "S'il vous plait, Je voudrais un billet Ze Deme.",
+      "gold": {
+        "departure": "Ze",
+        "destination": "Deme",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Deme",
+        "via": []
+      }
+    },
+    {
+      "id": "testnegfr-00003",
+      "text": "SALUT, JE VEUX ALLER DE L'ORDINATEUR AU FRIGO.",
+      "gold": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      },
+      "pred": {
+        "departure": "L",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

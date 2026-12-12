@@ -1,0 +1,169 @@
+{
+  "backend": "hybrid",
+  "n": 300,
+  "departure": {
+    "precision": 0.9855,
+    "recall": 0.9819,
+    "f1": 0.9837,
+    "tp": 272,
+    "fp": 4,
+    "fn": 5
+  },
+  "destination": {
+    "precision": 0.9857,
+    "recall": 0.9821,
+    "f1": 0.9839,
+    "tp": 275,
+    "fp": 4,
+    "fn": 5
+  },
+  "via": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9,
+    "tp": 9,
+    "fp": 1,
+    "fn": 1
+  },
+  "micro_dep_arr": {
+    "precision": 0.9856,
+    "recall": 0.982,
+    "f1": 0.9838,
+    "tp": 547,
+    "fp": 8,
+    "fn": 10
+  },
+  "sentence_accuracy": 0.9733,
+  "ci95": {
+    "f1": [
+      0.9711,
+      0.9946
+    ],
+    "sentence_accuracy": [
+      0.9533,
+      0.99
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 13,
+  "ms_per_sentence": 285.507,
+  "errors": [
+    {
+      "id": "unseen-00125",
+      "text": "tamale, materi and then nice.",
+      "gold": {
+        "departure": "tamale",
+        "destination": "nice",
+        "via": [
+          "materi"
+        ]
+      },
+      "pred": {
+        "departure": "materi",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00135",
+      "text": "Hello, Bonou Grand-Popo please",
+      "gold": {
+        "departure": "Bonou",
+        "destination": "Grand-Popo",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bonou Grand",
+        "destination": "Popo",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00190",
+      "text": "Hi, Strasbourg Dassa-Zoumè please",
+      "gold": {
+        "departure": "Strasbourg",
+        "destination": "Dassa-Zoumè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Strasbourg",
+        "destination": "Zoumè",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00251",
+      "text": "hi, trip nice cove, thanks",
+      "gold": {
+        "departure": "nice",
+        "destination": "cove",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "cove",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00263",
+      "text": "Montpellier Sinaourarou-Gah",
+      "gold": {
+        "departure": "Montpellier",
+        "destination": "Sinaourarou-Gah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Montpellier",
+        "destination": "Gah",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00282",
+      "text": "Littoral Tori-Bossito",
+      "gold": {
+        "departure": "Littoral",
+        "destination": "Tori-Bossito",
+        "via": []
+      },
+      "pred": {
+        "departure": "Littoral",
+        "destination": "Bossito",
+        "via": []
+      }
+    },
+    {
+      "id": "unseen-00294",
+      "text": "EXCUSE ME, DASSA-ZOUMÈ ALLADA THIS WEEKEND",
+      "gold": {
+        "departure": "DASSA-ZOUMÈ",
+        "destination": "ALLADA",
+        "via": []
+      },
+      "pred": {
+        "departure": "DASSA",
+        "destination": "ALLADA",
+        "via": [
+          "ZOUMÈ"
+        ]
+      }
+    },
+    {
+      "id": "unseen-00299",
+      "text": "Hey, Dassa-Zoumè Covè by bus",
+      "gold": {
+        "departure": "Dassa-Zoumè",
+        "destination": "Covè",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dassa",
+        "destination": "Covè",
+        "via": []
+      }
+    }
+  ]
+}

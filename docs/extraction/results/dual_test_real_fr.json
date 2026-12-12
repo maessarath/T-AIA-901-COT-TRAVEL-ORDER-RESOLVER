@@ -1,0 +1,67 @@
+{
+  "backend": "dual",
+  "n": 31,
+  "departure": {
+    "precision": 0.9615,
+    "recall": 1.0,
+    "f1": 0.9804,
+    "tp": 25,
+    "fp": 1,
+    "fn": 0
+  },
+  "destination": {
+    "precision": 1.0,
+    "recall": 0.9643,
+    "f1": 0.9818,
+    "tp": 27,
+    "fp": 0,
+    "fn": 1
+  },
+  "via": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+  },
+  "micro_dep_arr": {
+    "precision": 0.9811,
+    "recall": 0.9811,
+    "f1": 0.9811,
+    "tp": 52,
+    "fp": 1,
+    "fn": 1
+  },
+  "sentence_accuracy": 0.9677,
+  "ci95": {
+    "f1": [
+      0.9286,
+      1.0
+    ],
+    "sentence_accuracy": [
+      0.9032,
+      1.0
+    ]
+  },
+  "role_swaps": 0,
+  "places_invented_without_place": 0,
+  "no_place_sentences": 3,
+  "ms_per_sentence": 278.299,
+  "errors": [
+    {
+      "id": "dara-0028",
+      "text": "Je veux aller au marché de Dantokpa.",
+      "gold": {
+        "departure": null,
+        "destination": "Dantokpa",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dantokpa",
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,2274 @@
+{
+  "backend": "rules",
+  "n": 198,
+  "departure": {
+    "precision": 0.8621,
+    "recall": 0.2674,
+    "f1": 0.4082,
+    "tp": 50,
+    "fp": 8,
+    "fn": 137
+  },
+  "destination": {
+    "precision": 0.9388,
+    "recall": 0.2323,
+    "f1": 0.3725,
+    "tp": 46,
+    "fp": 3,
+    "fn": 152
+  },
+  "via": {
+    "precision": 0.75,
+    "recall": 0.5455,
+    "f1": 0.6316,
+    "tp": 6,
+    "fp": 2,
+    "fn": 5
+  },
+  "micro_dep_arr": {
+    "precision": 0.8972,
+    "recall": 0.2494,
+    "f1": 0.3902,
+    "tp": 96,
+    "fp": 11,
+    "fn": 289
+  },
+  "sentence_accuracy": 0.202,
+  "ms_per_sentence": 0.197,
+  "errors": [
+    {
+      "id": "noisy-00001",
+      "text": "good morning could you tell me how to get from svè so to ouinnhi",
+      "gold": {
+        "departure": "svè",
+        "destination": "ouinnhi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00002",
+      "text": "could you tell me how to get from issaamanga to toukountonua",
+      "gold": {
+        "departure": "issaamanga",
+        "destination": "toukountonua",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00003",
+      "text": "hello uh could you tell me how uh to get from nntes to avarnkou",
+      "gold": {
+        "departure": "nntes",
+        "destination": "avarnkou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00004",
+      "text": "could you tell me how to get from za-kpotta to mauevie?",
+      "gold": {
+        "departure": "za-kpotta",
+        "destination": "mauevie",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00007",
+      "text": "could you tell me how to get from borrdeaux to nikki?",
+      "gold": {
+        "departure": "borrdeaux",
+        "destination": "nikki",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00008",
+      "text": "hello could you tell me how to get from uh svaè to plaateau",
+      "gold": {
+        "departure": "svaè",
+        "destination": "plaateau",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00009",
+      "text": "could you tell me how to get from koma to ibadaan",
+      "gold": {
+        "departure": "koma",
+        "destination": "ibadaan",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00011",
+      "text": "could you tell me how to get from niki so to so savaolu",
+      "gold": {
+        "departure": "niki",
+        "destination": "savaolu",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00012",
+      "text": "i'm currently in dagnbo, what's the fastest route to lillle?",
+      "gold": {
+        "departure": "dagnbo",
+        "destination": "lillle",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00013",
+      "text": "hello i'm currently uh in atacra what's the fastest uh route to maétri",
+      "gold": {
+        "departure": "atacra",
+        "destination": "maétri",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00014",
+      "text": "please i'm currently in lilel so what's so the fastest uh route uh to cermont-ferrand",
+      "gold": {
+        "departure": "lilel",
+        "destination": "cermont-ferrand",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00015",
+      "text": "i'm currently in dekpo-cenntre so what's the um fastest route to boonou",
+      "gold": {
+        "departure": "dekpo-cenntre",
+        "destination": "boonou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00016",
+      "text": "hello, i'm currently in goounou, what's the fastest route to nikkki?",
+      "gold": {
+        "departure": "goounou",
+        "destination": "nikkki",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00018",
+      "text": "hi i'm currently in lillle what's the fastest route uh to parrakou",
+      "gold": {
+        "departure": "lillle",
+        "destination": "parrakou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00019",
+      "text": "i'm currently in madjaotm, what's the fastest route to glaoué?",
+      "gold": {
+        "departure": "madjaotm",
+        "destination": "glaoué",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00020",
+      "text": "hi i'm currently uh in lyno what's the fastest route to ouuessè",
+      "gold": {
+        "departure": "lyno",
+        "destination": "ouuessè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00021",
+      "text": "i'm currently so in hetin-stoa what's the so fastest um route to um koluékanmey",
+      "gold": {
+        "departure": "hetin-stoa",
+        "destination": "koluékanmey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00022",
+      "text": "good morning, i'm currently in porto-noo, what's the fastest route to didja?",
+      "gold": {
+        "departure": "porto-noo",
+        "destination": "didja",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00025",
+      "text": "ticket for agugués leaving from ouedeme-aja on sunday evening",
+      "gold": {
+        "departure": "ouedeme-aja",
+        "destination": "agugués",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00026",
+      "text": "ticket for so naatitingou leaving from uh acca tonight",
+      "gold": {
+        "departure": "acca",
+        "destination": "naatitingou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00027",
+      "text": "ticket for bohhicon leaving from ahtiémé on monday.",
+      "gold": {
+        "departure": "ahtiémé",
+        "destination": "bohhicon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00028",
+      "text": "hi ticket for llle uh leaving from bohcon as soon as possible",
+      "gold": {
+        "departure": "bohcon",
+        "destination": "llle",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00030",
+      "text": "ticket for laol leaving from paraou next week",
+      "gold": {
+        "departure": "paraou",
+        "destination": "laol",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00031",
+      "text": "Hi, Ticket for Abomey-aClavi leaving from Saavè on Monday.",
+      "gold": {
+        "departure": "Saavè",
+        "destination": "Abomey-aClavi",
+        "via": []
+      },
+      "pred": {
+        "departure": "Saavè",
+        "destination": "Abomey",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00032",
+      "text": "please ticket for um lmé leaving from bonru on sunday evening",
+      "gold": {
+        "departure": "bonru",
+        "destination": "lmé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00033",
+      "text": "good um morning ticket for um za-tanat leaving from oaugadougou tomorrow morning",
+      "gold": {
+        "departure": "oaugadougou",
+        "destination": "za-tanat",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00034",
+      "text": "Good morning, Kallaé from Sgbana, please.",
+      "gold": {
+        "departure": "Sgbana",
+        "destination": "Kallaé",
+        "via": []
+      },
+      "pred": {
+        "departure": "Sgbana",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00035",
+      "text": "pèrèèr so from dasssa-zoumè please",
+      "gold": {
+        "departure": "dasssa-zoumè",
+        "destination": "pèrèèr",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00036",
+      "text": "hello lmé from commè please",
+      "gold": {
+        "departure": "commè",
+        "destination": "lmé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00037",
+      "text": "please olréans from saèv please",
+      "gold": {
+        "departure": "saèv",
+        "destination": "olréans",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00038",
+      "text": "Good morning, Alladda from Adjara, please.",
+      "gold": {
+        "departure": "Adjara",
+        "destination": "Alladda",
+        "via": []
+      },
+      "pred": {
+        "departure": "Adjara",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00039",
+      "text": "coppargo from potro-novo please",
+      "gold": {
+        "departure": "potro-novo",
+        "destination": "coppargo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00040",
+      "text": "Hello, Kpoasse Centre from Dagnbo, please.",
+      "gold": {
+        "departure": "Dagnbo",
+        "destination": "Kpoasse Centre",
+        "via": []
+      },
+      "pred": {
+        "departure": "Dagnbo",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00041",
+      "text": "hello coè from zè please",
+      "gold": {
+        "departure": "zè",
+        "destination": "coè",
+        "via": []
+      },
+      "pred": {
+        "departure": "zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00042",
+      "text": "hello biaacou from so dakra please",
+      "gold": {
+        "departure": "dakra",
+        "destination": "biaacou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00043",
+      "text": "Good morning, Alllada from Mededdjonou, please.",
+      "gold": {
+        "departure": "Mededdjonou",
+        "destination": "Alllada",
+        "via": []
+      },
+      "pred": {
+        "departure": "Mededdjonou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00044",
+      "text": "hi malanille from coblli please",
+      "gold": {
+        "departure": "coblli",
+        "destination": "malanille",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00046",
+      "text": "i have to reach kairmama next week, starting from oudiah.",
+      "gold": {
+        "departure": "oudiah",
+        "destination": "kairmama",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00047",
+      "text": "i have to um reach littorl on sunday evening starting from nikkki",
+      "gold": {
+        "departure": "nikkki",
+        "destination": "littorl",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00048",
+      "text": "hi i have to reach abuaj this weekend starting from naatitingou",
+      "gold": {
+        "departure": "naatitingou",
+        "destination": "abuaj",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00049",
+      "text": "i have to uh reach abua on sunday evening starting from boreaux",
+      "gold": {
+        "departure": "boreaux",
+        "destination": "abua",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00050",
+      "text": "good morning, i have to reach ifnagni on sunday evening, starting from atlantiuqe.",
+      "gold": {
+        "departure": "atlantiuqe",
+        "destination": "ifnagni",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00051",
+      "text": "good morning i um have to reach aliibori tomorrow morning starting from za-kpta",
+      "gold": {
+        "departure": "za-kpta",
+        "destination": "aliibori",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00052",
+      "text": "hi i have to reach renns as soon as possible starting from gbalin",
+      "gold": {
+        "departure": "gbalin",
+        "destination": "renns",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00053",
+      "text": "i have to reach cotnou tomorrow starting um from saèv",
+      "gold": {
+        "departure": "saèv",
+        "destination": "cotnou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00054",
+      "text": "hello i have to reach so cobil on monday starting from gaakpe",
+      "gold": {
+        "departure": "gaakpe",
+        "destination": "cobil",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00055",
+      "text": "i have to reach rnenes um next week starting from snendé",
+      "gold": {
+        "departure": "snendé",
+        "destination": "rnenes",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00056",
+      "text": "we are in naatitingou and um we uh would like to arrive in lile at um 8 am",
+      "gold": {
+        "departure": "naatitingou",
+        "destination": "lile",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00057",
+      "text": "we are in glzoué and we would like to arrive in djouguo tomorrow morning",
+      "gold": {
+        "departure": "glzoué",
+        "destination": "djouguo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00058",
+      "text": "good morning we are in adja-ouuèrè and we uh would like um to arrive in nikkki this so weekend",
+      "gold": {
+        "departure": "adja-ouuèrè",
+        "destination": "nikkki",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00059",
+      "text": "we are in uh tovikklin and we would like to arrive in bassial next week",
+      "gold": {
+        "departure": "tovikklin",
+        "destination": "bassial",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00063",
+      "text": "hello we are in hoton and we would like to arrive um in nnates this weekend",
+      "gold": {
+        "departure": "hoton",
+        "destination": "nnates",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00064",
+      "text": "we are in paarakou so and we would like to arrive um in coèv tonight",
+      "gold": {
+        "departure": "paarakou",
+        "destination": "coèv",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00067",
+      "text": "Please, I want to see Paul in Lile. I'm leaving Aix-en-Prvence tomorrow morning.",
+      "gold": {
+        "departure": "Aix-en-Prvence",
+        "destination": "Lile",
+        "via": []
+      },
+      "pred": {
+        "departure": "Aix",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00068",
+      "text": "I want to see Lourdes in Sinauorarou-Gah. I'm leaving Gogouunou this weekend.",
+      "gold": {
+        "departure": "Gogouunou",
+        "destination": "Sinauorarou-Gah",
+        "via": []
+      },
+      "pred": {
+        "departure": "Gogouunou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00069",
+      "text": "I want to see Sena in Vakn. I'm leaving Bnou this weekend.",
+      "gold": {
+        "departure": "Bnou",
+        "destination": "Vakn",
+        "via": []
+      },
+      "pred": {
+        "departure": "Bnou",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00070",
+      "text": "I want to see Nikki in Borou. I'm leaving Adj-Ouèrè tonight.",
+      "gold": {
+        "departure": "Adj-Ouèrè",
+        "destination": "Borou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Adj-Ouèrè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00071",
+      "text": "i want to see lourdes in aix-en-provnece. i'm leaving kétuo tomorrow.",
+      "gold": {
+        "departure": "kétuo",
+        "destination": "aix-en-provnece",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00072",
+      "text": "hi i um want to see albert in kpoot i'm leaving kra tomorrow morning",
+      "gold": {
+        "departure": "kra",
+        "destination": "kpoot",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00073",
+      "text": "please i want to so see paul in za-pkota i'm so leaving koandé on monday",
+      "gold": {
+        "departure": "koandé",
+        "destination": "za-pkota",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00074",
+      "text": "I want to see Grace in Kéotu. I'm leaving Kraa this weekend.",
+      "gold": {
+        "departure": "Kraa",
+        "destination": "Kéotu",
+        "via": []
+      },
+      "pred": {
+        "departure": "Kraa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00075",
+      "text": "good morning, i want to see lourdes in augégués. i'm leaving mannfi next week.",
+      "gold": {
+        "departure": "mannfi",
+        "destination": "augégués",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00076",
+      "text": "please i want to see aïcha in zè i'm leaving coparggo on monday",
+      "gold": {
+        "departure": "coparggo",
+        "destination": "zè",
+        "via": []
+      },
+      "pred": {
+        "departure": "zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00077",
+      "text": "Hello, I want to see Aicha in Praakou. I'm leaving Ouiidah tomorrow.",
+      "gold": {
+        "departure": "Ouiidah",
+        "destination": "Praakou",
+        "via": []
+      },
+      "pred": {
+        "departure": "Ouiidah",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00078",
+      "text": "route coovè sakté",
+      "gold": {
+        "departure": "coovè",
+        "destination": "sakté",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00079",
+      "text": "route badazoin nanets",
+      "gold": {
+        "departure": "badazoin",
+        "destination": "nanets",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00080",
+      "text": "hi route ouuémé dasssa-zoumè",
+      "gold": {
+        "departure": "ouuémé",
+        "destination": "dasssa-zoumè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00081",
+      "text": "route troi-bossito cootnou",
+      "gold": {
+        "departure": "troi-bossito",
+        "destination": "cootnou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00082",
+      "text": "good morning route ko-koumoolu abiddjan",
+      "gold": {
+        "departure": "ko-koumoolu",
+        "destination": "abiddjan",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00083",
+      "text": "hello route agguégués coovè",
+      "gold": {
+        "departure": "agguégués",
+        "destination": "coovè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00084",
+      "text": "please route coè tiou",
+      "gold": {
+        "departure": "coè",
+        "destination": "tiou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00085",
+      "text": "route zebu -masse kéttou.",
+      "gold": {
+        "departure": "zebu -masse",
+        "destination": "kéttou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00086",
+      "text": "hi route avrankuo gand-popo",
+      "gold": {
+        "departure": "avrankuo",
+        "destination": "gand-popo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00087",
+      "text": "good morning route kaimama gbbeko",
+      "gold": {
+        "departure": "kaimama",
+        "destination": "gbbeko",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00088",
+      "text": "hello route aguéués aix-en-proovence",
+      "gold": {
+        "departure": "aguéués",
+        "destination": "aix-en-proovence",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00089",
+      "text": "good morning please find me a way um to bohhicon through sosnoro from kanddi",
+      "gold": {
+        "departure": "kanddi",
+        "destination": "bohhicon",
+        "via": [
+          "sosnoro"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00090",
+      "text": "hello please find me a way to svaè through abijan from um adjrara",
+      "gold": {
+        "departure": "adjrara",
+        "destination": "svaè",
+        "via": [
+          "abijan"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00091",
+      "text": "good morning please uh find me a way to sant-étienne through djidjja from matérri",
+      "gold": {
+        "departure": "matérri",
+        "destination": "sant-étienne",
+        "via": [
+          "djidjja"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00092",
+      "text": "please find me um a way uh to lile through savlaou from coomè",
+      "gold": {
+        "departure": "coomè",
+        "destination": "lile",
+        "via": [
+          "savlaou"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00093",
+      "text": "Hello, Please find me a way to Avrrankou through Bokuoumbe from Ai-en-Provence.",
+      "gold": {
+        "departure": "Ai-en-Provence",
+        "destination": "Avrrankou",
+        "via": [
+          "Bokuoumbe"
+        ]
+      },
+      "pred": {
+        "departure": "Ai",
+        "destination": "Avrrankou",
+        "via": [
+          "Bokuoumbe"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00096",
+      "text": "please find me a way to ifangi through nikki from za-kptoa",
+      "gold": {
+        "departure": "za-kptoa",
+        "destination": "ifangi",
+        "via": [
+          "nikki"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": [
+          "nikki"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00098",
+      "text": "good morning please find me a way to zoougoume through nkiki from agamadni",
+      "gold": {
+        "departure": "agamadni",
+        "destination": "zoougoume",
+        "via": [
+          "nkiki"
+        ]
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00100",
+      "text": "out of za-pota um heading to houéygbé on monday",
+      "gold": {
+        "departure": "za-pota",
+        "destination": "houéygbé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00102",
+      "text": "out of coovè so heading to coargo on monday",
+      "gold": {
+        "departure": "coovè",
+        "destination": "coargo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00103",
+      "text": "out of cotonu, heading to zou this weekend.",
+      "gold": {
+        "departure": "cotonu",
+        "destination": "zou",
+        "via": []
+      },
+      "pred": {
+        "departure": "cotonu",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00105",
+      "text": "hello out of coprago heading to um kokiboou tomorrow",
+      "gold": {
+        "departure": "coprago",
+        "destination": "kokiboou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00107",
+      "text": "out of nikki uh heading to karmama next week",
+      "gold": {
+        "departure": "nikki",
+        "destination": "karmama",
+        "via": []
+      },
+      "pred": {
+        "departure": "nikki",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00108",
+      "text": "hello out of atchouubi um heading to saavè tonight",
+      "gold": {
+        "departure": "atchouubi",
+        "destination": "saavè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00109",
+      "text": "OUT OF AIX EN PROVENE, HEADING TO KAARIMAMA ON MONDAY.",
+      "gold": {
+        "departure": "AIX EN PROVENE",
+        "destination": "KAARIMAMA",
+        "via": []
+      },
+      "pred": {
+        "departure": "AIX",
+        "destination": "KAARIMAMA ON",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00111",
+      "text": "hello can i come to avrrankou from dassa-zooumè by train",
+      "gold": {
+        "departure": "dassa-zooumè",
+        "destination": "avrrankou",
+        "via": []
+      },
+      "pred": {
+        "departure": "dassa",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00112",
+      "text": "please, can i come to ze from oudah by train?",
+      "gold": {
+        "departure": "oudah",
+        "destination": "ze",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00113",
+      "text": "can i come to ségbaana from tovilkin by train?",
+      "gold": {
+        "departure": "tovilkin",
+        "destination": "ségbaana",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00117",
+      "text": "can i come to zoukuo from acra by train?",
+      "gold": {
+        "departure": "acra",
+        "destination": "zoukuo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00118",
+      "text": "hi can i come to matréi from adja-uoèrè um by train",
+      "gold": {
+        "departure": "adja-uoèrè",
+        "destination": "matréi",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00120",
+      "text": "please can um i come um to coufffo from tanguiétta by train",
+      "gold": {
+        "departure": "tanguiétta",
+        "destination": "coufffo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00121",
+      "text": "can i come to zou from bankoara by train?",
+      "gold": {
+        "departure": "bankoara",
+        "destination": "zou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00125",
+      "text": "hello where is the so station i must go to so zou",
+      "gold": {
+        "departure": null,
+        "destination": "zou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00127",
+      "text": "where is the station? i must go to cvoè.",
+      "gold": {
+        "departure": null,
+        "destination": "cvoè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00128",
+      "text": "please where is the station i must go to nantees",
+      "gold": {
+        "departure": null,
+        "destination": "nantees",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00130",
+      "text": "where uh is the station so i must go to so coovè",
+      "gold": {
+        "departure": null,
+        "destination": "coovè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00131",
+      "text": "where is the station? i must go to orrléans.",
+      "gold": {
+        "departure": null,
+        "destination": "orrléans",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00133",
+      "text": "Good morning, Acca => Llile as soon as possible",
+      "gold": {
+        "departure": "Acca",
+        "destination": "Llile",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00134",
+      "text": "hi, marselile => sant-étienne this weekend",
+      "gold": {
+        "departure": "marselile",
+        "destination": "sant-étienne",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00135",
+      "text": "Good morning, Borgu => Sehonu tomorrow morning",
+      "gold": {
+        "departure": "Borgu",
+        "destination": "Sehonu",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00136",
+      "text": "good morning marseiille => covvè um tonight",
+      "gold": {
+        "departure": "marseiille",
+        "destination": "covvè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00137",
+      "text": "please, agugués => peoga on sunday evening",
+      "gold": {
+        "departure": "agugués",
+        "destination": "peoga",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00138",
+      "text": "Good morning, Cvè => Saèv on Sunday evening",
+      "gold": {
+        "departure": "Cvè",
+        "destination": "Saèv",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00139",
+      "text": "loé => saavè next week",
+      "gold": {
+        "departure": "loé",
+        "destination": "saavè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00140",
+      "text": "nntes => zè tomorrow",
+      "gold": {
+        "departure": "nntes",
+        "destination": "zè",
+        "via": []
+      },
+      "pred": {
+        "departure": "zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00141",
+      "text": "poorto novo => masreille this weekend",
+      "gold": {
+        "departure": "poorto novo",
+        "destination": "masreille",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00142",
+      "text": "djouggou => so sniendé tonight",
+      "gold": {
+        "departure": "djouggou",
+        "destination": "sniendé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00143",
+      "text": "kokkanhoue uh => glazzoué on sunday evening",
+      "gold": {
+        "departure": "kokkanhoue",
+        "destination": "glazzoué",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00144",
+      "text": "return ticket basisla graand-popo",
+      "gold": {
+        "departure": "basisla",
+        "destination": "graand-popo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00145",
+      "text": "Return ticket Abjua Madecail.",
+      "gold": {
+        "departure": "Abjua",
+        "destination": "Madecail",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00146",
+      "text": "Hi, Return ticket Zè Copago.",
+      "gold": {
+        "departure": "Zè",
+        "destination": "Copago",
+        "via": []
+      },
+      "pred": {
+        "departure": "Zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00147",
+      "text": "Hi, Return ticket Djoougou Natitinggou.",
+      "gold": {
+        "departure": "Djoougou",
+        "destination": "Natitinggou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00148",
+      "text": "good morning return ticket tori-bossto grand-poo",
+      "gold": {
+        "departure": "tori-bossto",
+        "destination": "grand-poo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00149",
+      "text": "Please, Return ticket Dme-Wogon Adjohuon.",
+      "gold": {
+        "departure": "Dme-Wogon",
+        "destination": "Adjohuon",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00150",
+      "text": "please return ticket ségbbana ouaaké",
+      "gold": {
+        "departure": "ségbbana",
+        "destination": "ouaaké",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00151",
+      "text": "Good morning, Return ticket Ségabna Birni aLfia.",
+      "gold": {
+        "departure": "Ségabna",
+        "destination": "Birni aLfia",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00152",
+      "text": "Return ticket Banikoraa Aplahuoé.",
+      "gold": {
+        "departure": "Banikoraa",
+        "destination": "Aplahuoé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00153",
+      "text": "return ticket peebina baassila.",
+      "gold": {
+        "departure": "peebina",
+        "destination": "baassila",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00154",
+      "text": "hello return ticket um gomprou uh sakéé",
+      "gold": {
+        "departure": "gomprou",
+        "destination": "sakéé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00155",
+      "text": "actually not agégués i want to go to atacoora from touountouna",
+      "gold": {
+        "departure": "touountouna",
+        "destination": "atacoora",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00156",
+      "text": "actually so not covvè i want to go to brogou from hoéuyogbé",
+      "gold": {
+        "departure": "hoéuyogbé",
+        "destination": "brogou",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00158",
+      "text": "please actually not lagso i want to go to kétu from bonuo",
+      "gold": {
+        "departure": "bonuo",
+        "destination": "kétu",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00159",
+      "text": "hi actually not ouessè so i want to go to zè from dinguo",
+      "gold": {
+        "departure": "dinguo",
+        "destination": "zè",
+        "via": []
+      },
+      "pred": {
+        "departure": "ouessè",
+        "destination": "zè",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00160",
+      "text": "hello, actually not kouo, i want to go to gnnemasson from karhum-ddora.",
+      "gold": {
+        "departure": "karhum-ddora",
+        "destination": "gnnemasson",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00161",
+      "text": "hello actually not cotnoou i uh want to so go to taawli from renens",
+      "gold": {
+        "departure": "renens",
+        "destination": "taawli",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00164",
+      "text": "hi so actually uh not koluékanmey i want to go to so kraa from um agouuako",
+      "gold": {
+        "departure": "agouuako",
+        "destination": "kraa",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00166",
+      "text": "good morning my cousin um is in so malnville but i travel uh from sakéété to ahiémé",
+      "gold": {
+        "departure": "sakéété",
+        "destination": "ahiémé",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00167",
+      "text": "hello my cousin is in prais but i travel from aplhaoué to scalo",
+      "gold": {
+        "departure": "aplhaoué",
+        "destination": "scalo",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00169",
+      "text": "please my cousin is um in nkki but i travel from sèmè-pojdi to ouéém",
+      "gold": {
+        "departure": "sèmè-pojdi",
+        "destination": "ouéém",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00170",
+      "text": "good morning um my so cousin is in so niamy but i so travel from saint éitenne to um atlantiqeu",
+      "gold": {
+        "departure": "saint éitenne",
+        "destination": "atlantiqeu",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00171",
+      "text": "hello, my cousin is in zangnannado, but i travel from boicon to sgebana.",
+      "gold": {
+        "departure": "boicon",
+        "destination": "sgebana",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00172",
+      "text": "please my cousin is in lokosa but i um travel from ouesès to so aliibori",
+      "gold": {
+        "departure": "ouesès",
+        "destination": "aliibori",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00173",
+      "text": "my so cousin is in ntitingou but i travel from aja-ouèrè to prais",
+      "gold": {
+        "departure": "aja-ouèrè",
+        "destination": "prais",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00174",
+      "text": "hello my cousin is in zè but so i travel from coomè to niki",
+      "gold": {
+        "departure": "coomè",
+        "destination": "niki",
+        "via": []
+      },
+      "pred": {
+        "departure": "zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00175",
+      "text": "hello my cousin is in boou but um i travel from lmoé to akassto",
+      "gold": {
+        "departure": "lmoé",
+        "destination": "akassto",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00177",
+      "text": "hi how long does it take to go from zè to so kuandé",
+      "gold": {
+        "departure": "zè",
+        "destination": "kuandé",
+        "via": []
+      },
+      "pred": {
+        "departure": "zè",
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00179",
+      "text": "GOOD MORNING, HOW LONG DOES IT TAKE TO GO FROM LOOKKPA TO TIOU?",
+      "gold": {
+        "departure": "LOOKKPA",
+        "destination": "TIOU",
+        "via": []
+      },
+      "pred": {
+        "departure": "LOOKKPA",
+        "destination": "TIOU",
+        "via": [
+          "GO"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00181",
+      "text": "hello how long does it take uh to go from n'dahontta to ségabna",
+      "gold": {
+        "departure": "n'dahontta",
+        "destination": "ségabna",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00182",
+      "text": "good morning how uh long does it take to go from bonuo to svè",
+      "gold": {
+        "departure": "bonuo",
+        "destination": "svè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00183",
+      "text": "good morning how long does it take to go from kaara uh to dakaar",
+      "gold": {
+        "departure": "kaara",
+        "destination": "dakaar",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00184",
+      "text": "how long does it take to go from kouanddé to uh djaktoomey",
+      "gold": {
+        "departure": "kouanddé",
+        "destination": "djaktoomey",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00185",
+      "text": "hi how long so does it take to go um from saè to uh matri",
+      "gold": {
+        "departure": "saè",
+        "destination": "matri",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00186",
+      "text": "hello, how long does it take to go from comme to klale?",
+      "gold": {
+        "departure": "comme",
+        "destination": "klale",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00188",
+      "text": "hello hi i'm stuck in cobbli any way to um get um to coovè on monday regards aïcha",
+      "gold": {
+        "departure": "cobbli",
+        "destination": "coovè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00189",
+      "text": "HI, I'M STUCK IN SINENNDÉ, ANY WAY TO GET TO SAÈV ON SUNDAY EVENING? REGARDS, MARIE",
+      "gold": {
+        "departure": "SINENNDÉ",
+        "destination": "SAÈV",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "SAÈV ON",
+        "via": [
+          "GET"
+        ]
+      }
+    },
+    {
+      "id": "noisy-00190",
+      "text": "Good morning, Hi, I'm stuck in Knadi, any way to get to Kraimama next week? Regards, Marie",
+      "gold": {
+        "departure": "Knadi",
+        "destination": "Kraimama",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Kraimama",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00191",
+      "text": "Hi, I'm stuck in Saè, any way to get to Coli as soon as possible? Regards, Grace",
+      "gold": {
+        "departure": "Saè",
+        "destination": "Coli",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "Coli",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00192",
+      "text": "good morning hi i'm stuck in lyyon any way to get to n'dai so tonight regards grace",
+      "gold": {
+        "departure": "lyyon",
+        "destination": "n'dai",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00193",
+      "text": "hi i'm stuck in aix-en-rpovence any way to get to coèv on sunday evening regards koffi",
+      "gold": {
+        "departure": "aix-en-rpovence",
+        "destination": "coèv",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00194",
+      "text": "good morning hi i'm stuck in sokotinddji any um way to get to zè um on sunday evening regards albert",
+      "gold": {
+        "departure": "sokotinddji",
+        "destination": "zè",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": "zè",
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00195",
+      "text": "hello hi i'm stuck in za-kpotta any way to get to agéugués this weekend uh regards nikki",
+      "gold": {
+        "departure": "za-kpotta",
+        "destination": "agéugués",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00196",
+      "text": "hi, i'm stuck in natitingu, any way to get to suay as soon as possible? regards, sena",
+      "gold": {
+        "departure": "natitingu",
+        "destination": "suay",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00197",
+      "text": "please hi i'm stuck in niki any way uh to get to dpioli next week regards paul",
+      "gold": {
+        "departure": "niki",
+        "destination": "dpioli",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    },
+    {
+      "id": "noisy-00198",
+      "text": "hi i'm stuck in iangni any way to get to bordeauux tomorrow morning regards paul",
+      "gold": {
+        "departure": "iangni",
+        "destination": "bordeauux",
+        "via": []
+      },
+      "pred": {
+        "departure": null,
+        "destination": null,
+        "via": []
+      }
+    }
+  ]
+}
