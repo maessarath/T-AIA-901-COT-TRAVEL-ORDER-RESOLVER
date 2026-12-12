@@ -174,3 +174,23 @@ def test_postprocess_repairs_names():
         assert text[toks[out[0]["start_tok"]][1]:toks[out[0]["end_tok"]][2]] == expected
     toks = tokenize("Billet pour Allada")
     assert repair("Billet pour Allada", toks, [{"label": "DEP", "start_tok": 0, "end_tok": 0, "probs": [0.9]}]) == []
+
+
+def test_dual_read_prefers_places_from_the_original_sentence():
+    from pipeline.extraction.dual import DualReadExtractor
+
+    class Fake:
+        name = "fake"
+
+        def extract(self, text):
+            table = {"I want to go to savvy from Cotonou.": ("Cotonou", None, []),
+                     "Je veux aller à Savè depuis Cotonou.": ("Cotonou", "Savè", [])}
+            dep, arr, via = table[text]
+            return {"departure": dep, "destination": arr, "via": via, "spans": []}
+
+    res = DualReadExtractor(Fake()).extract("I want to go to savvy from Cotonou.", source="Je veux aller à Savè depuis Cotonou.")
+    assert (res["departure"], res["destination"]) == ("Cotonou", "Savè")
+    assert res["read_from"]["destination"] == "original"
+    req = run({"language": {"code": "fra"}, "transcription": {"text": "Je veux aller à Savè depuis Cotonou."},
+               "translation_en": {"text": "I want to go to savvy from Cotonou."}}, extractor=DualReadExtractor(Fake()))
+    assert req["places"]["destination"] == "Savè" and not req.get("error")

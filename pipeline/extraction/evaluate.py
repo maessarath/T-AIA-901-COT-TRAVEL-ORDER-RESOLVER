@@ -64,7 +64,10 @@ def evaluate(extractor, records: list[dict]) -> dict:
     for rec in records:
         gold = rec.get("gold") or gold_slots(rec["entities"])
         t0 = time.perf_counter()
-        pred = extractor.extract(rec["text"])
+        if getattr(extractor, "uses_source", False):
+            pred = extractor.extract(rec["text"], source=rec.get("source_text"))
+        else:
+            pred = extractor.extract(rec["text"])
         elapsed += time.perf_counter() - t0
 
         ok, before = True, [sum(counts[s][i] for s in ("departure", "destination")) for i in range(3)]

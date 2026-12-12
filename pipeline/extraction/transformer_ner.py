@@ -119,7 +119,7 @@ def _encode(tokenizer, records: list[dict]) -> list[dict]:
 
 
 def train(base_model: str, epochs: int, batch_size: int, lr: float, seed: int, out_dir: Path = MODEL_DIR,
-          tag: str = "transformer", freeze_embeddings: bool = True) -> dict:
+          tag: str = "transformer", freeze_embeddings: bool = True, save: bool = True) -> dict:
     import torch
     from torch.utils.data import DataLoader
     from transformers import (AutoModelForTokenClassification, AutoTokenizer, DataCollatorForTokenClassification,
@@ -176,17 +176,21 @@ def train(base_model: str, epochs: int, batch_size: int, lr: float, seed: int, o
         history.append({"epoch": epoch, "loss": round(total_loss / len(loader), 4), **score})
         print(f"époque {epoch}  perte = {total_loss / len(loader):.4f}  dev F1 = {score['dev_f1']:.4f}", flush=True)
         if score["dev_f1"] > best:
-            best = score["dev_f1"]
-            out_dir.mkdir(parents=True, exist_ok=True)
-            model.save_pretrained(out_dir)
-            tokenizer.save_pretrained(out_dir)
+            # meilleure époque gardée en mémoire : une seule écriture sur disque, à la fin
+            best, best_epoch = score["dev_f1"], epoch
+            best_state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
+    model.load_state_dict(best_state)
+    if save:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        model.save_pretrained(out_dir)
+        tokenizer.save_pretrained(out_dir)
     report = {"base_model": base_model, "epochs": epochs, "batch_size": batch_size, "lr": lr, "seed": seed,
               "max_len": MAX_LEN, "frozen": "input embeddings" if freeze_embeddings else None, "params_total": total, "params_trained": trainable,
-              "train_size": len(train_recs), "dev_size": len(dev_recs), "best_dev_f1": best,
+              "train_size": len(train_recs), "dev_size": len(dev_recs), "best_dev_f1": best, "best_epoch": best_epoch,
               "train_seconds": round(time.perf_counter() - t0, 1), "device": device, "history": history}
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (RESULTS_DIR / f"{tag}_training.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Meilleur dev F1 = {best:.4f}, modèle écrit dans {out_dir}")
+    print(f"Meilleur dev F1 = {best:.4f} (époque {best_epoch})" + (f", modèle écrit dans {out_dir}" if save else ""))
     return report
 
 

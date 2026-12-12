@@ -13,6 +13,7 @@ Extracteurs, choisis par la variable EXTRACTION_BACKEND :
     transformer  XLM-RoBERTa fine-tuné en classification de mots
     transformer_int8  le même, quantifié en entiers 8 bits (moins de mémoire, plus rapide sur CPU)
     hybrid       transformer, complété par les règles quand il laisse une case vide
+    dual         hybrid, lu sur la phrase traduite ET sur la phrase d'origine (français ou anglais)
 Si le modèle demandé n'est pas disponible (bibliothèque absente, modèle non entraîné),
 le module prend la base de règles et l'indique dans places.meta.fallback.
 """
@@ -24,7 +25,8 @@ from pipeline.contract import ErrorCode, Step, fail
 
 BLOCK = "places"
 DEFAULT_BACKEND = "rules"
-BACKENDS = ("rules", "spacy", "transformer", "transformer_raw", "transformer_int8", "hybrid", "spacy_pretrained")
+SOURCE_LANGS = ("fra", "eng")  # langues d'origine que le modèle sait lire (double lecture)
+BACKENDS = ("rules", "spacy", "transformer", "transformer_raw", "transformer_int8", "hybrid", "dual", "spacy_pretrained")
 
 _cache: dict[str, object] = {}
 _fallback_reason: dict[str, str] = {}
@@ -50,6 +52,9 @@ def load_extractor(name: str):
     if name == "transformer_int8":
         from .transformer_ner import TransformerExtractor
         return TransformerExtractor(quantize=True)
+    if name == "dual":
+        from .dual import DualReadExtractor
+        return DualReadExtractor()
     if name == "hybrid":
         from .hybrid import HybridExtractor
         return HybridExtractor()
@@ -79,8 +84,16 @@ def run(req: dict, extractor=None) -> dict:
         fallback = None
         if extractor is None:
             extractor, fallback = get_extractor()
-        result = extractor.extract(text)
+        if getattr(extractor, "uses_source", False):
+            # double lecture : aussi la phrase d'origine quand le modèle connaît sa langue (dual.py)
+            lang = (req.get("language") or {}).get("code")
+            source = (req.get("transcription") or {}).get("text") if lang in SOURCE_LANGS else None
+            result = extractor.extract(text, source=source)
+        else:
+            result = extractor.extract(text)
         meta = {"backend": extractor.name, "spans": result.get("spans", [])}
+        if result.get("read_from"):
+            meta["read_from"] = result["read_from"]
         if fallback:
             meta["fallback"] = fallback
         req[BLOCK] = {"departure": result["departure"], "destination": result["destination"],
