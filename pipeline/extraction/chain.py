@@ -40,7 +40,10 @@ def chain(extractor, records: list[dict], norm_run) -> dict:
         if not (ref[0] and ref[1]):
             continue  # la normalisation ne reconnaît pas les lieux attendus (ville étrangère, quartier…)
         counts["evaluable"] += 1
-        pred = extractor.extract(rec["text"])
+        if getattr(extractor, "uses_source", False):  # double lecture : aussi la phrase d'origine
+            pred = extractor.extract(rec["text"], source=rec.get("source_text"))
+        else:
+            pred = extractor.extract(rec["text"])
         got = _normalize(norm_run, pred["departure"], pred["destination"]) if pred["departure"] and pred["destination"] \
             else (None, None)
         if got == ref:
