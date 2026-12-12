@@ -148,3 +148,29 @@ def test_mcnemar():
 def test_display_name_for_the_subject_format():
     assert display_name("kotonou") == "Cotonou"
     assert display_name("port boulet") == "Port Boulet"
+
+
+@pytest.mark.parametrize("text, dep, arr, via", [
+    ("Je vais à Kétou mais en passant par Pobè et Sakété.", None, "Kétou", ["Pobè", "Sakété"]),
+    ("Je pars de Cotonou pour Parakou en passant par Bohicon, Dassa-Zoumè et Savè.", "Cotonou", "Parakou",
+     ["Bohicon", "Dassa-Zoumè", "Savè"]),
+    ("I wan go Parakou, I dey Cotonou.", "Cotonou", "Parakou", []),
+    ("Je suis sur Cotonou, je monte sur Parakou demain.", "Cotonou", "Parakou", []),
+    ("I go Bohicon since Abomey.", "Abomey", "Bohicon", []),
+])
+def test_rules_benin_and_multiple_stops(text, dep, arr, via):
+    res = RuleExtractor().extract(text)
+    assert (res["departure"], res["destination"], res["via"]) == (dep, arr, via)
+
+
+def test_postprocess_repairs_names():
+    from pipeline.extraction.postprocess import repair
+    from pipeline.extraction.text_utils import tokenize
+    cases = [("Grand Popo from Ouidah", [(1, 1)], "Grand Popo"), ("to so-ava now", [(2, 3)], "so-ava"),
+             ("à Parakou-là demain", [(1, 3)], "Parakou")]
+    for text, spans, expected in cases:
+        toks = tokenize(text)
+        out = repair(text, toks, [{"label": "ARR", "start_tok": s, "end_tok": e, "probs": [0.9]} for s, e in spans])
+        assert text[toks[out[0]["start_tok"]][1]:toks[out[0]["end_tok"]][2]] == expected
+    toks = tokenize("Billet pour Allada")
+    assert repair("Billet pour Allada", toks, [{"label": "DEP", "start_tok": 0, "end_tok": 0, "probs": [0.9]}]) == []

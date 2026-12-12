@@ -85,7 +85,7 @@ def evaluate(extractor, records: list[dict]) -> dict:
         counts["via"][0] += hits
         counts["via"][1] += len(p_via) - hits
         counts["via"][2] += len(g_via) - hits
-        ok = ok and sorted(g_via) == sorted(p_via)
+        ok = ok and g_via == p_via  # les étapes doivent être dans l'ordre du trajet
         g_dep, g_arr, p_dep, p_arr = (_norm(x) for x in (gold["departure"], gold["destination"],
                                                           pred["departure"], pred["destination"]))
         swaps += bool(p_dep and p_arr and p_dep == g_arr and p_arr == g_dep)

@@ -38,6 +38,8 @@ _CUES = {
         "live in", "living in", "based in", "we are in", "we re in", "now in", "still in",
         # français
         "de", "d", "du", "depuis", "partant de", "en partant de", "au depart de",
+        # français du Bénin, pidgin de la sous-région, artefacts de traduction automatique
+        "suis sur", "je suis sur", "on est a", "suis ici a", "dey", "i dey", "since", "at the departure of",
     ],
     ARR: [
         "to", "towards", "toward", "for", "into", "reach", "reaching", "destination",
@@ -45,6 +47,9 @@ _CUES = {
         "arrival in", "end up in",
         # français (« à » n'est un indice qu'écrit avec son accent : « a » est un mot anglais)
         "à", "vers", "pour", "jusqu à",
+        # français du Bénin (« monter sur Parakou »), pidgin (« I wan go Parakou »)
+        "monte sur", "descends sur", "descend sur", "vais sur", "rentre sur", "go", "wan go", "carry me go",
+        "fit reach",
     ],
     VIA: [
         "via", "through", "passing by", "by way of", "stopping in", "stopping at",
@@ -63,6 +68,8 @@ WEAK_CUES = {("visit",), ("visiting",)}
 # Mots ignorés entre l'indice et la ville : « from the city of Cotonou ».
 FILLERS = {"the", "city", "town", "of", "downtown", ":", "-"}
 CONNECTORS = {"-", "'", "’"}
+# Mots qui relient les éléments d'une énumération de lieux.
+LIST_LINKS = {",", "and", "et", "then", "puis", "ensuite", "&", "finally", "enfin", "also", "aussi", "plus"}
 SENTENCE_END = {".", "!", "?"}
 NOT_PLACES = {
     "i", "benin", "hello", "hi", "please", "thanks",
@@ -125,6 +132,10 @@ class RuleExtractor:
         for cand in self._candidates(text, toks):
             # la fenêtre d'indices s'arrête à la dernière ville retenue
             cand.role, cand.cue = self._role(toks, prev_end, cand.start_tok)
+            if cand.role is None and kept and kept[-1].role in (VIA, ARR) \
+                    and self._list_link(toks, kept[-1].end_tok, cand.start_tok):
+                # énumération : « en passant par Pobè et Sakété », « via Bohicon, Dassa et Savè »
+                cand.role, cand.cue = kept[-1].role, ("list",)
             if self._accept(cand, toks):
                 kept.append(cand)
                 prev_end = cand.end_tok
@@ -181,6 +192,12 @@ class RuleExtractor:
         return cands
 
     # 2. Rôle d'après les mots qui précèdent
+    @staticmethod
+    def _list_link(toks, lo, i) -> bool:
+        """Vrai si seuls des mots de liaison d'énumération séparent deux lieux."""
+        between = [fold(t) or t for t, _, _ in toks[lo:i]]
+        return bool(between) and all(w in LIST_LINKS for w in between)
+
     @staticmethod
     def _role(toks, lo, i):
         window = [_cue_form(t) for t, _, _ in toks[max(lo, i - 6):i] if t not in ("'", "’")]

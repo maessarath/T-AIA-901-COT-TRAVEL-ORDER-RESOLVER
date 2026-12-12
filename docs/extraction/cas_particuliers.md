@@ -47,6 +47,7 @@ Colonne **Mesuré par** : le jeu de test qui contient ce cas.
 | C3 | Départ implicite | « I'm in Cotonou, I want to go to Parakou » | Cotonou → Parakou | modèles de phrases dédiés | ✅ |
 | C4 | Départ ou destination absent | « I want to go to Parakou » | `MISSING_PLACE` | l'orchestrateur demande l'information manquante | ✅ |
 | C5 | Étapes intermédiaires | « via Bohicon », « first to Bohicon then to Parakou » | `via = [Bohicon]` | étiquette VIA ; formulations « first … then » ajoutées | 🟡 → ajouté |
+| C5b | **Plusieurs étapes, dans l'ordre** | « je vais à Kétou mais en passant par Pobè et Sakété », « via Bohicon, Dassa-Zoumè et Savè » | `via = [Pobè, Sakété]`, ordre du trajet | énumérations dans les données (164 phrases) ; les règles donnent aux lieux énumérés le rôle du premier ; la mesure exige l'**ordre** des étapes | ✅ |
 | C6 | Aller-retour | « to Parakou and back », « round trip Cotonou Parakou » | Cotonou → Parakou | modèles de phrases ajoutés | ❌ → ajouté |
 | C7 | Négation ou correction | « not to Parakou but to Djougou », « to Parakou, sorry, to Kandi » | destination = Djougou / Kandi | le lieu nié ou corrigé est étiqueté O | ❌ → ajouté |
 | C8 | Lieu cité hors du trajet | « I'm originally from Ouidah », « my mother lives in Lokossa », « avoiding Bohicon » | ces lieux ne sont ni départ ni destination | phrases distractrices étiquetées O | ❌ → ajouté |
@@ -54,6 +55,25 @@ Colonne **Mesuré par** : le jeu de test qui contient ce cas.
 | C10 | Question de distance ou de durée | « How far is Parakou from Cotonou? » | Cotonou → Parakou | modèles de phrases ajoutés | ❌ → ajouté |
 | C11 | Trois lieux sans indice | « Cotonou Bohicon Parakou » | départ, étape, destination | modèle de phrase ajouté | ❌ → ajouté |
 | C12 | Moments et prénoms proches d'un lieu | « on Monday », « Grace » | ignorés | données | ✅ |
+
+## E. Contexte béninois et ouest-africain
+
+| # | Cas | Exemple | Attendu | Décision | État |
+|---|---|---|---|---|---|
+| E1 | « sur » pour dire « à » (français du Bénin) | « je suis sur Cotonou », « je monte sur Parakou », « je descends sur Cotonou » | Cotonou → Parakou | indices des règles et formulations dans les données | ✅ |
+| E2 | Particule collée au nom | « je vais à Parakou-là » | « Parakou » | données avec « -là » ; la correction après coup retire « -là » et « -ci » | ✅ |
+| E3 | Pidgin de la sous-région (traduction ou saisie) | « I wan go Parakou, I dey Cotonou », « abeg carry me go Kandi » | Cotonou → Parakou | indices des règles, formulations dans les données | ✅ |
+| E4 | Artefacts de traduction automatique | « since Cotonou » (*depuis*), « bus of Cotonou to Parakou » (*de*), « I am on Porto-Novo » (*je suis sur*) | rôles corrects | formulations dans les données ; test réel avec NLLB (`translate_test.py`) | ✅ |
+| E5 | Style SMS | « jveux alé a parakou dpuis kotonou stp », « slt jsuis a calavi kel bus pr ouidah » | kotonou → parakou | augmentation SMS (8 % de l'entraînement, 15 % du test français) | ✅ |
+| E6 | Abréviations et noms courants | « Porto » (Porto-Novo), « Coto » (Cotonou), « Calavi », « Nati », « Dassa » | rendus tels quels ; la normalisation résout | variantes dans les données | ✅ |
+| E7 | Noms fongbe des villes | « Kutɔnu », « Xɔgbonu », « Agbomɛ », « Glexwe », lettres ɛ et ɔ, tons | rendus tels quels | variantes dans les données ; le découpage en mots accepte ɛ et ɔ | ✅ |
+| E8 | Quartiers, marchés, repères | « Akpakpa », « Dantokpa », « Étoile Rouge », « Vêdoko », « PK10 », « Ganvié » | rendus tels quels ; la normalisation décide selon `TOR_PLACE_LEVEL` | liste de repères ajoutée (36 noms) ; repère sans nom (« le marché ») ignoré | ✅ |
+| E9 | Noms de famille béninois près d'un lieu | « chez Agossou à Bohicon », « avec Gbaguidi » | Agossou n'est pas un lieu | noms de famille dans les données | ✅ |
+| E10 | Origine ≠ départ | « je suis de Savalou mais je vis à Cotonou » | départ = Cotonou | phrases distractrices étiquetées O | 🟡 (les règles se trompent ; mesuré pour les modèles) |
+| E11 | Trajets transfrontaliers | « de Cotonou à Lomé par Hillacondji », « Lagos », « Niamey » | rendus tels quels ; la normalisation refuse la ville étrangère | villes étrangères et postes-frontières dans les données | ✅ |
+| E12 | Lieu non précisé | « je rentre au village », « je vais au pays » | rien → `MISSING_PLACE` | « village », « pays », « maison » filtrés | ✅ |
+| E13 | Moyens de transport locaux | « zem », « taxi-brousse », « car », « bâché » | ignorés | formulations dans les données ; mots filtrés s'ils sont pris pour un lieu | ✅ |
+| E14 | Particules du discours | « hein », « dèh », « quoi », « moi je… » | ignorées | formulations dans les données | 🟡 |
 
 ## D. Objections sur la conception
 

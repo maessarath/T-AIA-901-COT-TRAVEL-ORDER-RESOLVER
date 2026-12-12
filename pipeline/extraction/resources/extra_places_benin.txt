@@ -857,3 +857,42 @@ Zopah Palmeraie
 Zougoume
 Zoungbome Kpadjrakanme
 Zouto
+# @repere
+# Quartiers, marchés et repères très cités à Cotonou, Abomey-Calavi et Porto-Novo, postes-frontières et lieux
+# touristiques : noms géographiques publics, ajoutés à la main (absents de la source de 2017 ou écrits autrement).
+Akpakpa
+Ganhi
+Fidjrossè
+Agla
+Vêdoko
+Dantokpa
+Missèbo
+Togbin
+Houéyiho
+Cadjèhoun
+Gbégamey
+Zogbo
+Sainte-Rita
+Saint-Michel
+Étoile Rouge
+Haie Vive
+Jéricho
+Midombo
+Sikècodji
+Akassato
+Tankpè
+Togoudo
+Ouèdo
+PK10
+Sèmè-Kraké
+Hillacondji
+Igolo
+Ganvié
+Djèffa
+Ekpè
+Ouando
+Tokpota
+Houinmè
+Calavi Kpota
+Zopah
+Arconville

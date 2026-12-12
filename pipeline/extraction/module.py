@@ -24,7 +24,7 @@ from pipeline.contract import ErrorCode, Step, fail
 
 BLOCK = "places"
 DEFAULT_BACKEND = "rules"
-BACKENDS = ("rules", "spacy", "transformer", "transformer_int8", "hybrid", "spacy_pretrained")
+BACKENDS = ("rules", "spacy", "transformer", "transformer_raw", "transformer_int8", "hybrid", "spacy_pretrained")
 
 _cache: dict[str, object] = {}
 _fallback_reason: dict[str, str] = {}
@@ -44,6 +44,9 @@ def load_extractor(name: str):
     if name == "transformer":
         from .transformer_ner import TransformerExtractor
         return TransformerExtractor()
+    if name == "transformer_raw":
+        from .transformer_ner import TransformerExtractor
+        return TransformerExtractor(repair=False)
     if name == "transformer_int8":
         from .transformer_ner import TransformerExtractor
         return TransformerExtractor(quantize=True)

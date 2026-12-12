@@ -36,7 +36,8 @@ MAX_LEN = 256  # sous-unités ; une demande dépasse rarement 60
 class TransformerExtractor:
     name = "transformer"
 
-    def __init__(self, model_dir: Path = MODEL_DIR, model=None, tokenizer=None, quantize: bool = False):
+    def __init__(self, model_dir: Path = MODEL_DIR, model=None, tokenizer=None, quantize: bool = False,
+                 repair: bool = True):
         import torch
         from transformers import AutoModelForTokenClassification, AutoTokenizer
 
@@ -50,6 +51,9 @@ class TransformerExtractor:
             # Couches linéaires en entiers 8 bits : moins de mémoire et plus rapide sur CPU, pour une perte à mesurer.
             model = torch.quantization.quantize_dynamic(model.eval(), {torch.nn.Linear}, dtype=torch.qint8)
             self.name = "transformer_int8"
+        if not repair:
+            self.name = self.name + "_raw"
+        self.repair = repair
         self.torch, self.model, self.tokenizer = torch, model.eval(), tokenizer
         self.id2tag = {i: t for i, t in enumerate(TAGS)}
 
@@ -68,10 +72,11 @@ class TransformerExtractor:
             if wid is not None and wid not in word_tag:
                 p, idx = probs[pos].max(-1)
                 word_tag[wid] = (self.id2tag[int(idx)], float(p))
-        return self._decode(text, toks, word_tag)
+        from .postprocess import repair
+        return self._decode(text, toks, word_tag, repair if self.repair else None)
 
     @staticmethod
-    def _decode(text: str, toks, word_tag) -> dict:
+    def _decode(text: str, toks, word_tag, fix=None) -> dict:
         """Regroupe les mots étiquetés en lieux. Un I- sans B- devant ouvre un lieu (lecture tolérante)."""
         ents, cur = [], None
         for i in range(len(toks)):
@@ -87,6 +92,8 @@ class TransformerExtractor:
                 cur = {"label": kind, "start_tok": i, "end_tok": i, "probs": [prob]}
         if cur:
             ents.append(cur)
+        if fix:
+            ents = fix(text, toks, ents)  # corrections après coup (postprocess.py)
         spans = []
         for e in ents:
             start, end = toks[e["start_tok"]][1], toks[e["end_tok"]][2]

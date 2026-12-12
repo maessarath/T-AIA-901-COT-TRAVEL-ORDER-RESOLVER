@@ -35,7 +35,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "data" / "extraction"
 EXTRA_FILE = PLACES_FILE.parent / "extra_places_benin.txt"
 
-PEOPLE = ["Albert", "Nikki", "Grace", "Paul", "Aïcha", "Koffi", "Sena", "Marie", "Lourdes", "Florent"]
+PEOPLE = ["Albert", "Nikki", "Grace", "Paul", "Aïcha", "Koffi", "Sena", "Marie", "Lourdes", "Florent",
+          # noms de famille béninois : ni départ ni destination (« chez Agossou à Bohicon »)
+          "Agossou", "Dossou", "Houngbo", "Zinsou", "Adjovi", "Sossou", "Gbaguidi", "Ahouansou", "Kpadonou", "Akpovi"]
 TIMES = {
     "en": ["tomorrow", "tomorrow morning", "tonight", "on Monday", "next week", "at 8 am", "this weekend",
            "as soon as possible", "on Sunday evening", "on December 24", "in two days"],
@@ -56,7 +58,7 @@ FOREIGN_TEST = ["Toulouse", "Tours", "Port-Boulet", "Kano", "Bamako", "Kumasi", 
 # Graphies réelles d'un lieu, que l'étape 6 doit rendre telles quelles (la normalisation les résout ou les refuse).
 VARIANTS = {
     # noms fongbe (fongbe.bj, « Noms en Fon des villes du Bénin »)
-    "Cotonou": ["Kutɔnu", "Kútɔnú", "Kotonou"], "Porto-Novo": ["Xɔgbonu", "Hogbonou", "Porto Novo"],
+    "Cotonou": ["Kutɔnu", "Kútɔnú", "Kotonou", "Coto", "Cotou"], "Porto-Novo": ["Xɔgbonu", "Hogbonou", "Porto Novo", "Porto"],
     "Abomey": ["Agbomɛ", "Agbomè"], "Ouidah": ["Glexwe", "Gléxwé"],
     # erreurs de reconnaissance vocale relevées par Dara (whisper-small, notebook asr_fra)
     "Parakou": ["Paracou", "Para kou"], "Bohicon": ["Boykon", "Bohikon"], "Natitingou": ["Natitingo", "Nati"],
@@ -91,7 +93,7 @@ def split_places(communes: list[str]) -> tuple[list[str], list[str]]:
 
 
 def split_local(extra: dict[str, list[str]]) -> tuple[list[str], list[str]]:
-    local = sorted(set(extra.get("arrondissement", []) + extra.get("quartier", [])))
+    local = sorted(set(extra.get("arrondissement", []) + extra.get("quartier", []) + extra.get("repere", [])))
     held = set(random.Random(2027).sample(local, len(local) // 5))
     return [p for p in local if p not in held], sorted(held)
 
@@ -161,6 +163,22 @@ def asr_style(annotated: str, lang: str, rng: random.Random) -> str:
     return " ".join("".join(out).split())
 
 
+SMS = [(r"\bje veux\b", "jveux"), (r"\bje suis\b", "jsuis"), (r"\bs'il vous pla[iî]t\b", "svp"),
+       (r"\bs'il te pla[iî]t\b", "stp"), (r"\bbonjour\b", "bjr"), (r"\bsalut\b", "slt"), (r"\bpour\b", "pr"),
+       (r"\baller\b", "alé"), (r"\bdepuis\b", "dpuis"), (r"\bdemain\b", "dmain"), (r"\bcomment\b", "cmt"),
+       (r"\bà\b", "a"), (r"\bquel\b", "kel"), (r"\bplease\b", "pls"), (r"\byou\b", "u"), (r"\bthanks\b", "thx")]
+
+
+def sms_style(annotated: str) -> str:
+    """Style SMS, très courant dans les messages écrits : abréviations, minuscules, sans accents (hors des lieux)."""
+    def fn(t: str) -> str:
+        t = t.lower()
+        for pat, rep in SMS:
+            t = re.sub(pat, rep, t)
+        return t
+    return map_text(annotated, fn)
+
+
 def french_elision(sentence: str) -> str:
     """« de Abomey » → « d'Abomey » ; « de le » n'arrive pas (pas de lieu à article)."""
     return re.sub(r"\b([Dd])e (<(?:Dep|Arr|Via)>)(?=[AEIOUÉÈaeiouéè])", r"\1'\2", sentence)
@@ -168,8 +186,9 @@ def french_elision(sentence: str) -> str:
 
 # ----------------------------------------------------------------------------- génération
 class Filler:
-    def __init__(self, pools: dict[str, list[str]], p_typo=0.0, p_asr=0.0, p_variant=0.0):
+    def __init__(self, pools: dict[str, list[str]], p_typo=0.0, p_asr=0.0, p_variant=0.0, p_sms=0.0, p_la=0.0):
         self.pools, self.p_typo, self.p_asr, self.p_variant = pools, p_typo, p_asr, p_variant
+        self.p_sms, self.p_la = p_sms, p_la
 
     def pick(self, rng: random.Random, exclude: set[str]) -> str:
         r, acc, kind = rng.random(), 0.0, "commune"
@@ -192,13 +211,15 @@ class Filler:
     def fill(self, template: str, lang: str, rng: random.Random) -> str:
         used: set[str] = set()
         values = {}
-        for slot, tag in (("D", "Dep"), ("A", "Arr"), ("V", "Via"), ("X", None), ("N", None)):
+        for slot, tag in (("D", "Dep"), ("A", "Arr"), ("V", "Via"), ("V2", "Via"), ("V3", "Via"), ("X", None), ("N", None)):
             if "{" + slot + "}" not in template:
                 continue
             place = self.pick(rng, used)
             used.add(place)
             place = self.surface(place, rng)
             values[slot] = f"<{tag}>{place}<End{tag}>" if tag else place
+            if tag and lang == "fr" and rng.random() < self.p_la:
+                values[slot] += "-là"  # « je vais à Parakou-là » (français du Bénin)
         values["P"] = rng.choice(PEOPLE)
         values["T"] = rng.choice(TIMES[lang])
         sentence = template.format(**values)
@@ -215,6 +236,8 @@ class Filler:
         sentence = " ".join(sentence.split())
         if rng.random() < self.p_asr:
             return asr_style(sentence, lang, rng)
+        if rng.random() < self.p_sms:
+            return sms_style(sentence)
         return vary_case(sentence, rng)
 
 
@@ -240,6 +263,8 @@ def main() -> None:
     parser.add_argument("--test", type=int, default=300)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--final", action="store_true",
+                        help="modèle livré : aucune réserve, ni de lieux ni de formulations (les jeux de test ne mesurent plus la généralisation)")
     parser.add_argument("--no-holdout", action="store_true",
                         help="modèle livré : aucune commune réservée au test (les jeux de test ne mesurent plus les lieux inédits)")
     args = parser.parse_args()
@@ -248,24 +273,28 @@ def main() -> None:
     extra = _read_list(EXTRA_FILE)
     seen_communes, held_out = split_places(load_place_names())
     seen_local, held_local = split_local(extra)
-    if args.no_holdout:
+    if args.no_holdout or args.final:
         seen_communes, seen_local = load_place_names(), seen_local + held_local
     seen_pools = {"commune": seen_communes, "ambiguous": AMBIGUOUS_PLACES, "local": seen_local,
                   "foreign": FOREIGN_TRAIN, "department": extra.get("departement", [])}
     unseen_pools = {"commune": held_out, "ambiguous": AMBIGUOUS_PLACES, "local": held_local,
                     "foreign": FOREIGN_TEST, "department": extra.get("departement", [])}
     en, fr = split_lists(EN, 11), split_lists(FR, 12)
+    if args.final:  # toutes les formulations dans l'entraînement et la validation
+        for table, split in ((EN, en), (FR, fr)):
+            full = {b: parts["core"] + parts["other"] for b, parts in table.items()}
+            split["train"], split["dev"] = full, full
     bricks = {s: {"en": en[s], "fr": fr[s]} for s in ("train", "dev", "test")}
     seen: set[str] = set()
     mixed = {"en": 0.65, "fr": 0.35}
 
     sets = {
-        "train": generate(args.train, mixed, bricks["train"], Filler(seen_pools, 0.10, 0.12, 0.05), rng, "train", seen),
-        "dev": generate(args.test, mixed, bricks["dev"], Filler(seen_pools, 0.10, 0.12, 0.05), rng, "dev", seen),
+        "train": generate(args.train, mixed, bricks["train"], Filler(seen_pools, 0.10, 0.12, 0.05, 0.08, 0.05), rng, "train", seen),
+        "dev": generate(args.test, mixed, bricks["dev"], Filler(seen_pools, 0.10, 0.12, 0.05, 0.08, 0.05), rng, "dev", seen),
         "test_generated": generate(args.test, {"en": 1}, bricks["test"], Filler(seen_pools), rng, "testgen", seen),
         "test_unseen": generate(args.test, {"en": 1}, bricks["test"], Filler(unseen_pools), rng, "unseen", seen),
         "test_noisy": generate(args.test, {"en": 1}, bricks["test"], Filler(seen_pools, 0.9, 0.5, 0.3), rng, "noisy", seen),
-        "test_fr": generate(args.test, {"fr": 1}, bricks["test"], Filler(seen_pools), rng, "testfr", seen),
+        "test_fr": generate(args.test, {"fr": 1}, bricks["test"], Filler(seen_pools, p_sms=0.15, p_la=0.08), rng, "testfr", seen),
         "test_manual": read_annotated_file(OUT_DIR / "manual_test_en.txt", "manual", "manual"),
         "test_hard": read_annotated_file(OUT_DIR / "manual_hard_test.txt", "hard", "manual"),
         "test_real_fr": read_annotated_file(OUT_DIR / "real_fr_dara.txt", "dara", "teammate"),

@@ -63,3 +63,27 @@ Combien de temps pour aller de <Dep>Ouidah<EndDep> à <Arr>Lokossa<EndArr> ?
 # C4 · un seul lieu
 I need to be in <Arr>Kandi<EndArr> tomorrow.
 Je pars de <Dep>Abomey<EndDep> ce soir.
+# C5b · plusieurs étapes, dans l'ordre du trajet
+Je vais à <Arr>Kétou<EndArr> mais en passant par <Via>Pobè<EndVia> et <Via>Sakété<EndVia>.
+Je pars de <Dep>Cotonou<EndDep> pour <Arr>Parakou<EndArr> en passant par <Via>Bohicon<EndVia>, <Via>Dassa-Zoumè<EndVia> et <Via>Savè<EndVia>.
+I want to go from <Dep>Cotonou<EndDep> to <Arr>Natitingou<EndArr> via <Via>Bohicon<EndVia> and <Via>Parakou<EndVia>.
+From <Dep>Ouidah<EndDep> to <Arr>Lokossa<EndArr> through <Via>Comè<EndVia>, then <Via>Athiémé<EndVia>.
+D'abord <Via>Allada<EndVia>, puis <Via>Bohicon<EndVia>, et enfin <Arr>Abomey<EndArr>, au départ de <Dep>Cotonou<EndDep>.
+# E · français du Bénin, pidgin, SMS, artefacts de traduction
+Je suis sur <Dep>Cotonou<EndDep>, je monte sur <Arr>Parakou<EndArr> demain.
+Je descends sur <Arr>Cotonou<EndArr> depuis <Dep>Natitingou<EndDep> ce soir.
+Je vais à <Arr>Parakou<EndArr>-là depuis <Dep>Bohicon<EndDep>.
+I wan go <Arr>Parakou<EndArr>, I dey <Dep>Cotonou<EndDep>.
+Abeg how I fit reach <Arr>Kandi<EndArr> from <Dep>Malanville<EndDep>?
+I want to go to <Arr>Parakou<EndArr> since <Dep>Cotonou<EndDep>.
+jveux alé a <Arr>parakou<EndArr> dpuis <Dep>kotonou<EndDep> stp
+slt jsuis a <Dep>calavi<EndDep> kel bus pr <Arr>ouidah<EndArr>
+Un zem pour aller d'<Dep>Akpakpa<EndDep> à <Arr>Étoile Rouge<EndArr>.
+Je vais chez Agossou à <Arr>Bohicon<EndArr>, je pars de <Dep>Porto<EndDep>.
+Je suis de Savalou mais je vis à <Dep>Cotonou<EndDep>, je rentre au village à <Arr>Dassa<EndArr> samedi.
+Je veux aller au village.
+Combien pour aller de <Dep>Cotonou<EndDep> à <Arr>Lomé<EndArr> par <Via>Hillacondji<EndVia> ?
+Je veux aller de <Dep>Kutɔnu<EndDep> à <Arr>Xɔgbonu<EndArr>.
+Un taxi-brousse <Dep>Parakou<EndDep>-<Arr>Djougou<EndArr> combien ?
+I am on <Dep>Porto-Novo<EndDep>, I want to go to the market of <Arr>Dantokpa<EndArr>.
+Moi je veux aller à <Arr>Ganvié<EndArr> depuis <Dep>Calavi<EndDep>, hein.
