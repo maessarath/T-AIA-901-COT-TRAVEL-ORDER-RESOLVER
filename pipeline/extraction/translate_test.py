@@ -44,10 +44,11 @@ def translate(texts: list[str], model_name: str, batch: int = 8) -> list[str]:
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(model_name, src_lang="fra_Latn")
-    model = AutoModelForSeq2SeqLM.from_pretrained(model_name).eval()
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model = AutoModelForSeq2SeqLM.from_pretrained(model_name).eval().to(device)
     out = []
     for i in range(0, len(texts), batch):
-        enc = tok(texts[i:i + batch], return_tensors="pt", padding=True, truncation=True, max_length=128)
+        enc = tok(texts[i:i + batch], return_tensors="pt", padding=True, truncation=True, max_length=128).to(device)
         with torch.inference_mode():
             gen = model.generate(**enc, forced_bos_token_id=tok.convert_tokens_to_ids("eng_Latn"),
                                  max_new_tokens=96, num_beams=4)
