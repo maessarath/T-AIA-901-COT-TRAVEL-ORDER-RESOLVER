@@ -4,6 +4,14 @@ pytest>=7.4
 # Entrée micro (étape 1)
 sounddevice>=0.4
 
+# Extraction (étape 6, Mériadeck). Sans ces paquets, l'étape 6 utilise sa base de règles.
+# spaCy est épinglé en 3.7.5 : le Contrôle intelligent des applications de Windows bloque spaCy 3.8.
+torch>=2.2
+transformers>=4.40
+sentencepiece>=0.2
+spacy==3.7.5
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+
 # Modèles (à décommenter par chaque responsable selon ses besoins)
 # torch
 # transformers
