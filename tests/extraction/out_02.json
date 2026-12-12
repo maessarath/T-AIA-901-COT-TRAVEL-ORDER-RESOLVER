@@ -1,0 +1,44 @@
+{
+  "id": "req-0002",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "running",
+  "error": null,
+  "language": {
+    "code": "fra",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "translation_en": {
+    "text": "I would like to go from Porto-Novo to Abomey tomorrow morning.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "cas 2 du cadrage (français traduit)",
+  "places": {
+    "departure": "Porto-Novo",
+    "destination": "Abomey",
+    "via": [],
+    "meta": {
+      "backend": "rules",
+      "spans": [
+        {
+          "text": "Porto-Novo",
+          "start": 24,
+          "end": 34,
+          "label": "DEP"
+        },
+        {
+          "text": "Abomey",
+          "start": 38,
+          "end": 44,
+          "label": "ARR"
+        }
+      ]
+    }
+  }
+}

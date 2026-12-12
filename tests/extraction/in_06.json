@@ -1,0 +1,22 @@
+{
+  "id": "req-0008",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "running",
+  "error": null,
+  "language": {
+    "code": "fra",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "translation_en": {
+    "text": "I want to go from Cotonou to Parakou via Bohicon.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "bonus : étape intermédiaire"
+}

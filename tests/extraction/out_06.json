@@ -1,0 +1,52 @@
+{
+  "id": "req-0008",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "running",
+  "error": null,
+  "language": {
+    "code": "fra",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "translation_en": {
+    "text": "I want to go from Cotonou to Parakou via Bohicon.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "bonus : étape intermédiaire",
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Parakou",
+    "via": [
+      "Bohicon"
+    ],
+    "meta": {
+      "backend": "rules",
+      "spans": [
+        {
+          "text": "Cotonou",
+          "start": 18,
+          "end": 25,
+          "label": "DEP"
+        },
+        {
+          "text": "Parakou",
+          "start": 29,
+          "end": 36,
+          "label": "ARR"
+        },
+        {
+          "text": "Bohicon",
+          "start": 41,
+          "end": 48,
+          "label": "VIA"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "req-0010",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "running",
+  "error": null,
+  "language": {
+    "code": "fon",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "erreur INTERNAL_ERROR : bloc translation_en absent"
+}

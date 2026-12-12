@@ -1,0 +1,47 @@
+{
+  "id": "req-0011",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "running",
+  "error": null,
+  "language": {
+    "code": "fra",
+    "score": 0.99,
+    "supported": true,
+    "method": "text"
+  },
+  "translation_en": {
+    "text": "Je veux aller de Cotonou à Lyon.",
+    "skipped": false,
+    "meta": {
+      "stub": true
+    }
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "texte français (traduction encore factice), ville hors Bénin rendue telle quelle",
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Lyon",
+    "via": [],
+    "meta": {
+      "backend": "rules",
+      "spans": [
+        {
+          "text": "Cotonou",
+          "start": 17,
+          "end": 24,
+          "label": "DEP"
+        },
+        {
+          "text": "Lyon",
+          "start": 27,
+          "end": 31,
+          "label": "ARR"
+        }
+      ]
+    }
+  }
+}

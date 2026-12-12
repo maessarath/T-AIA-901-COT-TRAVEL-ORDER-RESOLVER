@@ -1,0 +1,22 @@
+{
+  "id": "req-0009",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "running",
+  "error": null,
+  "language": {
+    "code": "fra",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "translation_en": {
+    "text": "Can you save me a seat from Cotonou to Save?",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "piège : Savé sans accent et le verbe save"
+}

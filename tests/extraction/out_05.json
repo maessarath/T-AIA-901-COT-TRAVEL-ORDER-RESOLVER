@@ -1,0 +1,47 @@
+{
+  "id": "req-0007",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "error",
+  "error": {
+    "code": "MISSING_PLACE",
+    "step": 6,
+    "message": "Missing departure.",
+    "details": {
+      "missing": [
+        "departure"
+      ]
+    }
+  },
+  "language": {
+    "code": "fon",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "translation_en": {
+    "text": "I want to go to Parakou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "erreur MISSING_PLACE : départ absent",
+  "places": {
+    "departure": null,
+    "destination": "Parakou",
+    "via": [],
+    "meta": {
+      "backend": "rules",
+      "spans": [
+        {
+          "text": "Parakou",
+          "start": 16,
+          "end": 23,
+          "label": "ARR"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "req-0012",
+  "created_at": "2026-11-27T10:15:02Z",
+  "status": "running",
+  "error": null,
+  "language": {
+    "code": "fon",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "translation_en": {
+    "text": "I want to go from the computer to the fridge.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "trace": [],
+  "_test": "erreur MISSING_PLACE : mots courants, aucun lieu (exemple du sujet)"
+}
