@@ -134,6 +134,9 @@ def train(base_model: str, epochs: int, batch_size: int, lr: float, seed: int, o
     model = AutoModelForTokenClassification.from_pretrained(
         base_model, num_labels=len(TAGS), id2label=dict(enumerate(TAGS)), label2id={t: i for i, t in enumerate(TAGS)})
     # Le vocabulaire (250 000 sous-unités) reste figé : 3 fois moins de mémoire, sans perte mesurable sur ce problème.
+    # Transformers 5 charge un modèle dans le format de son fichier : mDeBERTa est publié en 16 bits, et l'entraîner
+    # ainsi sans mise à l'échelle donne une perte « nan ». On entraîne toujours en 32 bits.
+    model.float()
     if freeze_embeddings:
         model.get_input_embeddings().requires_grad_(False)
     device = "cuda" if torch.cuda.is_available() else "cpu"

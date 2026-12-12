@@ -35,6 +35,17 @@ Revue critique de ce qui a été fait le 12 décembre 2026 : chaque faiblesse tr
 | `profile_models.py` | Chargement, latence (médiane, p95) et mémoire, chaque modèle dans un processus neuf. | Règles : 0,4 ms, 1 Mo. spaCy : 5 ms, 251 Mo, 9 s de chargement. |
 | `tests/test_extraction.py` | Les garanties tiennent-elles ? | Aucune formulation de test dans l'entraînement ; aucune phrase commune à deux jeux. |
 
+## 2 ter. Ce que les vérifications ont fait changer
+
+| Constat (mesuré) | Correction |
+|---|---|
+| CheckList v1 : une faute sur un mot ordinaire fait changer d'avis le Transformer dans 26 % des cas | fautes hors des lieux dans 20 % des phrases d'entraînement |
+| Noms composés coupés (« Grand Popo » → « Popo », « so-ava » → « -ava ») | `postprocess.py` : extension au nom connu, mesurée contre `transformer_raw` |
+| « en passant par Pobè et Sakété » : Sakété pris pour le départ par les règles | énumérations dans les règles et les données ; ordre des étapes exigé par la mesure |
+| Français du Bénin, pidgin, SMS absents des données | 470 phrases de ce contexte dans les données, 22 cas écrits à la main |
+| NLLB détruit 12 % des noms de lieux (« Red Star », « the coast », « savvy ») | double lecture (`dual.py`) de la phrase d'origine en français ou en anglais |
+| Le notebook Colab plantait sur mDeBERTa (protobuf trop ancien) et sauvegardait le modèle à chaque époque | `pip install -U`, une configuration en échec n'arrête plus le réglage, une seule sauvegarde |
+
 ## 3. Conception
 
 | # | Faiblesse | Décision |

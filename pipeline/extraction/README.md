@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Lit | `translation_en.text` |
+| Lit | `translation_en.text`, et pour la double lecture `transcription.text` et `language.code` |
 | Écrit | `places` = `{"departure", "destination", "via", "meta"}` |
 | Erreurs possibles | `MISSING_PLACE` (départ ou destination absent) ; `INTERNAL_ERROR` (texte absent) |
 
@@ -39,6 +39,12 @@ Choisis par la variable `EXTRACTION_BACKEND` :
 | `spacy` | `en_core_web_sm` ré-entraîné sur DEP / ARR / VIA : **après** fine-tuning | spaCy 3.7.5 |
 | `transformer` | `xlm-roberta-base` fine-tuné en classification de mots | torch, transformers |
 | `hybrid` | `transformer`, complété par les règles quand il laisse une case vide | torch, transformers |
+| `dual` | `hybrid` lu sur la phrase traduite **et** sur la phrase d'origine (français ou anglais) | torch, transformers |
+| `transformer_raw`, `transformer_int8` | sans corrections après coup ; quantifié en entiers 8 bits (mesures) | torch, transformers |
+
+**Double lecture (`dual`).** La traduction NLLB-200 de l'étape 4 détruit environ 12 % des noms de lieux (mesuré par
+`translate_test.py` : « Étoile Rouge » → *Red Star*, « littoral » → *the coast*, « Savè » → *savvy*). Quand la langue
+d'origine est le français ou l'anglais, l'étape lit aussi `transcription.text` et garde les lieux trouvés dans l'original.
 
 Si le modèle demandé ne se charge pas (paquet absent, modèle non entraîné), l'étape prend `rules` et l'écrit dans
 `places.meta.fallback` : le pipeline ne s'arrête jamais à cause de l'étape 6.
@@ -86,6 +92,11 @@ Résultats : [docs/extraction/benchmark.md](../../docs/extraction/benchmark.md) 
 | `spacy_ner.py` | modèle 2 : spaCy avant / après fine-tuning, entraînement |
 | `transformer_ner.py` | modèle 3 : XLM-RoBERTa, entraînement et décodage IOB |
 | `hybrid.py` | modèle 3 complété par les règles |
+| `dual.py` | double lecture : phrase traduite et phrase d'origine |
+| `postprocess.py` | corrections après coup : noms composés coupés, particule « -là », mots courants |
+| `phrasing.py` | briques du générateur compositionnel (anglais, français, français du Bénin, pidgin, SMS) |
+| `checklist.py`, `compare.py`, `chain.py`, `calibration.py`, `profile_models.py` | comportement, McNemar, chaîne avec la normalisation, étalonnage, coût CPU |
+| `translate_test.py` | jeu de test traduit par NLLB-200 (vrai chemin du pipeline) |
 | `dataset.py`, `text_utils.py` | annotation → IOB, découpage en mots |
 | `generate.py` | génération des données d'entraînement et de test |
 | `evaluate.py`, `batch.py` | benchmark ; format du sujet |
