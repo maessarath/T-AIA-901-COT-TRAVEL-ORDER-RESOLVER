@@ -57,7 +57,7 @@ spaCy est épinglé en **3.7.5** : le Contrôle intelligent des applications de 
 python -m pipeline.extraction.generate          # régénère data/extraction/*.jsonl (graine fixe)
 python -m pipeline.extraction.spacy_ner         # ≈ 10 min sur CPU → models/extraction/spacy/
 python -m pipeline.extraction.generate --final --out-dir data/extraction/final  # données du modèle livré
-python -m pipeline.extraction.transformer_ner --no-freeze   # ≈ 6 min sur GPU T4 → models/extraction/transformer/
+python -m pipeline.extraction.transformer_ner --no-freeze --data-dir data/extraction/final   # ≈ 6 min sur GPU T4 → models/extraction/transformer/
 python -m pipeline.extraction.evaluate --backends rules spacy_pretrained spacy transformer hybrid \
        --table docs/extraction/benchmark.md
 ```

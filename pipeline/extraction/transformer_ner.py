@@ -119,7 +119,8 @@ def _encode(tokenizer, records: list[dict]) -> list[dict]:
 
 
 def train(base_model: str, epochs: int, batch_size: int, lr: float, seed: int, out_dir: Path = MODEL_DIR,
-          tag: str = "transformer", freeze_embeddings: bool = True, save: bool = True) -> dict:
+          tag: str = "transformer", freeze_embeddings: bool = True, save: bool = True,
+          data_dir: Path = DATA_DIR) -> dict:
     import torch
     from torch.utils.data import DataLoader
     from transformers import (AutoModelForTokenClassification, AutoTokenizer, DataCollatorForTokenClassification,
@@ -128,8 +129,8 @@ def train(base_model: str, epochs: int, batch_size: int, lr: float, seed: int, o
 
     random.seed(seed)
     torch.manual_seed(seed)
-    train_recs = read_jsonl(DATA_DIR / "train.jsonl")
-    dev_recs = read_jsonl(DATA_DIR / "dev.jsonl")
+    train_recs = read_jsonl(data_dir / "train.jsonl")
+    dev_recs = read_jsonl(data_dir / "dev.jsonl")
     tokenizer = AutoTokenizer.from_pretrained(base_model)
     model = AutoModelForTokenClassification.from_pretrained(
         base_model, num_labels=len(TAGS), id2label=dict(enumerate(TAGS)), label2id={t: i for i, t in enumerate(TAGS)})
@@ -206,10 +207,12 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=8e-5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out-dir", type=Path, default=MODEL_DIR)
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR, help="dossier de train.jsonl et dev.jsonl")
     parser.add_argument("--tag", default="transformer", help="préfixe du rapport docs/extraction/results/<tag>_training.json")
     parser.add_argument("--no-freeze", action="store_true", help="entraîne aussi le vocabulaire (GPU conseillé)")
     args = parser.parse_args()
-    train(args.base_model, args.epochs, args.batch_size, args.lr, args.seed, args.out_dir, args.tag, not args.no_freeze)
+    train(args.base_model, args.epochs, args.batch_size, args.lr, args.seed, args.out_dir, args.tag, not args.no_freeze,
+          data_dir=args.data_dir)
 
 
 if __name__ == "__main__":

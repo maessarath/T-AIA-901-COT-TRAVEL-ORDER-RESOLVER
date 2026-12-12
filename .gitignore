@@ -27,3 +27,6 @@ models/
 .idea/
 .DS_Store
 *.log
+
+# Données du modèle livré, régénérables (generate --final)
+data/extraction/final/
