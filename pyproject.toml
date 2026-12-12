@@ -1,0 +1,8 @@
+[project]
+name = "travel-order-resolver"
+version = "0.1.0"
+description = "Demande de trajet vocale ou écrite au Bénin : langue, compréhension, itinéraire, réponse en texte et en voix."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
