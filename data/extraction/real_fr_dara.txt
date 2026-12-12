@@ -1,0 +1,36 @@
+# Jeu de test indépendant : les 30 phrases écrites par Dara pour le test final de l'ASR français
+# (branche dara, data/fr_bj_voyage/fr_bj_voyage.csv). Phrases d'un coéquipier, pas du générateur :
+# jamais utilisées pour l'entraînement ni pour régler l'extraction.
+# Réannotées selon la convention de l'étape 6 : un lieu hors du référentiel (Godomey, Ganhi, Dantokpa, Savalou)
+# est quand même un départ ou une destination ; c'est la normalisation qui le refuse.
+Je veux aller de <Dep>Cotonou<EndDep> à <Arr>Parakou<EndArr> demain matin.
+Je voudrais un billet de <Dep>Porto-Novo<EndDep> pour <Arr>Cotonou<EndArr> ce soir.
+Comment aller d'<Dep>Abomey-Calavi<EndDep> à <Arr>Ouidah<EndArr> ?
+Je pars d'<Dep>Abomey<EndDep> pour <Arr>Bohicon<EndArr> samedi.
+Je dois être à <Arr>Natitingou<EndArr> lundi, je pars de <Dep>Djougou<EndDep>.
+Y a-t-il un bus de <Dep>Lokossa<EndDep> vers <Arr>Allada<EndArr> ce matin ?
+Réserve-moi une place de <Dep>Kandi<EndDep> à <Arr>Malanville<EndArr>, s'il te plaît.
+Je voudrais rejoindre <Arr>Savè<EndArr> en partant de <Dep>Dassa-Zoumè<EndDep>.
+Un aller simple de <Dep>Pobè<EndDep> à <Arr>Kétou<EndArr>, s'il vous plaît.
+Je veux quitter <Dep>Parakou<EndDep> pour <Arr>Cotonou<EndArr> le 24 décembre.
+Quel est le trajet le plus rapide de <Dep>Bohicon<EndDep> à <Arr>Porto-Novo<EndArr> ?
+Mon frère part de <Dep>Ouidah<EndDep> et va à <Arr>Lokossa<EndArr> vendredi.
+Je cherche un car de <Dep>Malanville<EndDep> à <Arr>Kandi<EndArr> pour demain.
+Je vais d'<Dep>Allada<EndDep> à <Arr>Abomey-Calavi<EndArr> cet après-midi.
+Il me faut un billet de <Dep>Kétou<EndDep> à <Arr>Pobè<EndArr> pour la semaine prochaine.
+Je pars de <Dep>Dassa-Zoumè<EndDep> et je descends à <Arr>Abomey<EndArr>.
+Peux-tu me trouver un trajet de <Dep>Savè<EndDep> à <Arr>Djougou<EndArr> ?
+Je veux aller à <Arr>Natitingou<EndArr> depuis <Dep>Parakou<EndDep>.
+Mon père arrive de <Dep>Porto-Novo<EndDep>, il va à <Arr>Ouidah<EndArr>.
+De <Dep>Cotonou<EndDep> à <Arr>Abomey-Calavi<EndArr>, combien de temps faut-il ?
+Je rentre de <Dep>Djougou<EndDep> à <Arr>Natitingou<EndArr> ce soir.
+Un aller-retour d'<Dep>Abomey<EndDep> à <Arr>Bohicon<EndArr>, s'il vous plaît.
+Je voudrais partir de <Dep>Lokossa<EndDep> pour aller à <Arr>Dassa-Zoumè<EndArr>.
+Je suis à <Dep>Kandi<EndDep> et je veux aller à <Arr>Savè<EndArr>.
+Je veux aller à <Arr>Allada<EndArr>.
+Je veux réserver un billet pour demain matin.
+Quel est le prochain départ, s'il vous plaît ?
+Je veux aller au marché de <Arr>Dantokpa<EndArr>.
+Je pars de <Dep>Godomey<EndDep> pour aller à <Arr>Ganhi<EndArr>.
+Merci, ce sera tout pour aujourd'hui.
+Je veux aller à <Arr>Savalou<EndArr>.

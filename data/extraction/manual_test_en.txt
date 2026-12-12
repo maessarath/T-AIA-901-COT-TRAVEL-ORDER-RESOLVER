@@ -1,0 +1,46 @@
+# Jeu de TEST écrit à la main (anglais, villes du Bénin).
+# Ne JAMAIS l'utiliser pour l'entraînement.
+# Format du bootstrap : <Dep>…<EndDep>, <Arr>…<EndArr>, <Via>…<EndVia>.
+# Phrases écrites comme des sorties de traduction automatique, avec des pièges :
+# Comè/Savé sans accent (« Come », « Save »), Nikki (prénom et ville), minuscules, ordre inversé.
+# À compléter par toute l'équipe (chacun écrit différemment) et par de vraies sorties de l'étape 4.
+I want to go from <Dep>Cotonou<EndDep> to <Arr>Parakou<EndArr>.
+How do I get to <Arr>Natitingou<EndArr> from <Dep>Parakou<EndDep>?
+I would like to go from <Dep>Porto-Novo<EndDep> to <Arr>Abomey<EndArr> tomorrow morning.
+one ticket <Dep>cotonou<EndDep> <Arr>bohicon<EndArr> please
+I'm in <Dep>Ouidah<EndDep>, take me to <Arr>Grand-Popo<EndArr>.
+Is there a nice bus to <Arr>Come<EndArr> from <Dep>Lokossa<EndDep>?
+I want to come to <Arr>Djougou<EndArr> from <Dep>Bassila<EndDep>.
+Please save me a seat to <Arr>Save<EndArr>, I am leaving <Dep>Dassa-Zoume<EndDep> tonight.
+My friend Nikki lives in <Arr>Kandi<EndArr> and I start in <Dep>Malanville<EndDep>.
+I need to be in <Arr>Abomey-Calavi<EndArr> before noon, I am currently at <Dep>Allada<EndDep>.
+From <Dep>N'Dali<EndDep> to <Arr>Nikki<EndArr> by road.
+To <Arr>Parakou<EndArr>, from <Dep>Cotonou<EndDep>.
+I want to go to <Arr>Kétou<EndArr>.
+I am leaving <Dep>Pobè<EndDep> tomorrow.
+What is the fastest way from <Dep>Sèmè-Kpodji<EndDep> to <Arr>Ouidah<EndArr> through <Via>Cotonou<EndVia>?
+we are in <Dep>tanguieta<EndDep> and want to reach <Arr>natitingou<EndArr>
+<Dep>Bohicon<EndDep> - <Arr>Savalou<EndArr>, two tickets.
+Can I travel to <Arr>Lyon<EndArr> from <Dep>Cotonou<EndDep>?
+I'd like to visit Albert in <Arr>Djougou<EndArr>, leaving from <Dep>Parakou<EndDep>.
+Train from <Dep>Cotonou<EndDep> to <Arr>Porto Novo<EndArr> at 8 am.
+Departure: <Dep>Lokossa<EndDep>. Destination: <Arr>Aplahoué<EndArr>.
+I'm stuck in <Dep>Kandi<EndDep>, I need to get home to <Arr>Cotonou<EndArr>.
+Is there a way to get from <Dep>Glazoue<EndDep> to <Arr>Save<EndArr> on Sunday?
+I want to go to <Arr>Parakou<EndArr> from <Dep>Cotonou<EndDep> and stop in <Via>Dassa-Zoumè<EndVia>.
+My mother is in <Arr>Ouidah<EndArr>; I am in <Dep>Cotonou<EndDep> and I want to join her.
+<Arr>Grand Popo<EndArr> from <Dep>Ouidah<EndDep> please.
+I want a ticket for <Arr>Malanville<EndArr>, I live in <Dep>Kandi<EndDep>.
+how can i go to <Arr>come<EndArr> from <Dep>cotonou<EndDep>
+Leaving <Dep>Abomey<EndDep> this evening, arriving in <Arr>Bohicon<EndArr>.
+I would like to go from <Dep>Savalou<EndDep> to <Arr>Bantè<EndArr> next week.
+<Dep>Cotonou<EndDep> is where I am, I want to go to <Arr>Porto-Novo<EndArr>.
+Please help me go to <Arr>Natitingou<EndArr>, I'm coming from <Dep>Djougou<EndDep>.
+Is it far from <Dep>Parakou<EndDep> to <Arr>Kandi<EndArr>?
+I want to go to the city of <Arr>Lokossa<EndArr> from the town of <Dep>Comè<EndDep>.
+I want to go to <Arr>Ouidah<EndArr> with Grace from <Dep>Allada<EndDep>.
+Tomorrow I go to <Arr>Pobè<EndArr>, I am now in <Dep>Sakété<EndDep>.
+I want to leave <Dep>Cotonou<EndDep> and go to <Arr>Grand-Popo<EndArr> through <Via>Ouidah<EndVia>.
+hello i want to go from <Dep>porto-novo<EndDep> to <Arr>cotonou<EndArr>
+I need two seats for <Arr>Parakou<EndArr> out of <Dep>Bohicon<EndDep>.
+Nikki and I want to go from <Dep>Kandi<EndDep> to <Arr>Banikoara<EndArr>.

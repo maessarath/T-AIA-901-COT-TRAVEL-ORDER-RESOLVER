@@ -1,0 +1,65 @@
+# Jeu de test « cas difficiles » écrit à la main, une phrase par cas de docs/extraction/cas_particuliers.md.
+# Jamais utilisé pour l'entraînement ni pour régler les règles.
+# Format du bootstrap : <Dep>…<EndDep>, <Arr>…<EndArr>, <Via>…<EndVia>. Un lieu sans balise n'est ni départ ni destination.
+#
+# A3 · transcription vocale
+uh i want to go to <Arr>parakou<EndArr> from um <Dep>cotonou<EndDep>
+so so i need to to get to <Arr>natitingou<EndArr> leaving <Dep>djougou<EndDep> tomorrow
+euh je veux aller euh à <Arr>bohicon<EndArr> depuis <Dep>abomey calavi<EndDep>
+# A4 · e-mail
+Hello, I hope you are well. I am currently in <Dep>Lokossa<EndDep>. Next Friday I must attend a wedding in <Arr>Ouidah<EndArr>. Can you suggest a route? Best regards, Albert
+Bonjour, je suis à <Dep>Kandi<EndDep> pour le travail. Je dois rentrer à <Arr>Porto-Novo<EndArr> samedi. Merci, Grace
+# A5 / A6 · français, mélange
+I want to go from <Dep>Cotonou<EndDep> à <Arr>Parakou<EndArr> tomorrow.
+Je voudrais un billet de <Dep>Savè<EndDep> à <Arr>Dassa-Zoumè<EndArr>.
+Comment me rendre à <Arr>Malanville<EndArr> depuis <Dep>Kandi<EndDep> ?
+A quelle heure il y a-t-il des trains vers <Arr>Parakou<EndArr> en partant de <Dep>Bohicon<EndDep> ?
+# A9 · flèches et symboles
+<Dep>Cotonou<EndDep> -> <Arr>Parakou<EndArr>
+<Dep>Ouidah<EndDep> / <Arr>Allada<EndArr> tomorrow
+<Dep>Pobè<EndDep> → <Arr>Kétou<EndArr> s'il vous plaît
+# A10 · majuscules
+I WANT TO GO FROM <Dep>NATITINGOU<EndDep> TO <Arr>TANGUIÉTA<EndArr>
+# B2 / B3 · mots anglais et prénoms
+I will come back to <Arr>Comè<EndArr> from <Dep>Grand-Popo<EndDep> on Sunday.
+Please save my seat, I go from <Dep>Savè<EndDep> to <Arr>Glazoué<EndArr>.
+My friend Nikki lives in <Arr>Nikki<EndArr>, I am leaving <Dep>Parakou<EndDep> to see her.
+Can Paul go from <Dep>ze<EndDep> to <Arr>allada<EndArr>?
+# B6 · villes françaises (format du sujet)
+Comment me rendre à <Arr>Port-Boulet<EndArr> depuis <Dep>Tours<EndDep> ?
+Je veux aller voir mon ami Albert à <Arr>Tours<EndArr> en partant de <Dep>Bordeaux<EndDep>.
+Je voudrais un billet <Dep>Toulouse<EndDep> <Arr>Paris<EndArr>.
+# B7 / B8 · département, arrondissement, quartier
+I want to go from <Dep>Akpakpa<EndDep> to <Arr>Godomey<EndArr>.
+Je pars de <Dep>Cadjèhoun<EndDep> pour aller à <Arr>Ganvié<EndArr>.
+Is there a bus from the <Dep>Borgou<EndDep> region to <Arr>Cotonou<EndArr>?
+# B9 / B12 · pas des lieux (aucun couple attendu)
+I want to go from the computer to the fridge.
+Je veux aller de l'ordinateur au frigo.
+How do I get from work to the airport?
+Je vais du bureau à la maison ce soir.
+Take me to the market please.
+# C5 · étapes
+First I go from <Dep>Cotonou<EndDep> to <Via>Bohicon<EndVia>, then to <Arr>Parakou<EndArr>.
+Je veux aller de <Dep>Porto-Novo<EndDep> à <Arr>Natitingou<EndArr> avec un arrêt à <Via>Dassa-Zoumè<EndVia>.
+# C6 · aller-retour
+Round trip <Dep>Cotonou<EndDep> <Arr>Ouidah<EndArr> on Saturday.
+I want to go to <Arr>Abomey<EndArr> and come back to <Dep>Bohicon<EndDep> in the evening.
+Aller-retour <Dep>Parakou<EndDep> <Arr>Djougou<EndArr> demain.
+# C7 · négation, correction
+I want to go to Kandi, sorry, I mean <Arr>Kalalé<EndArr>, from <Dep>Parakou<EndDep>.
+Not to Ouidah but to <Arr>Grand-Popo<EndArr>, I'm leaving from <Dep>Cotonou<EndDep>.
+Je ne vais pas à Lokossa, je vais à <Arr>Aplahoué<EndArr> depuis <Dep>Dogbo<EndDep>.
+# C8 · lieux hors du trajet
+I'm originally from Ouidah but I live in <Dep>Cotonou<EndDep>, how do I get to <Arr>Djougou<EndArr>?
+My mother lives in Lokossa. I need to go from <Dep>Bohicon<EndDep> to <Arr>Savalou<EndArr>.
+I want to travel from <Dep>Cotonou<EndDep> to <Arr>Parakou<EndArr> avoiding Bohicon.
+Ma sœur habite à Abomey, mais je voyage de <Dep>Kétou<EndDep> à <Arr>Pobè<EndArr>.
+# C10 · distance ou durée
+How far is <Arr>Parakou<EndArr> from <Dep>Cotonou<EndDep>?
+Combien de temps pour aller de <Dep>Ouidah<EndDep> à <Arr>Lokossa<EndArr> ?
+# C11 · trois lieux sans indice
+<Dep>Cotonou<EndDep> <Via>Bohicon<EndVia> <Arr>Parakou<EndArr>
+# C4 · un seul lieu
+I need to be in <Arr>Kandi<EndArr> tomorrow.
+Je pars de <Dep>Abomey<EndDep> ce soir.
