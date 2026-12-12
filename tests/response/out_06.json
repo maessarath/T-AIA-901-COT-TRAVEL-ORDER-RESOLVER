@@ -38,6 +38,7 @@
   },
   "trace": [],
   "answer": {
-    "text_en": "I am missing your departure or destination city."
+    "text_en": "I am missing your departure or destination city.",
+    "text_en_masked": "I am missing your departure or destination city."
   }
 }

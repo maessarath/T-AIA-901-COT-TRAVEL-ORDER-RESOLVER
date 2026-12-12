@@ -46,6 +46,7 @@
   },
   "trace": [],
   "answer": {
-    "text_en": "I do not know the city \"Lyon\" in Benin. Please check the name."
+    "text_en": "I do not know the city \"Lyon\" in Benin. Please check the name.",
+    "text_en_masked": "I do not know the city \"Lyon\" in Benin. Please check the name."
   }
 }

@@ -1,4 +1,4 @@
-"""Rédaction de la réponse : paires d'exemples, règle des distances, marqueurs <LOC_n>."""
+"""Rédaction de la réponse : paires d'exemples, règle des distances, balises <LOC_identifiant>."""
 import json
 from pathlib import Path
 
@@ -10,6 +10,13 @@ from pipeline.contract import new_request
 
 PAIRS = Path(__file__).parent / "response"
 PAIR_IDS = sorted(p.stem[3:] for p in PAIRS.glob("in_*.json"))
+TEST_PLACES = PAIRS / "places_test.csv"  # extrait de data/places_benin.csv : identifiants réels
+
+
+@pytest.fixture(autouse=True)
+def test_referential(monkeypatch):
+    """Les balises ne dépendent pas de la présence du référentiel complet sur la branche."""
+    monkeypatch.setattr(response, "PLACES_FILE", TEST_PLACES)
 
 
 @pytest.mark.parametrize("pair", PAIR_IDS)
@@ -115,19 +122,58 @@ def test_missing_route_gives_generic_message():
     assert req["answer"]["text_en"] == messages.error_message("INTERNAL_ERROR")
 
 
-# ---------------------------------------------------------------------- marqueurs <LOC_n>
-def test_mask_places_numbers_by_appearance_and_keeps_compound_names():
+# ---------------------------------------------------------------------- balises <LOC_identifiant>
+def test_mask_places_tags_each_place_with_its_id_and_keeps_compound_names():
     text = "Your route: Abomey-Calavi, Abomey, Cotonou, Abomey (about 120 km)."
-    masked, loc_map = response.mask_places(text, ["Abomey", "Cotonou", "Abomey-Calavi"])
-    assert masked == "Your route: <LOC_1>, <LOC_2>, <LOC_3>, <LOC_2> (about 120 km)."
-    assert loc_map == {"<LOC_1>": "Abomey-Calavi", "<LOC_2>": "Abomey", "<LOC_3>": "Cotonou"}
+    masked, untagged = response.mask_places(text, ["Abomey", "Cotonou", "Abomey-Calavi"])
+    assert masked == ("Your route: <LOC_BEN.003.001>, <LOC_BEN.012.001>, <LOC_BEN.008.001>, <LOC_BEN.012.001> "
+                      "(about 120 km).")
+    assert untagged == []
 
 
-def test_unmask_places_restores_names_even_if_markers_are_altered():
-    loc_map = {"<LOC_1>": "Cotonou", "<LOC_2>": "Dassa-Zoumè"}
-    translated = "« … » < LOC_1 > « … » <loc_2> « … » <LOC_9>"
-    assert response.unmask_places(translated, loc_map) == "« … » Cotonou « … » Dassa-Zoumè « … » <LOC_9>"
+def test_place_without_id_stays_in_clear():
+    masked, untagged = response.mask_places("Your route: Cotonou, Godomey.", ["Cotonou", "Godomey"])
+    assert masked == "Your route: <LOC_BEN.008.001>, Godomey."
+    assert untagged == ["Godomey"]
+
+
+def test_unmask_places_restores_official_names_even_if_tags_are_altered():
+    translated = ("« … » < LOC_BEN.008.001 > « … » <loc_ben_005_002> « … » <LOC_BEN. 004. 005> "
+                  "« … » <LOC_BEN.099.001>")
+    assert response.unmask_places(translated) == "« … » Cotonou « … » Dassa-Zoumè « … » Parakou « … » <LOC_BEN.099.001>"
+
+
+def test_route_answer_round_trip():
+    req = json.loads((PAIRS / "in_01.json").read_text(encoding="utf-8"))
+    answer = response.run(req)["answer"]
+    assert "<LOC_BEN.005.002>" in answer["text_en_masked"] and "Dassa-Zoumè" not in answer["text_en_masked"]
+    assert response.unmask_places(answer["text_en_masked"]) == answer["text_en"]
+
+
+def test_error_answer_is_not_tagged():
+    req = json.loads((PAIRS / "in_03.json").read_text(encoding="utf-8"))
+    answer = response.run(req)["answer"]
+    assert answer["text_en_masked"] == answer["text_en"]
 
 
 def test_mask_without_places_is_identity():
-    assert response.mask_places("I did not understand.", []) == ("I did not understand.", {})
+    assert response.mask_places("I did not understand.", []) == ("I did not understand.", [])
+
+
+def test_place_ids_keep_the_coarsest_level_and_skip_homonyms(tmp_path):
+    places = tmp_path / "places.csv"
+    places.write_text("id,level,name,department,commune,arrondissement,aliases\n"
+                      "BEN.006,departement,Mono,Mono,,,\n"
+                      "BEN.006.009,commune,Mono,Mono,Mono,,\n"
+                      "BEN.001.001,commune,Homonyme,Alibori,Homonyme,,\n"
+                      "BEN.002.001,commune,Homonyme,Atacora,Homonyme,,\n"
+                      "BEN.006.009.001,arrondissement,FIN,Mono,Mono,,\n", encoding="utf-8")
+    assert response.place_ids(places) == {"Mono": "BEN.006"}
+    assert response.names_by_id(places)["BEN.002.001"] == "Homonyme"
+
+
+def test_missing_referential_means_no_tags(tmp_path, monkeypatch):
+    monkeypatch.setattr(response, "PLACES_FILE", tmp_path / "absent.csv")
+    req = json.loads((PAIRS / "in_01.json").read_text(encoding="utf-8"))
+    answer = response.run(req)["answer"]
+    assert answer["text_en_masked"] == answer["text_en"]

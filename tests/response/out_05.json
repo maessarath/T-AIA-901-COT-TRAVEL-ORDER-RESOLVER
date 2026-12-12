@@ -53,6 +53,7 @@
   },
   "trace": [],
   "answer": {
-    "text_en": "I could not find a route between these two cities."
+    "text_en": "I could not find a route between these two cities.",
+    "text_en_masked": "I could not find a route between these two cities."
   }
 }

@@ -33,6 +33,7 @@
   },
   "trace": [],
   "answer": {
-    "text_en": "I did not understand a trip request. Tell me where you leave from and where you want to go."
+    "text_en": "I did not understand a trip request. Tell me where you leave from and where you want to go.",
+    "text_en_masked": "I did not understand a trip request. Tell me where you leave from and where you want to go."
   }
 }
