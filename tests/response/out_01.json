@@ -59,6 +59,11 @@
   },
   "trace": [],
   "answer": {
-    "text_en": "Your route: Cotonou, Bohicon, Dassa-Zoumè, Parakou (about 415 km)."
+    "text_en": "Your route: Cotonou, Bohicon, Dassa-Zoumè, Parakou. The estimated total distance is about 415 km. If you leave now (10:00), you will arrive around 16:55 on 11/12/2026, at an average speed of 60 km/h.",
+    "meta": {
+      "departure_time": "2026-12-11T10:00:00+01:00",
+      "arrival_time": "2026-12-11T16:55:00+01:00",
+      "average_speed_kmh": 60.0
+    }
   }
 }

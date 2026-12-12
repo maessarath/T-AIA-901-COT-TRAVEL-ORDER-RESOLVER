@@ -49,9 +49,57 @@ def test_format_distance(km, expected):
     assert response.format_distance(km) == expected
 
 
-def test_route_sentence_matches_current_orchestrator_text():
-    path = ["Cotonou", "Bohicon", "Dassa-Zoumè", "Parakou"]
-    assert response.route_sentence(path, 415) == messages.route_message(path, 415)
+DEPARTURE = response.departure_time("2026-12-11T09:02:00Z")  # 10:02 au Bénin
+
+
+def test_route_sentence_cites_every_node_and_the_arrival():
+    path = ["Cotonou", "Abomey-Calavi", "Allada", "Bohicon"]
+    arrival = response.arrival_time(DEPARTURE, 133, 60)
+    assert response.route_sentence(path, 133, DEPARTURE, arrival, 60) == (
+        "Your route: Cotonou, Abomey-Calavi, Allada, Bohicon. The estimated total distance is about 133 km. "
+        "If you leave now (10:02), you will arrive around 12:15 on 11/12/2026, at an average speed of 60 km/h.")
+
+
+def test_very_close_destination_sentence():
+    text = response.route_sentence(["Cotonou", "Cotonou"], 0.01, DEPARTURE, DEPARTURE, 60)
+    assert "The destination is very close." in text and "distance is very close" not in text
+
+
+def test_departure_is_benin_time_to_the_minute():
+    assert response.departure_time("2026-12-11T09:02:59Z").isoformat() == "2026-12-11T10:02:00+01:00"
+    assert response.departure_time("2026-12-11T23:30:00Z").strftime("%d/%m/%Y %H:%M") == "12/12/2026 00:30"
+
+
+def test_departure_falls_back_to_now():
+    assert response.departure_time(None).tzinfo is response.BENIN_TIME
+    assert response.departure_time("pas une date").tzinfo is response.BENIN_TIME
+
+
+@pytest.mark.parametrize("km, speed, expected", [
+    (60, 60, "11/12/2026 11:02"),
+    (0.5, 60, "11/12/2026 10:03"),      # 30 s : la demi-minute est arrondie vers le haut
+    (0.4, 60, "11/12/2026 10:02"),      # 24 s
+    (900, 60, "12/12/2026 01:02"),      # on change de jour : la date d'arrivée suit
+    (15, 15, "11/12/2026 11:02"),
+])
+def test_arrival_time(km, speed, expected):
+    assert response.arrival_time(DEPARTURE, km, speed).strftime("%d/%m/%Y %H:%M") == expected
+
+
+def test_speed_setting():
+    assert response.speed_from_env(None) == response.DEFAULT_SPEED_KMH == 60
+    assert response.speed_from_env("45.5") == 45.5
+    for bad in ("0", "-10", "vite", "nan"):
+        with pytest.raises(ValueError):
+            response.speed_from_env(bad)
+
+
+def test_answer_meta_keeps_canonical_values():
+    req = {"created_at": "2026-12-11T09:02:00Z", "error": None,
+           "route": {"path": ["Cotonou", "Ouidah"], "distance_km": 42}}
+    meta = response.run(req)["answer"]["meta"]
+    assert meta == {"departure_time": "2026-12-11T10:02:00+01:00", "arrival_time": "2026-12-11T10:44:00+01:00",
+                    "average_speed_kmh": 60.0}
 
 
 # ---------------------------------------------------------------------- run() ne lève jamais
