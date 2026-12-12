@@ -6,7 +6,7 @@
 |---|---|
 | Place | entre l'étape 10 (chemin) et l'étape 11 (traduction vers la langue de l'utilisateur) |
 | Lit | `route` ou `error` ; `created_at` (heure de la demande) |
-| Écrit | `answer` = `{"text_en"}`, plus `meta` pour un trajet (valeurs canoniques) |
+| Écrit | `answer` = `{"text_en", "text_en_masked"}`, plus `meta` pour un trajet (valeurs canoniques) |
 | Erreurs possibles | aucune : un texte est toujours produit |
 
 Le contrat est celui de la rédaction dans le cadrage v1.0 (§5.2). Aujourd'hui, l'orchestrateur rédige lui-même
@@ -65,18 +65,41 @@ Les bornes sont testées dans `tests/test_response.py`.
 
 ## Noms de lieux protégés pendant la traduction
 
-`mask_places(text, places)` remplace chaque nom de lieu par `<LOC_1>`, `<LOC_2>`… dans l'ordre d'apparition et
-renvoie la table de correspondance. `unmask_places(text, loc_map)` réinsère les noms après la traduction, même si
-le traducteur a modifié l'écriture du marqueur (« < LOC_1 > », « <loc_1> »).
+Chaque lieu du chemin est remplacé par une balise qui porte son identifiant du référentiel partagé
+(`data/places_benin.csv`, livré avec la normalisation). Le nom se déduit de la balise seule : aucune table de
+correspondance ne circule avec le texte.
 
-```python
-mask_places("Your route: Cotonou, Abomey-Calavi (about 18 km).", ["Cotonou", "Abomey-Calavi"])
-# ("Your route: <LOC_1>, <LOC_2> (about 18 km).", {"<LOC_1>": "Cotonou", "<LOC_2>": "Abomey-Calavi"})
+| Champ de `answer` | Contenu |
+|---|---|
+| `text_en` | phrase lisible, noms en clair |
+| `text_en_masked` | même phrase, lieux balisés : le texte à traduire |
+
+```text
+text_en         Your route: Cotonou, Bohicon, Dassa-Zoumè, Parakou. The estimated total distance is about 415 km. …
+text_en_masked  Your route: <LOC_BEN.008.001>, <LOC_BEN.012.003>, <LOC_BEN.005.002>, <LOC_BEN.004.005>. The …
 ```
 
-Ces fonctions ne sont pas encore appelées par `run()` : les champs du bloc `answer` qui porteraient le texte
-masqué et la table (par exemple `text_en_masked` et `loc_map`) restent à valider avec David (étape 11). Le contrat
-ne change donc pas.
+Pour la traduction (étape 11) :
+
+1. traduire `text_en_masked` sans toucher aux balises ;
+2. appeler `unmask_places(texte_traduit)` : chaque balise redevient le nom officiel lu dans le référentiel.
+
+`unmask_places` tolère les retouches courantes du traducteur (« < LOC_BEN.008.001 > », « <loc_ben.008.001> »,
+« <LOC_BEN_008_001> », « <LOC_BEN. 008. 001> »). Une balise d'identifiant inconnu reste telle quelle, pour que
+l'erreur se voie.
+
+Règles :
+
+- seuls les départements et les communes reçoivent une balise (niveaux des nœuds du graphe en v1) ;
+- un nom présent à deux niveaux garde le plus large, comme à la normalisation ; deux lieux du même niveau et du même
+  nom ne reçoivent pas de balise ;
+- un lieu absent du référentiel reste en clair : tant que le graphe n'utilise pas le référentiel, un nœud mal
+  orthographié n'est pas protégé ;
+- référentiel absent (cette branche seule, avant la fusion avec la normalisation) : aucune balise,
+  `text_en_masked` = `text_en`. Les tests utilisent un extrait du référentiel (`tests/response/places_test.csv`).
+
+Les phrases d'erreur ne sont pas balisées : `text_en_masked` = `text_en`. Le nom du champ reste à valider avec
+David (étape 11), et la tenue des balises par le modèle de traduction à mesurer sur des phrases de test.
 
 ## Exemples de test
 
