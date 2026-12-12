@@ -133,6 +133,23 @@ def typo(word: str, rng: random.Random) -> str:
     return word[:i] + word[i] + word[i:]
 
 
+def word_typo(annotated: str, rng: random.Random) -> str:
+    """Une faute de frappe sur un mot ordinaire (hors des lieux) : « wnat », « aller » → « alelr ».
+    Ajoutée après les tests CheckList v1 : une faute hors des lieux faisait changer d'avis le Transformer dans 26 % des cas."""
+    parts = TAG_SPLIT.split(annotated)
+    depth, candidates = 0, []
+    for k, part in enumerate(parts):
+        if TAG_SPLIT.fullmatch(part):
+            depth += -1 if part.startswith("<End") else 1
+        elif depth == 0:
+            candidates += [(k, m) for m in re.finditer(r"[^\W\d_]{4,}", part)]
+    if not candidates:
+        return annotated
+    k, m = rng.choice(candidates)
+    parts[k] = parts[k][:m.start()] + typo(m.group(0), rng) + parts[k][m.end():]
+    return "".join(parts)
+
+
 def vary_case(annotated: str, rng: random.Random) -> str:
     r = rng.random()
     if r < 0.42:
@@ -186,9 +203,10 @@ def french_elision(sentence: str) -> str:
 
 # ----------------------------------------------------------------------------- génération
 class Filler:
-    def __init__(self, pools: dict[str, list[str]], p_typo=0.0, p_asr=0.0, p_variant=0.0, p_sms=0.0, p_la=0.0):
+    def __init__(self, pools: dict[str, list[str]], p_typo=0.0, p_asr=0.0, p_variant=0.0, p_sms=0.0, p_la=0.0,
+                 p_word_typo=0.0):
         self.pools, self.p_typo, self.p_asr, self.p_variant = pools, p_typo, p_asr, p_variant
-        self.p_sms, self.p_la = p_sms, p_la
+        self.p_sms, self.p_la, self.p_word_typo = p_sms, p_la, p_word_typo
 
     def pick(self, rng: random.Random, exclude: set[str]) -> str:
         r, acc, kind = rng.random(), 0.0, "commune"
@@ -234,6 +252,8 @@ class Filler:
         if sentence[0] != "<":
             sentence = sentence[0].upper() + sentence[1:]
         sentence = " ".join(sentence.split())
+        if rng.random() < self.p_word_typo:
+            sentence = word_typo(sentence, rng)
         if rng.random() < self.p_asr:
             return asr_style(sentence, lang, rng)
         if rng.random() < self.p_sms:
@@ -289,11 +309,11 @@ def main() -> None:
     mixed = {"en": 0.65, "fr": 0.35}
 
     sets = {
-        "train": generate(args.train, mixed, bricks["train"], Filler(seen_pools, 0.10, 0.12, 0.05, 0.08, 0.05), rng, "train", seen),
-        "dev": generate(args.test, mixed, bricks["dev"], Filler(seen_pools, 0.10, 0.12, 0.05, 0.08, 0.05), rng, "dev", seen),
+        "train": generate(args.train, mixed, bricks["train"], Filler(seen_pools, 0.10, 0.12, 0.05, 0.08, 0.05, 0.20), rng, "train", seen),
+        "dev": generate(args.test, mixed, bricks["dev"], Filler(seen_pools, 0.10, 0.12, 0.05, 0.08, 0.05, 0.20), rng, "dev", seen),
         "test_generated": generate(args.test, {"en": 1}, bricks["test"], Filler(seen_pools), rng, "testgen", seen),
         "test_unseen": generate(args.test, {"en": 1}, bricks["test"], Filler(unseen_pools), rng, "unseen", seen),
-        "test_noisy": generate(args.test, {"en": 1}, bricks["test"], Filler(seen_pools, 0.9, 0.5, 0.3), rng, "noisy", seen),
+        "test_noisy": generate(args.test, {"en": 1}, bricks["test"], Filler(seen_pools, 0.9, 0.5, 0.3, p_word_typo=0.5), rng, "noisy", seen),
         "test_fr": generate(args.test, {"fr": 1}, bricks["test"], Filler(seen_pools, p_sms=0.15, p_la=0.08), rng, "testfr", seen),
         "test_manual": read_annotated_file(OUT_DIR / "manual_test_en.txt", "manual", "manual"),
         "test_hard": read_annotated_file(OUT_DIR / "manual_hard_test.txt", "hard", "manual"),
