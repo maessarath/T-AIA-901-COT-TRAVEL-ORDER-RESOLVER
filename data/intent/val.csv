@@ -1,0 +1,457 @@
+id,text,label,category,subcategory,template_id,departure,destination,via,augmented
+val-00001,"i need to be in pobè as soon as possible, how do i get there?",1,trip,destination_only,T064,,pobè,,lowercase
+val-00002,i need to raech djougou this evening starting from dassa-zoumè,1,trip,reversed,T019,dassa-zoumè,djougou,,typo|lowercase|no_punct
+val-00003,"Starting from Allada, I want to reach Pobè.",1,trip,context,T027,Allada,Pobè,,
+val-00004,I want to rejoin Kétou from malanville tomorrow morning.,1,trip,translationese,T076,malanville,Kétou,,
+val-00005,yo hw do i gt to Pobè from Parakou,1,trip,casual,T068,Parakou,Pobè,,typo
+val-00006,Is Savè bigger than Dassa?,0,hard_negative,city_info,H015,,,,
+val-00007,I'm not going to Lokossa on Friday.,0,hard_negative,negation,H042,,,,
+val-00008,My computer is very slow.,0,off_topic,off_topic,O037,,,,
+val-00009,"I need to leave Ouidah at 6:30, can you find me a route?",1,trip,departure_only,T066,Ouidah,,,
+val-00010,Is thhe shop open on Suday?,0,off_topic,off_topic,O048,,,,
+val-00011,djougou to kotonou,1,trip,cities_only,T030,djougou,kotonou,,
+val-00012,at waht hour is there buses towards kotonou?,0,hard_negative,timetable,H078,,,,typo|lowercase
+val-00013,What is the phone number of the Malanville town hall?,0,hard_negative,local_service,H047,,,,
+val-00014,A ticket Kétou Allada please.,0,hard_negative,ticket,H065,,,,
+val-00015,Hwo much is a bus ticet to Kandi?,0,hard_negative,ticket,H070,,,,typo
+val-00016,I would never travel from cotonou to Parakou by car.,0,hard_negative,negation,H040,,,,
+val-00017,My internet connection is downn,0,off_topic,off_topic,O056,,,,
+val-00018,How much is a minibus ticket to Kandi?,0,hard_negative,ticket,H070,,,,
+val-00019,hoow do i get to pobe?,1,trip,destination_only,T061,,pobe,,typo|lowercase
+val-00020,lol lol lol,0,noise,repeated,N-repeated,,,,
+val-00021,write a poem about the sa.,0,off_topic,off_topic,O026,,,,
+val-00022,How can I get to Pobè from Bohicon?,1,trip,reversed,T014,Bohicon,Pobè,,
+val-00023,Directions to natitingou please.,1,trip,destination_only,T063,,natitingou,,
+val-00024,I would never travel from Porto-Novo to Dassa-Zoumè by train,0,hard_negative,negation,H040,,,,no_punct
+val-00025,can you tell me about lokossa?,0,hard_negative,question_lookalike,H098,,,,lowercase
+val-00026,is there a good restaurat in whydah?,0,hard_negative,local_service,H046,,,,typo|lowercase
+val-00027,I need a route from Ketou to Ouidah.,1,trip,full,T004,Ketou,Ouidah,,
+val-00028,How much time do I need to gt to Abomey-Calavi if I leave from Dassa-Zoumè?,1,trip,duration,T045,Dassa-Zoumè,Abomey-Calavi,,typo
+val-00029,Don't forget to save the file.,0,hard_negative,word_collision,W001,,,,
+val-00030,"I'm in Porto-Novo, what's the quickest way to reach Cotonou tomorrow?",1,trip,fastest,T042,Porto-Novo,Cotonou,,
+val-00031,What is the shortest path from Dassa-Zoumè to Parakou?,1,trip,fastest,T038,Dassa-Zoumè,Parakou,,
+val-00032,I finished my exfms.,0,off_topic,off_topic,O041,,,,
+val-00033,"i'm in parakou, what's the quickest way to reach lokossa this weekend?",1,trip,fastest,T042,parakou,lokossa,,lowercase
+val-00034,i live in bohicon,0,hard_negative,residence,H000,,,,lowercase|no_punct
+val-00035,"Forget about going to Savè, it's cancelled.",0,hard_negative,negation,H039,,,,
+val-00036,From Pobè to natitingou passing through malanville,1,trip,via,T057,Pobè,natitingou,malanville,no_punct
+val-00037,My czusin is frim Dahomey.,0,hard_negative,residence,H006,,,,typo
+val-00038,At what hour is there buses towards Parakou?,0,hard_negative,timetable,H078,,,,
+val-00039,"I need to leave Ouidah next week, can you find me a route?",1,trip,departure_only,T066,Ouidah,,,
+val-00040,"Forget about going to Dassa-Zoumè, it's cancelled.",0,hard_negative,negation,H039,,,,
+val-00041,The rooad was blocked this morning.,0,hard_negative,travel_words,H060,,,,typo
+val-00042,How to go to Djougou in leaving from Parakou,1,trip,translationese,T074,Parakou,Djougou,,no_punct
+val-00043,How do I get to the central market of Bohicon from Savè?,1,trip,place,T050,Savè,Bohicon,,
+val-00044,how many people live in malanville,0,hard_negative,question_lookalike,H096,,,,lowercase|no_punct
+val-00045,how do people celebrate the new year in savè,0,hard_negative,question_lookalike,H103,,,,lowercase|no_punct
+val-00046,Porto Novo -> Abomey-Calavi?,1,trip,cities_only,T036,Porto Novo,Abomey-Calavi,,
+val-00047,How do I gt from Savè to hogbonou,1,trip,full,T002,Savè,hogbonou,,typo|no_punct
+val-00048,"Leaving Natitingou tomorrow, which road should I take?",1,trip,departure_only,T067,Natitingou,,,
+val-00049,I wnt to rejoin Dassa-Zoumè from Agbomè this evening.,1,trip,translationese,T076,Agbomè,Dassa-Zoumè,,typo
+val-00050,"Going to Kandi, departure Pobe.",1,trip,reversed,T021,Pobe,Kandi,,
+val-00051,"hey, malanville to bohicon, how?",1,trip,casual,T071,malanville,bohicon,,lowercase
+val-00052,I'd like to travel from parakou to Djougou with a stop in Kandi.,1,trip,via,T058,parakou,Djougou,Kandi,
+val-00053,I am in Lokossa and I want to go to Bohicon.,1,trip,context,T022,Lokossa,Bohicon,,
+val-00054,I live in Malanville.,0,hard_negative,residence,H000,,,,
+val-00055,is djougou bigger than malanville?,0,hard_negative,city_info,H015,,,,lowercase
+val-00056,What is the schedule of the minibus going to Bohicon?,0,hard_negative,timetable,H072,,,,
+val-00057,qsdfghjklm?,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00058,Cotonou to abomey,1,trip,cities_only,T030,Cotonou,abomey,,
+val-00059,Glexwe is a beautiful city,0,hard_negative,city_info,H011,,,,no_punct
+val-00060,I took the bus from Dassa Zoume to Kétou two days ago.,0,hard_negative,past_trip,H025,,,,
+val-00061,Which school is the bset in Parakou?,0,hard_negative,question_lookalike,H104,,,,typo
+val-00062,521 8,0,noise,symbols,N-symbols,,,,
+val-00063,"Leaving Natitingou, which road should I take?",1,trip,departure_only,T067,Natitingou,,,
+val-00064,How can I get to Kandi from kétou?,1,trip,reversed,T014,kétou,Kandi,,
+val-00065,Faptest waay to the market of Djougou?,1,trip,place,T052,,Djougou,,typo
+val-00066,"Sèna, here is your train ticket from Parakou to Dassa-Zoume.",0,hard_negative,third_party,H091,,,,
+val-00067,"Jean, here is your train ticket from Abomey to Savè.",0,hard_negative,third_party,H091,,,,
+val-00068,I have a meeting in Hogbonou at 8 am and I'm in Calavi how do I get there,1,trip,context,T026,Calavi,Hogbonou,,no_punct
+val-00069,"There is a bus to Porto Novo at noon, how do I get to the Allada bus station quickly?",1,trip,line_then_route,T055,Allada,Porto Novo,,
+val-00070,"I'm currently in dassa-zoumè, how can I rech Parakou?",1,trip,context,T023,dassa-zoumè,Parakou,,typo
+val-00071,"Starting from Kandi, I watt to rech parakou.",1,trip,context,T027,Kandi,parakou,,typo
+val-00072,"I have a meeting in Nati early in the morning and I'm in Dassa, how do I get there?",1,trip,context,T026,Dassa,Nati,,
+val-00073,Is djougou bigger than pobe?,0,hard_negative,city_info,H015,,,,
+val-00074,"5:,:/+26@",0,noise,symbols,N-symbols,,,,
+val-00075,Open the windw.,0,off_topic,off_topic,O040,,,,
+val-00076,"The bus going to Allada leaves Lokossa at 6 pm, what is the shortest way to the Lokossa station?",1,trip,line_then_route,T053,Lokossa,Allada,,
+val-00077,My family lives in Dahomey.,0,hard_negative,residence,H001,,,,
+val-00078,Did you watcch the news about Djougou?,0,hard_negative,event,H054,,,,typo
+val-00079,how do i get to the parakou bus station from abomey?,1,trip,place,T051,abomey,parakou,,lowercase
+val-00080,Directions to Cotonou please.,1,trip,destination_only,T063,,Cotonou,,
+val-00081,gotta go djougou to Bohicon tonight,1,trip,casual,T070,djougou,Bohicon,,
+val-00082,How to quit Parakou for Kétou in only two hours,1,trip,translationese,T080,Parakou,Kétou,,no_punct
+val-00083,Can you give me an itinerary from kétou to Dassa-Zoumè?,1,trip,full,T007,kétou,Dassa-Zoumè,,
+val-00084,could you tel me hwo to go from allada to lokossa?,1,trip,full,T011,allada,lokossa,,typo|lowercase
+val-00085,uh uh,0,noise,repeated,N-repeated,,,,
+val-00086,tyuio,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00087,What's the fastest way to Kandi from Allada?,1,trip,reversed,T020,Allada,Kandi,,
+val-00088,Which fameus people were boon in Lokossa?,0,hard_negative,question_lookalike,H099,,,,typo
+val-00089,Find me a trip from Lokossa to Ouidah please.,1,trip,full,T006,Lokossa,Ouidah,,
+val-00090,I took the car from Parakou to Kandi two days ago.,0,hard_negative,past_trip,H025,,,,
+val-00091,Let's play a gaie.,0,off_topic,off_topic,O049,,,,
+val-00092,Allada - Ouidah,1,trip,cities_only,T032,Allada,Ouidah,,
+val-00093,i wanted to go to agbomè but i chanegd my mind.,0,hard_negative,negation,H032,,,,typo|lowercase
+val-00094,"I'm staying in Abomey, I won't travel this week.",0,hard_negative,negation,H037,,,,
+val-00095,How can I leave Bohicon for Lokossa in only two hours?,1,trip,fastest,T039,Bohicon,Lokossa,,
+val-00096,How many hours from kandi to Ouidah by minibus?,1,trip,duration,T046,kandi,Ouidah,,
+val-00097,Is there a gowd restaurant in Pobe?,0,hard_negative,local_service,H046,,,,typo
+val-00098,cna you pay a train ticket fr cotonou?,0,hard_negative,ticket,H069,,,,typo|lowercase
+val-00099,"I''d like to visit my husband in Dassa Zoume, leaving from Djougou.",1,trip,context,T024,Djougou,Dassa Zoume,,typo
+val-00100,What is the schedule of the bus going to Djougou?,0,hard_negative,timetable,H072,,,,
+val-00101,Lower the volume please,0,off_topic,off_topic,O058,,,,
+val-00102,What is the best way to go from Cotonou to allada?,1,trip,full,T003,Cotonou,allada,,
+val-00103,I lost my minibus ticet.,0,hard_negative,travel_words,H058,,,,typo
+val-00104,how to quit dassa-zoumè for malanville in only two hours?,1,trip,translationese,T080,dassa-zoumè,malanville,,lowercase
+val-00105,How long does it take to go to the Dassa bus station from Malanville?,1,trip,place,T048,Malanville,Dassa,,
+val-00106,How can I get to Abomey-Calavi from Abomey?,1,trip,reversed,T014,Abomey,Abomey-Calavi,,
+val-00107,fyz vkqkti tq ui,0,noise,random_chars,N-random_chars,,,,
+val-00108,"Leaving Porto-Novo this weekend, which road should I take?",1,trip,departure_only,T067,Porto-Novo,,,
+val-00109,"Please pay my bus tikcet, I'm goxng to Kandi.",0,hard_negative,ticket,H071,,,,typo
+val-00110,Parakou -> Natitingou?,1,trip,cities_only,T036,Parakou,Natitingou,,
+val-00111,How long does it take to go from Pobè to Parakou?,1,trip,duration,T043,Pobè,Parakou,,
+val-00112,the tarin to abomey-calavi departs from natitingou every morning.,0,hard_negative,line_info,H090,,,,typo|lowercase
+val-00113,The tzip from Allada to Abomey-Calavi was exhaustng.,0,hard_negative,past_trip,H023,,,,typo
+val-00114,Which road goes from Allada to Malanville?,1,trip,full,T012,Allada,Malanville,,
+val-00115,how to quit malanville for kandi in only two hours?,1,trip,translationese,T080,malanville,kandi,,lowercase
+val-00116,At what hour is there buuses towards Allada?,0,hard_negative,timetable,H078,,,,typo
+val-00117,vbnm,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00118,i want to rejoin malanville from abomey.,1,trip,translationese,T076,abomey,malanville,,lowercase
+val-00119,"goodbye, seee you soonn.",0,off_topic,off_topic,O053,,,,
+val-00120,the road frmo save to nati was in bad shape when i drove it.,0,hard_negative,past_trip,H029,,,,typo|lowercase
+val-00121,Can you tell me about Dassa?,0,hard_negative,question_lookalike,H098,,,,
+val-00122,How many hours from Natitingou to Parakou by car,1,trip,duration,T046,Natitingou,Parakou,,no_punct
+val-00123,Bus line A goes from Cotonou to Djougou.,0,hard_negative,line_info,H089,,,,
+val-00124,yo how do i get to Ouidah from Pobe,1,trip,casual,T068,Pobe,Ouidah,,
+val-00125,How to go to Ouidah in leaving from Kandi?,1,trip,translationese,T074,Kandi,Ouidah,,
+val-00126,zxcvbn,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00127,how can i leave ketou for djougou in only two hours?,1,trip,fastest,T039,ketou,djougou,,lowercase
+val-00128,I will never go back to Kétou.,0,hard_negative,negation,H031,,,,
+val-00129,The football match in Kétou starts at 5 pm.,0,hard_negative,event,H050,,,,
+val-00130,The baby is cyring,0,off_topic,off_topic,O051,,,,
+val-00131,Which department is Lokossa in?,0,hard_negative,city_info,H016,,,,
+val-00132,ttere was a big accident on te road near malanville.,0,hard_negative,event,H052,,,,typo|lowercase
+val-00133,Help me plan a trip from Allada to Lokossa at 8 am.,1,trip,full,T009,Allada,Lokossa,,
+val-00134,"Starting from Djougou, I want to reach Ouidah.",1,trip,context,T027,Djougou,Ouidah,,
+val-00135,Show me the way from Djougou to Allada.,1,trip,full,T005,Djougou,Allada,,
+val-00136,"I have to travel from Parakou to malanville at 6:30, what route should I take?",1,trip,full,T010,Parakou,malanville,,
+val-00137,Itinerary Savè Agbomè please,1,trip,cities_only,T035,Savè,Agbomè,,
+val-00138,lol lol,0,noise,repeated,N-repeated,,,,
+val-00139,Which pharmacy is open tonight in Nati?,0,hard_negative,local_service,H048,,,,
+val-00140,"jean, ycur minibus for kandi leaves at nojn.",0,hard_negative,third_party,H094,,,,typo|lowercase
+val-00141,How can I get to Dassa from savè?,1,trip,reversed,T014,savè,Dassa,,
+val-00142,Djougou to Porto-Novo at 6:30,1,trip,cities_only,T033,Djougou,Porto-Novo,,
+val-00143,Can you pay a train ticket for Parakou?,0,hard_negative,ticket,H069,,,,
+val-00144,gotta go ouidah to lokossa,1,trip,casual,T070,ouidah,lokossa,,lowercase
+val-00145,hwo cin i get to parakou from bohicon?,1,trip,reversed,T014,bohicon,parakou,,typo|lowercase
+val-00146,Hllo there!,0,off_topic,off_topic,O066,,,,
+val-00147,open the winodw.,0,off_topic,off_topic,O040,,,,
+val-00148,I will never go back to Bohicon.,0,hard_negative,negation,H031,,,,
+val-00149,How many people live in Savè?,0,hard_negative,question_lookalike,H096,,,,
+val-00150,Which school is the best in Bohicon?,0,hard_negative,question_lookalike,H104,,,,
+val-00151,How are yoou?,0,off_topic,off_topic,O012,,,,
+val-00152,I want to go at Pobè since Allada.,1,trip,translationese,T072,Allada,Pobè,,
+val-00153,Can you speak Fongbe,0,off_topic,off_topic,O038,,,,
+val-00154,"hey, abomey-calavi to Dassa-Zoumè, how?",1,trip,casual,T071,abomey-calavi,Dassa-Zoumè,,
+val-00155,How much does a taxxi driver ear?n,0,hard_negative,travel_words,H061,,,,typo
+val-00156,Bohicon pobè What is the fsatest rotue,1,trip,fastest,T037,Bohicon,pobè,,typo|no_punct
+val-00157,i would never travel from parakou to pobe by shared taxi.,0,hard_negative,negation,H040,,,,lowercase
+val-00158,7;9 3*./70;,0,noise,symbols,N-symbols,,,,
+val-00159,The meeting is at ten,0,off_topic,off_topic,O017,,,,
+val-00160,Which school is the best in Kandi?,0,hard_negative,question_lookalike,H104,,,,
+val-00161,Can you give me an itinerary from Whydah to Allada?,1,trip,full,T007,Whydah,Allada,,
+val-00162,How much time do I need to get to Kandi if I leave from Ouidah?,1,trip,duration,T045,Ouidah,Kandi,,
+val-00163,Is Savè bigger than Porto-Novo,0,hard_negative,city_info,H015,,,,no_punct
+val-00164,My family lives in Lokossa.,0,hard_negative,residence,H001,,,,
+val-00165,what is the populatmon of kétou?,0,hard_negative,city_info,H012,,,,typo|lowercase
+val-00166,A ticket Natitingou Allada please.,0,hard_negative,ticket,H065,,,,
+val-00167,can i book a train ticket from save to dassa?,0,hard_negative,ticket,H067,,,,lowercase
+val-00168,How long does it take to go from glexwe to Allada?,1,trip,duration,T043,glexwe,Allada,,
+val-00169,The trip frmo Lokossa to Nati was exhausting.,0,hard_negative,past_trip,H023,,,,typo
+val-00170,Show me the way from Dassa-Zoumè to Djougou.,1,trip,full,T005,Dassa-Zoumè,Djougou,,
+val-00171,I want to rejoin nati from Ketou on Monday.,1,trip,translationese,T076,Ketou,nati,,
+val-00172,which school is the best in allada?,0,hard_negative,question_lookalike,H104,,,,lowercase
+val-00173,banana blue eat cloud window seven sleep,0,noise,word_salad,N-word_salad,,,,
+val-00174,What are the departure ties from Save to Dassa-Zoume?,0,hard_negative,timetable,H077,,,,typo
+val-00175,I would like to make Agbomè-Lokossa.,1,trip,translationese,T073,Agbomè,Lokossa,,
+val-00176,The train going to Bohicon leaves allada at 8 am.,0,hard_negative,line_info,H088,,,,
+val-00177,Can you give me an itinerary from Dassa-Zoume to Natitingou?,1,trip,full,T007,Dassa-Zoume,Natitingou,,
+val-00178,"I'd like to visit my brother in Parakou, leaving from abomey-calavi.",1,trip,context,T024,abomey-calavi,Parakou,,
+val-00179,"7#! 2!,",0,noise,symbols,N-symbols,,,,
+val-00180,what time does the next train to parakou leave,0,hard_negative,timetable,H075,,,,lowercase|no_punct
+val-00181,blue Dassa green cloud window eat banana,0,noise,word_salad,N-word_salad,,,,
+val-00182,"Going to Cotonou, departure Ouidah.",1,trip,reversed,T021,Ouidah,Cotonou,,
+val-00183,which football team plays in dassa-zoumè?,0,hard_negative,question_lookalike,H095,,,,lowercase
+val-00184,what time is it,0,off_topic,off_topic,O001,,,,
+val-00185,"I have a meeting in Pobè today and I'm in Malanville, how do I get there?",1,trip,context,T026,Malanville,Pobè,,
+val-00186,bus line a goes from lokossa to kotonou.,0,hard_negative,line_info,H089,,,,lowercase
+val-00187,i get carsick on long trip.,0,hard_negative,travel_words,H063,,,,typo|lowercase
+val-00188,How many hours from malanville to Pobè by bus?,1,trip,duration,T046,malanville,Pobè,,
+val-00189,I'd like to travel from Parakou to Kétou with a stop in Kandi.,1,trip,via,T058,Parakou,Kétou,Kandi,
+val-00190,"to go to dassa-zoumè from nati, which way should i take?",1,trip,reversed,T018,nati,dassa-zoumè,,lowercase
+val-00191,zertyuiop!!,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00192,which road goes from dahomey to bohicon?,1,trip,full,T012,dahomey,bohicon,,lowercase
+val-00193,"My minibus to Kandi departs from Abomey-Calavi at 8 am, how do I get to the station?",1,trip,line_then_route,T054,Abomey-Calavi,Kandi,,
+val-00194,Sennd a message to my mothher.,0,off_topic,off_topic,O014,,,,
+val-00195,Wihch hospital in Kandi is the best,0,hard_negative,question_lookalike,H097,,,,typo|no_punct
+val-00196,Find me a trip from Whydah to Savè pleae.,1,trip,full,T006,Whydah,Savè,,typo
+val-00197,Travelnig is my passion.,0,hard_negative,travel_words,H059,,,,typo
+val-00198,How do I get to the central market of djougou from Nati?,1,trip,place,T050,Nati,djougou,,
+val-00199,Help me plan a trip from Kandi to Lokossa this weekend.,1,trip,full,T009,Kandi,Lokossa,,
+val-00200,Can you give me an itinerary from Dassa-Zoumè to Pobè?,1,trip,full,T007,Dassa-Zoumè,Pobè,,
+val-00201,Is the minibus to Porto-Novo on time on Friday?,0,hard_negative,timetable,H079,,,,
+val-00202,Please pay my shared taxi ticket I'm going to Save,0,hard_negative,ticket,H071,,,,no_punct
+val-00203,Itinerary Savè Ouidah please,1,trip,cities_only,T035,Savè,Ouidah,,
+val-00204,Show me the way from Bohicon to Parakou.,1,trip,full,T005,Bohicon,Parakou,,
+val-00205,ptlrih vrixxwqi,0,noise,random_chars,N-random_chars,,,,
+val-00206,could you tell me how to go from pobe to djougou?,1,trip,full,T011,pobe,djougou,,lowercase
+val-00207,Can you pay a train ticket for Malanville?,0,hard_negative,ticket,H069,,,,
+val-00208,"Going to Parakou, departure Savè.",1,trip,reversed,T021,Savè,Parakou,,
+val-00209,calavi -> ketou,1,trip,cities_only,T036,calavi,ketou,,no_punct
+val-00210,How much is a minibus ticket to kotonou,0,hard_negative,ticket,H070,,,,no_punct
+val-00211,"Allada, shortest route passing through Natitingou.",1,trip,fastest,T041,,Allada,Natitingou,
+val-00212,At what hour is there buses towards Cotonou,0,hard_negative,timetable,H078,,,,no_punct
+val-00213,Directions to Malanville please.,1,trip,destination_only,T063,,Malanville,,
+val-00214,I'd like to travel from Allada to Kétou with a stop in Kandi.,1,trip,via,T058,Allada,Kétou,Kandi,
+val-00215,Abomey-Calavi - Dassa,1,trip,cities_only,T032,Abomey-Calavi,Dassa,,
+val-00216,how can i gte to dassa-zoumè from lokossa?,1,trip,reversed,T014,lokossa,dassa-zoumè,,typo|lowercase
+val-00217,I'd like to travel from Abomey-Calavi to Djougou with a stop in Pobe.,1,trip,via,T058,Abomey-Calavi,Djougou,Pobe,
+val-00218,"ouidah, nati. what is the fastest route?",1,trip,fastest,T037,ouidah,nati,,lowercase
+val-00219,how long will it take me to recah calavi from ouidah?,1,trip,duration,T044,ouidah,calavi,,typo|lowercase
+val-00220,I am in Lokossa and I want to go to Parakou.,1,trip,context,T022,Lokossa,Parakou,,
+val-00221,i'm not travelling to djougou anymore.,0,hard_negative,negation,H034,,,,lowercase
+val-00222,gottta go pobè to kétou tomorrow mornnig,1,trip,casual,T070,pobè,kétou,,typo|lowercase
+val-00223,I ned a roxte from Abomey to Porto-Novo.,1,trip,full,T004,Abomey,Porto-Novo,,typo
+val-00224,I want to go from porto-novo to ouidah via Cotonou.,1,trip,via,T056,porto-novo,ouidah,Cotonou,
+val-00225,Cotonou Allada,1,trip,cities_only,T031,Cotonou,Allada,,
+val-00226,"I'm staying in bohicon, I won't travel this week.",0,hard_negative,negation,H037,,,,
+val-00227,I would like to make kétou-Abomey-Calavi,1,trip,translationese,T073,kétou,Abomey-Calavi,,no_punct
+val-00228,phone music river under,0,noise,word_salad,N-word_salad,,,,
+val-00229,I livve in Kétou and I need to go to Bohicon this afternoon.,1,trip,context,T028,Kétou,Bohicon,,typo
+val-00230,"I need to be in Parakou at 8 am, how do I get there?",1,trip,destination_only,T064,,Parakou,,
+val-00231,i would never travel from ouidah to pobè by bus.,0,hard_negative,negation,H040,,,,lowercase
+val-00232,i'm planning to go from kandi to allada on monday.,1,trip,full,T013,kandi,allada,,lowercase
+val-00233,"To go to Ouidah from Malanville, which way should I take?",1,trip,reversed,T018,Malanville,Ouidah,,
+val-00234,How many hours from Dassa-Zoumè to Kandi by bus?,1,trip,duration,T046,Dassa-Zoumè,Kandi,,
+val-00235,i was boqn in allada axd grew up in bohicon,0,hard_negative,residence,H002,,,,typo|lowercase|no_punct
+val-00236,I need a route from Allada to Malanville.,1,trip,full,T004,Allada,Malanville,,
+val-00237,"I'm staying in Ouidah, I won't travel this wee.k",0,hard_negative,negation,H037,,,,typo
+val-00238,I want to rejoin Parakou from Allada this afternoon.,1,trip,translationese,T076,Allada,Parakou,,
+val-00239,Is it raining in Allada right now?,0,hard_negative,weather,H008,,,,
+val-00240,"Kandi, Porto-Novo today. What is the fastest route?",1,trip,fastest,T037,Kandi,Porto-Novo,,
+val-00241,"I'm in Parakou, what's the quickest way to reach Malanville this weekend?",1,trip,fastest,T042,Parakou,Malanville,,
+val-00242,Can you give me an itinerary from Abomey-Calavi to malanville?,1,trip,full,T007,Abomey-Calavi,malanville,,
+val-00243,"Me I want to go calavi, I am at Pobe.",1,trip,translationese,T077,Pobe,calavi,,
+val-00244,i wish to render myself to dassa-zoumè form pobè.,1,trip,translationese,T075,pobè,dassa-zoumè,,typo|lowercase
+val-00245,Seow me my calendar,0,off_topic,off_topic,O031,,,,
+val-00246,Our journey from Kandi to malanville last weekend was great.,0,hard_negative,past_trip,H027,,,,
+val-00247,vyqus fj,0,noise,random_chars,N-random_chars,,,,
+val-00248,bohicon is known for its big market.,0,hard_negative,city_info,H013,,,,
+val-00249,"To go to Pobè from Kotonou, which way should I take?",1,trip,reversed,T018,Kotonou,Pobè,,
+val-00250,Travelign is my passion.,0,hard_negative,travel_words,H059,,,,typo
+val-00251,From Bohicon to porto-novo passing through Savè.,1,trip,via,T057,Bohicon,porto-novo,Savè,
+val-00252,Wich depratment is dassa in,0,hard_negative,city_info,H016,,,,typo|no_punct
+val-00253,I wish to render myself to Cotonou from Save.,1,trip,translationese,T075,Save,Cotonou,,
+val-00254,The train is always late,0,hard_negative,travel_words,H056,,,,no_punct
+val-00255,dassa zoumè - nati,1,trip,cities_only,T032,dassa zoumè,nati,,lowercase
+val-00256,I bought new shoes,0,off_topic,off_topic,O033,,,,
+val-00257,What's the faotest why to Cotonou from Bohicon?,1,trip,reversed,T020,Bohicon,Cotonou,,typo
+val-00258,I want to rejoin Ouidah from Allada as soon as possible.,1,trip,translationese,T076,Allada,Ouidah,,
+val-00259,What is the shortest path from Abomey-Calavi to Malanville?,1,trip,fastest,T038,Abomey-Calavi,Malanville,,
+val-00260,How long does it take to go to the Parakou bus station from Allada?,1,trip,place,T048,Allada,Parakou,,
+val-00261,My family lives in Ouidah.,0,hard_negative,residence,H001,,,,
+val-00262,What's the fastest way to Abomey-Calavi from Kandi?,1,trip,reversed,T020,Kandi,Abomey-Calavi,,
+val-00263,"cancel my trip to cotonou, i'm staying home.",0,hard_negative,negation,H033,,,,lowercase
+val-00264,What is the best wy to go from Malanville to Abomey-Calavi?,1,trip,full,T003,Malanville,Abomey-Calavi,,typo
+val-00265,from ketou to kandi passing through parakou,1,trip,via,T057,ketou,kandi,parakou,lowercase|no_punct
+val-00266,What is the phone number of the Lokossa town hall?,0,hard_negative,local_service,H047,,,,
+val-00267,"I have to travel from Djougou to Pobè early in the morning, what route should I take?",1,trip,full,T010,Djougou,Pobè,,
+val-00268,"Cotonou, Abomey-Calavi next week. What is the fastest route?",1,trip,fastest,T037,Cotonou,Abomey-Calavi,,
+val-00269,Find me a tqip from Allada to Djougou pleaes.,1,trip,full,T006,Allada,Djougou,,typo
+val-00270,"Bohicon, Kandi this weekend. Whta is the fastest route?",1,trip,fastest,T037,Bohicon,Kandi,,typo
+val-00271,Bus line A goes from Allada to calavi.,0,hard_negative,line_info,H089,,,,
+val-00272,"I'm currently in Porto-Novo, how can I reach Abomey?",1,trip,context,T023,Porto-Novo,Abomey,,
+val-00273,When is the lst car from Abomey-Calavi to Parakou tonight?,0,hard_negative,timetable,H084,,,,typo
+val-00274,The football match in Abomey Calavi starts at 5 pm.,0,hard_negative,event,H050,,,,
+val-00275,The foowball mxtch in Lokossa starts at 5 pm.,0,hard_negative,event,H050,,,,typo
+val-00276,Thank you very much,0,off_topic,off_topic,O011,,,,
+val-00277,There is no need for me to go to Kandi anymore.,0,hard_negative,negation,H036,,,,
+val-00278,and cloud quickly the river happy,0,noise,word_salad,N-word_salad,,,,
+val-00279,Find me a trip from Savè to Porto Novo please.,1,trip,full,T006,Savè,Porto Novo,,
+val-00280,"Dassa, Allada. What is the fastest route?",1,trip,fastest,T037,Dassa,Allada,,
+val-00281,412+79+-*?!/8;9,0,noise,symbols,N-symbols,,,,
+val-00282,i want to leaarn how to snim.,0,off_topic,off_topic,O057,,,,
+val-00283,i like chocolete.,0,off_topic,off_topic,O021,,,,
+val-00284,the rocd waas blocked this morning.,0,hard_negative,travel_words,H060,,,,typo|lowercase
+val-00285,"porto-novo, shrtest route passing through kétou.",1,trip,fastest,T041,,porto-novo,kétou,typo|lowercase
+val-00286,dfgh!!,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00287,8:!,0,noise,symbols,N-symbols,,,,
+val-00288,itinerary porto-novo pobè please,1,trip,cities_only,T035,porto-novo,pobè,,lowercase
+val-00289,Hapoy birhday!,0,off_topic,off_topic,O042,,,,
+val-00290,"I need to leave Pobè at 8 am, can you find me a route?",1,trip,departure_only,T066,Pobè,,,
+val-00291,How much time do I need to get to Kandi if I leave from Abomey-Calavi?,1,trip,duration,T045,Abomey-Calavi,Kandi,,
+val-00292,porto-novo -> Pobè?,1,trip,cities_only,T036,porto-novo,Pobè,,
+val-00293,Dassa to Lokossa,1,trip,cities_only,T030,Dassa,Lokossa,,typo
+val-00294,tke me to save.,1,trip,destination_only,T062,,save,,typo|lowercase
+val-00295,"hey, Kétou to djougou, how?",1,trip,casual,T071,Kétou,djougou,,
+val-00296,"I'm currently in ketou, how can I reach Whydah?",1,trip,context,T023,ketou,Whydah,,
+val-00297,"Leaving Bohicon tomorrow morning, which road should I take?",1,trip,departure_only,T067,Bohicon,,,
+val-00298,My family lives in Djougou.,0,hard_negative,residence,H001,,,,
+val-00299,Who ane yoou?,0,off_topic,off_topic,O039,,,,
+val-00300,Help me plan a trip from Bohicon to Ketou at 8 am.,1,trip,full,T009,Bohicon,Ketou,,
+val-00301,Kandi - Natitingou,1,trip,cities_only,T032,Kandi,Natitingou,,
+val-00302,Tll me a jokke.,0,off_topic,off_topic,O002,,,,
+val-00303,can you give me an itinerary from kandi to bohicon?,1,trip,full,T007,kandi,bohicon,,lowercase
+val-00304,"I have a meeting in Pobè and I'm in Dassa, how do I get there?",1,trip,context,T026,Dassa,Pobè,,
+val-00305,tie new market in parakou opens on mondday,0,hard_negative,event,H053,,,,typo|lowercase|no_punct
+val-00306,"I'm staying in pobe, I won't travel this week.",0,hard_negative,negation,H037,,,,
+val-00307,"I'm currently in Allada, how can I reach Kétou?",1,trip,context,T023,Allada,Kétou,,
+val-00308,"Me I want to go Natitingou, I am at Pobè.",1,trip,translationese,T077,Pobè,Natitingou,,
+val-00309,How to go to Pobè in leaving from Savè?,1,trip,translationese,T074,Savè,Pobè,,
+val-00310,How log does it take to go from Allada to Kandi?,1,trip,duration,T043,Allada,Kandi,,typo
+val-00311,Cotonu to Natitingou at 8 am,1,trip,cities_only,T033,Cotonu,Natitingou,,
+val-00312,Which road goes from Cotonou to pobè?,1,trip,full,T012,Cotonou,pobè,,
+val-00313,gtnwly fcjopicz pgg zupqaqoi,0,noise,random_chars,N-random_chars,,,,
+val-00314,How can I get to Kandi from Allada?,1,trip,reversed,T014,Allada,Kandi,,
+val-00315,which famous people were born in natitingou?,0,hard_negative,question_lookalike,H099,,,,lowercase
+val-00316,I liike chcolate.,0,off_topic,off_topic,O021,,,,
+val-00317,How much is a minibus ticket to allada?,0,hard_negative,ticket,H070,,,,
+val-00318,how cna i save money every monnth?,0,hard_negative,word_collision,W002,,,,
+val-00319,How many hurs form Kétou to Savè by bus,1,trip,duration,T046,Kétou,Savè,,typo|no_punct
+val-00320,"Goodbye, see you soon.",0,off_topic,off_topic,O053,,,,
+val-00321,I want to go to Savè next week.,1,trip,destination_only,T060,,Savè,,
+val-00322,When dogs the sharred taxi leave porto novo for Savè?,0,hard_negative,timetable,H076,,,,typo
+val-00323,What's the fastest way to Dassa-Zoumè from Allada?,1,trip,reversed,T020,Allada,Dassa-Zoumè,,
+val-00324,"I need to be in Porto-Novo at 6:30, how do I get there?",1,trip,destination_only,T064,,Porto-Novo,,
+val-00325,"To go to Kandi from Dahomey, which way should I take?",1,trip,reversed,T018,Dahomey,Kandi,,
+val-00326,"Forget about going to Nati, it's cancelled.",0,hard_negative,negation,H039,,,,
+val-00327,i do noot pllan to go from calavi to lokossa.,0,hard_negative,negation,H038,,,,typo|lowercase
+val-00328,yo how do i get to agbomè from porto-novo,1,trip,casual,T068,porto-novo,agbomè,,
+val-00329,I want to go at cotonou since Malanville.,1,trip,translationese,T072,Malanville,cotonou,,
+val-00330,"Leaving Calavi this evening, which road should I takke?",1,trip,departure_only,T067,Calavi,,,typo
+val-00331,The train to Pobè departs from Parakou every morning.,0,hard_negative,line_info,H090,,,,
+val-00332,how much time do i need to get to bohicon if i lave from pobè?,1,trip,duration,T045,pobè,bohicon,,typo|lowercase
+val-00333,I lost my shared taxi ticket.,0,hard_negative,travel_words,H058,,,,
+val-00334,"To go to Abomey-Calavi from Savè, which way should I take?",1,trip,reversed,T018,Savè,Abomey-Calavi,,
+val-00335,I wanted to go to Savè but I chdnged my mindd.,0,hard_negative,negation,H032,,,,typo
+val-00336,How long does it take to go to the Lokossa bus station from Dassa-Zoumè?,1,trip,place,T048,Dassa-Zoumè,Lokossa,,
+val-00337,"4.,9,1/0.#?88",0,noise,symbols,N-symbols,,,,
+val-00338,Whst is the meaning of life?,0,off_topic,off_topic,O046,,,,
+val-00339,I will never go bcak to bohicon.,0,hard_negative,negation,H031,,,,typo
+val-00340,I want to go at allada sinnce Porto-Novo.,1,trip,translationese,T072,Porto-Novo,allada,,typo
+val-00341,Tell Mariam that the minibus to Calavi is late.,0,hard_negative,third_party,H093,,,,
+val-00342,"Forget about going to Ouidah, it's cancelled.",0,hard_negative,negation,H039,,,,
+val-00343,I wish to render myself to Malanville from Kandi.,1,trip,translationese,T075,Kandi,Malanville,,
+val-00344,I live in Malanville and I need to go to Allada.,1,trip,context,T028,Malanville,Allada,,
+val-00345,parakou - djougou,1,trip,cities_only,T032,parakou,djougou,,typo
+val-00346,What is thhe capital of France?,0,off_topic,off_topic,O019,,,,
+val-00347,I have been working in Ketou since 2019.,0,hard_negative,residence,H005,,,,
+val-00348,I'm not going to Dassa-Zoumè next week.,0,hard_negative,negation,H042,,,,
+val-00349,gotta go Savè to Lokossa,1,trip,casual,T070,Savè,Lokossa,,
+val-00350,my grandmother is from abomey.,0,hard_negative,residence,H006,,,,lowercase
+val-00351,At what hour is there buses towards Natitingou,0,hard_negative,timetable,H078,,,,no_punct
+val-00352,Which hospital in Malanville is the best?,0,hard_negative,question_lookalike,H097,,,,
+val-00353,I would never travel from Parakou to Pobè by bus.,0,hard_negative,negation,H040,,,,
+val-00354,I'm not going to Allada tomorrow.,0,hard_negative,negation,H042,,,,
+val-00355,How long does it take to go from Natitingou to Kétou?,1,trip,duration,T043,Natitingou,Kétou,,
+val-00356,How to quit Parakou for Kétou in only two hours?,1,trip,translationese,T080,Parakou,Kétou,,
+val-00357,"Natitingou, shortest route passing through Lokossa.",1,trip,fastest,T041,,Natitingou,Lokossa,
+val-00358,The Kindom of Dahomey had a powerful armyy,0,hard_negative,word_collision,W007,,,,
+val-00359,I would like two tickets for kandi.,0,hard_negative,ticket,H066,,,,
+val-00360,I need a route from Natitingou to Ouidah.,1,trip,full,T004,Natitingou,Ouidah,,
+val-00361,How can I save money every month?,0,hard_negative,word_collision,W002,,,,
+val-00362,"My train to Natitingou departs from Kandi this weekend, how do I get to the station?",1,trip,line_then_route,T054,Kandi,Natitingou,,
+val-00363,"Djougou, Ouidah. What is the fastest route?",1,trip,fastest,T037,Djougou,Ouidah,,
+val-00364,which pharmacy is opkn tonight in dassa-zoumè?,0,hard_negative,local_service,H048,,,,typo|lowercase
+val-00365,"The shared taxi going to Lokossa leaves Malanville at 6 pm, what is the shortest way to the Malanville station?",1,trip,line_then_route,T053,Malanville,Lokossa,,
+val-00366,The road was blocked this morning,0,hard_negative,travel_words,H060,,,,no_punct
+val-00367,I would like two tickeets for allada.,0,hard_negative,ticket,H066,,,,typo
+val-00368,I want to go to Allada tomorrow morning.,1,trip,destination_only,T060,,Allada,,
+val-00369,parakou -> abomey,1,trip,cities_only,T036,parakou,abomey,,lowercase|no_punct
+val-00370,+3#7,0,noise,symbols,N-symbols,,,,
+val-00371,ertyu?,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00372,Itinerary Ouidah Malanville please,1,trip,cities_only,T035,Ouidah,Malanville,,
+val-00373,allada bohicon,1,trip,cities_only,T031,allada,bohicon,,typo|lowercase
+val-00374,Bohicon to Dahomey at 8 am,1,trip,cities_only,T033,Bohicon,Dahomey,,typo
+val-00375,show me the departures from the agbomè bus station.,0,hard_negative,timetable,H074,,,,lowercase
+val-00376,How can I get to Djougou from Save?,1,trip,reversed,T014,Save,Djougou,,
+val-00377,Wat is the population of Abomey?,0,hard_negative,city_info,H012,,,,typo
+val-00378,The train to Parakou departs from Bohicon every morning.,0,hard_negative,line_info,H090,,,,
+val-00379,"I have a meeting in cotonou next week and I'm in Porto-Novo, how do I get there?",1,trip,context,T026,Porto-Novo,cotonou,,
+val-00380,I live in Porto-Novo and I need to go to Dassa tomorrow.,1,trip,context,T028,Porto-Novo,Dassa,,
+val-00381,running quickly cloud chair music under banana Nati,0,noise,word_salad,N-word_salad,,,,
+val-00382,I will never go back to Kotonou.,0,hard_negative,negation,H031,,,,
+val-00383,calavi Lokossa,1,trip,cities_only,T031,calavi,Lokossa,,
+val-00384,What is the shortest path from Pobè to kandi?,1,trip,fastest,T038,Pobè,kandi,,
+val-00385,I need to recah abomey starting from Porto-Novo,1,trip,reversed,T019,Porto-Novo,abomey,,typo|no_punct
+val-00386,I wish to render myself to Porto-Novo from savè.,1,trip,translationese,T075,savè,Porto-Novo,,
+val-00387,19*?,0,noise,symbols,N-symbols,,,,
+val-00388,jklm,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00389,7?0615!,0,noise,symbols,N-symbols,,,,
+val-00390,How do I get from Porto-Novo to Nati?,1,trip,full,T002,Porto-Novo,Nati,,
+val-00391,i watn to go from djougou to cotonou via natitingou.,1,trip,via,T056,djougou,cotonou,natitingou,typo|lowercase
+val-00392,wertyuio?,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00393,There is no need for me to go to Lokossa anymore.,0,hard_negative,negation,H036,,,,
+val-00394,I want to go to Bohicon tomorrow morning.,1,trip,destination_only,T060,,Bohicon,,
+val-00395,"Ging to Bohicon, departure Lokossa.",1,trip,reversed,T021,Lokossa,Bohicon,,typo
+val-00396,I dno't understand.,0,off_topic,off_topic,O064,,,,
+val-00397,i lost my car ticket,0,hard_negative,travel_words,H058,,,,lowercase|no_punct
+val-00398,I like chocolate.,0,off_topic,off_topic,O021,,,,
+val-00399,what's the fastest way to cotonou from ketou?,1,trip,reversed,T020,ketou,cotonou,,lowercase
+val-00400,"I'm staying in abomey-calavi, I won't travel this week.",0,hard_negative,negation,H037,,,,
+val-00401,I will never go back to Parakou.,0,hard_negative,negation,H031,,,,
+val-00402,Tell Koffi that the taxi to Kandi is late.,0,hard_negative,third_party,H093,,,,
+val-00403,How long will it take me to reach Parakou from Natitingou?,1,trip,duration,T044,Natitingou,Parakou,,
+val-00404,Could you tell me how to go from Natitingou to Porto Novo?,1,trip,full,T011,Natitingou,Porto Novo,,
+val-00405,"Aïcha, your car for Djougou leaves at noon.",0,hard_negative,third_party,H094,,,,
+val-00406,Could you tell me how to go from Save to Nati?,1,trip,full,T011,Save,Nati,,
+val-00407,"Starting from Bohicon, I want to reach Pobè.",1,trip,context,T027,Bohicon,Pobè,,
+val-00408,Can you tell me about Malanville?,0,hard_negative,question_lookalike,H098,,,,
+val-00409,i wmnt to go fom savè to abomey-calavi via lokossa.,1,trip,via,T056,savè,abomey-calavi,lokossa,typo|lowercase
+val-00410,Is the bus to Ouidah on time today?,0,hard_negative,timetable,H079,,,,
+val-00411,Sennd a message to my mother.,0,off_topic,off_topic,O014,,,,
+val-00412,Our journey from Abomey-Calavi to Pobè last weekend was great.,0,hard_negative,past_trip,H027,,,,
+val-00413,How to quit Djougou for Kotonou in only two hours?,1,trip,translationese,T080,Djougou,Kotonou,,
+val-00414,My family lives in cotonou.,0,hard_negative,residence,H001,,,,
+val-00415,my internet connetcion is down.,0,off_topic,off_topic,O056,,,,
+val-00416,find me a trip from pobè to ouidah pleease.,1,trip,full,T006,pobè,ouidah,,typo|lowercase
+val-00417,I want to go to Ouidah from Cotonou.,1,trip,reversed,T015,Cotonou,Ouidah,,
+val-00418,tyui,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00419,dfghj,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00420,kandi pobe,1,trip,cities_only,T031,kandi,pobe,,lowercase|no_punct
+val-00421,How much is a bus ticket to Kétou,0,hard_negative,ticket,H070,,,,no_punct
+val-00422,The football match in Parakou starts at 5 pm.,0,hard_negative,event,H050,,,,
+val-00423,"To go to Malanville from Nati, which wy should I takx?",1,trip,reversed,T018,Nati,Malanville,,typo
+val-00424,I wish to render myself to Bohicon from Malanville.,1,trip,translationese,T075,Malanville,Bohicon,,
+val-00425,Find me a trip from calavi to Savè please.,1,trip,full,T006,calavi,Savè,,
+val-00426,"My taxi to Savè departs from Abomey-Calavi at 6:30, how do I get to the station?",1,trip,line_then_route,T054,Abomey-Calavi,Savè,,
+val-00427,How do I cook rice?,0,off_topic,off_topic,O003,,,,
+val-00428,Fastest way to the market of Porto-Novo?,1,trip,place,T052,,Porto-Novo,,
+val-00429,the blue sleep happy window,0,noise,word_salad,N-word_salad,,,,
+val-00430,i wish to render myself to abomey from malanville,1,trip,translationese,T075,malanville,abomey,,lowercase|no_punct
+val-00431,Is the bus to Lokossa on time today?,0,hard_negative,timetable,H079,,,,
+val-00432,"hey, Kétou to pobè, how?",1,trip,casual,T071,Kétou,pobè,,
+val-00433,Whhich pharmacy is open toniight in Kétou?,0,hard_negative,local_service,H048,,,,typo
+val-00434,show me the departures from the malanville bus station.,0,hard_negative,timetable,H074,,,,lowercase
+val-00435,"I'd like to visit my aunt in Djougou, leaving from Bohicon.",1,trip,context,T024,Bohicon,Djougou,,
+val-00436,"Starting from Abomey-Calavi, I want to reach Save.",1,trip,context,T027,Abomey-Calavi,Save,,
+val-00437,I would like to make savè-Djougou.,1,trip,translationese,T073,savè,Djougou,,
+val-00438,gotta go Dassa-Zoumè to Parakou as soon as possible,1,trip,casual,T070,Dassa-Zoumè,Parakou,,
+val-00439,Itinerary Dassa-Zoumè Calavi please,1,trip,cities_only,T035,Dassa-Zoumè,Calavi,,
+val-00440,I live in Natitingou and I need to go to Djougou on Monday.,1,trip,context,T028,Natitingou,Djougou,,
+val-00441,it is very hot in abomey today.,0,hard_negative,weather,H009,,,,lowercase
+val-00442,I am in Cotonou and I want to go to Djougou.,1,trip,context,T022,Cotonou,Djougou,,
+val-00443,yo how do i get to Kandi from Ouidah,1,trip,casual,T068,Ouidah,Kandi,,
+val-00444,The minibus goign to Parakou leaves Pobè at 8 am.,0,hard_negative,line_info,H088,,,,typo
+val-00445,Can you give me an itinerary from Ketou to ouidah?,1,trip,full,T007,Ketou,ouidah,,
+val-00446,"My minibus to Djougou departs from Porto-Novo tomorrow, how do I get to the station?",1,trip,line_then_route,T054,Porto-Novo,Djougou,,
+val-00447,Show me my calendar,0,off_topic,off_topic,O031,,,,
+val-00448,wertyuiop!!,0,noise,keyboard_mash,N-keyboard_mash,,,,
+val-00449,"I'm currently in Allada, how can I reach Dassa Zoume?",1,trip,context,T023,Allada,Dassa Zoume,,
+val-00450,mpnx rcrb kfetyu,0,noise,random_chars,N-random_chars,,,,
+val-00451,The train going to ouidah leaves Cotonou at 8 am.,0,hard_negative,line_info,H088,,,,
+val-00452,"hey, Pobè to kandi, how?",1,trip,casual,T071,Pobè,kandi,,
+val-00453,"Two years ago, I moved from Dassa-Zoumè to Calavi.",0,hard_negative,past_trip,H028,,,,
+val-00454,"I'd like to visit my grandfather in dassa zoume, leaving from Djougou.",1,trip,context,T024,Djougou,dassa zoume,,
+val-00455,"Starting from Lokossa, I want to reach Porto-Novo.",1,trip,context,T027,Lokossa,Porto-Novo,,
+val-00456,I get carsik on long tryps.,0,hard_negative,travel_words,H063,,,,typo

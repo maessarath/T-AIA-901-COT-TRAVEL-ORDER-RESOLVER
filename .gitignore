@@ -27,3 +27,6 @@ models/
 .idea/
 .DS_Store
 *.log
+
+# datasets utilisés pour l'entraînement
+data/intent/v1/
