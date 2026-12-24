@@ -1,0 +1,36 @@
+{
+  "id": "req-intent-09",
+  "created_at": "2026-12-24T10:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "stdin",
+    "audio_path": null,
+    "text": "How long does it take to go from Parakou to the Djougou bus station?"
+  },
+  "language": {
+    "code": "eng",
+    "name": "English",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "How long does it take to go from Parakou to the Djougou bus station?",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "How long does it take to go from Parakou to the Djougou bus station?",
+    "skipped": true
+  },
+  "trace": [],
+  "intent": {
+    "is_trip": true,
+    "score": 1.0,
+    "meta": {
+      "model": "distilbert",
+      "source": "R8th/travel-intent-distilbert@v1"
+    }
+  }
+}

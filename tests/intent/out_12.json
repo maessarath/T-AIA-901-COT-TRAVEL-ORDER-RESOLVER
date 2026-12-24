@@ -1,0 +1,40 @@
+{
+  "id": "req-intent-12",
+  "created_at": "2026-12-24T10:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "NOT_TRIP",
+    "step": 5,
+    "message": "No trip request detected."
+  },
+  "input": {
+    "type": "text",
+    "source": "stdin",
+    "audio_path": null,
+    "text": "What time do buses run from Parakou to Djougou?"
+  },
+  "language": {
+    "code": "eng",
+    "name": "English",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "What time do buses run from Parakou to Djougou?",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "What time do buses run from Parakou to Djougou?",
+    "skipped": true
+  },
+  "trace": [],
+  "intent": {
+    "is_trip": false,
+    "score": 1.0,
+    "meta": {
+      "model": "distilbert",
+      "source": "R8th/travel-intent-distilbert@v1"
+    }
+  }
+}

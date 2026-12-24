@@ -1,0 +1,40 @@
+{
+  "id": "req-intent-15",
+  "created_at": "2026-12-24T10:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "NOT_TRIP",
+    "step": 5,
+    "message": "No trip request detected."
+  },
+  "input": {
+    "type": "text",
+    "source": "stdin",
+    "audio_path": null,
+    "text": "The football match in Cotonou starts at 5 pm."
+  },
+  "language": {
+    "code": "eng",
+    "name": "English",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "The football match in Cotonou starts at 5 pm.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "The football match in Cotonou starts at 5 pm.",
+    "skipped": true
+  },
+  "trace": [],
+  "intent": {
+    "is_trip": false,
+    "score": 1.0,
+    "meta": {
+      "model": "distilbert",
+      "source": "R8th/travel-intent-distilbert@v1"
+    }
+  }
+}

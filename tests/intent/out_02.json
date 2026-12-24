@@ -27,10 +27,10 @@
   "trace": [],
   "intent": {
     "is_trip": true,
-    "score": 0.9,
+    "score": 1.0,
     "meta": {
-      "model": "keywords",
-      "stub": true
+      "model": "distilbert",
+      "source": "R8th/travel-intent-distilbert@v1"
     }
   }
 }
