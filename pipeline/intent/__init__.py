@@ -22,7 +22,7 @@ def run(req: dict) -> dict:
 
         clf = get_classifier()
         is_trip, score = clf.predict(text)
-        meta = {"model": clf.name}
+        meta = {"model": clf.name, **getattr(clf, "meta", {})}
         if getattr(clf, "stub", False):
             meta["stub"] = True
         req["intent"] = {"is_trip": bool(is_trip), "score": round(float(score), 2), "meta": meta}

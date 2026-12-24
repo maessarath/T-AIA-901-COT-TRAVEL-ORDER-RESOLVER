@@ -5,7 +5,7 @@ pytest>=7.4
 sounddevice>=0.4
 
 # Modèles (à décommenter par chaque responsable selon ses besoins)
-# torch
-# transformers
+torch
+transformers
 # librosa
 # soundfile

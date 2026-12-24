@@ -1,0 +1,28 @@
+{
+  "id": "req-intent-14",
+  "created_at": "2026-12-24T10:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "stdin",
+    "audio_path": null,
+    "text": "Is there a bus from Cotonou to Savè?"
+  },
+  "language": {
+    "code": "eng",
+    "name": "English",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Is there a bus from Cotonou to Savè?",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "Is there a bus from Cotonou to Savè?",
+    "skipped": true
+  },
+  "trace": []
+}

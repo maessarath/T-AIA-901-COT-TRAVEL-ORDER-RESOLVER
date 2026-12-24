@@ -1,0 +1,28 @@
+{
+  "id": "req-intent-10",
+  "created_at": "2026-12-24T10:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "stdin",
+    "audio_path": null,
+    "text": "how can i reech bohicon from abomey"
+  },
+  "language": {
+    "code": "eng",
+    "name": "English",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "how can i reech bohicon from abomey",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "how can i reech bohicon from abomey",
+    "skipped": true
+  },
+  "trace": []
+}

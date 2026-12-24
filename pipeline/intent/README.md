@@ -17,12 +17,25 @@
 |---|---|
 | `__init__.py` | `run(req)` : lit le texte, appelle le classifieur, écrit le bloc `intent`, signale les erreurs |
 | `classifier.py` | Les classifieurs, tous derrière la même interface `predict(text) -> (is_trip, score)` |
-| `config.py` | Classifieur actif (`BACKEND`), seuil de décision, dossier des modèles |
+| `config.py` | Classifieur actif (`BACKEND`), modèle et version, longueur maximale, seuil de décision |
+| `build_dataset.py` | Génère le dataset d'entraînement (`data/intent/`) |
+| `regen_tests.py` | Régénère les sorties attendues des tests après un changement de modèle |
 | `__main__.py` | Lancement isolé en ligne de commande |
 
-Classifieur actuel : `keywords` (factice, repérage de mots-clés FR/EN).
-Pour en ajouter un : créer une classe avec `name` et `predict()` dans `classifier.py`,
-l'enregistrer dans `_BACKENDS`, puis changer `BACKEND` dans `config.py`.
+## Modèle
+
+Classifieur actif : `transformer`, un DistilBERT (`distilbert-base-uncased`) fine-tuné sur le dataset v2.
+
+- Source : [R8th/travel-intent-distilbert](https://huggingface.co/R8th/travel-intent-distilbert), dépôt public,
+  version figée `v2` (`MODEL_REPO`, `MODEL_REVISION` dans `config.py`).
+- Chargement : une seule fois, au premier appel de `run()`. Le premier lancement sur une machine
+  télécharge le modèle (environ 255 Mo), mis ensuite en cache (`~/.cache/huggingface`).
+- Sans réseau : copier le modèle dans `models/intent/` (dossier exclu de Git) ; s'il contient un
+  `config.json`, il est utilisé à la place du Hub.
+- Décision : `is_trip` vaut vrai si la probabilité « trip » atteint `THRESHOLD` (0,5) ; `score` est la
+  probabilité de la classe retenue.
+- Dépendances : `torch` et `transformers` (voir `requirements.txt`). Sans elles, le module renvoie
+  `INTERNAL_ERROR` ; `BACKEND = "keywords"` permet de travailler sans modèle.
 
 ## Lancer le module seul
 
@@ -33,7 +46,8 @@ python -m pipeline.intent < tests/intent/in_01.json
 ## Tests
 
 ```bash
-python -m pytest tests/intent
+python -m pytest tests/intent           # sautés avec la raison si le modèle n'est pas disponible
+python -m pipeline.intent.regen_tests   # après un changement de modèle, puis relire git diff
 ```
 
 | Paire | Texte (translation_en) | Attendu |
