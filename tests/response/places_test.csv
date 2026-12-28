@@ -1,0 +1,11 @@
+id,level,name,department,commune,arrondissement,aliases
+BEN.008,departement,Littoral,Littoral,,,
+BEN.012,departement,Zou,Zou,,,
+BEN.003.001,commune,Abomey-Calavi,Atlantique,Abomey-Calavi,,
+BEN.003.002,commune,Allada,Atlantique,Allada,,
+BEN.004.005,commune,Parakou,Borgou,Parakou,,
+BEN.005.002,commune,Dassa-Zoumè,Collines,Dassa-Zoumè,,
+BEN.008.001,commune,Cotonou,Littoral,Cotonou,,
+BEN.012.001,commune,Abomey,Zou,Abomey,,
+BEN.012.003,commune,Bohicon,Zou,Bohicon,,
+BEN.003.001.002,arrondissement,GODOMEY,Atlantique,Abomey-Calavi,,
