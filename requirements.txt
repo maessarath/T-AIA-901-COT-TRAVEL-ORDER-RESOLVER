@@ -5,6 +5,9 @@ pytest>=7.4
 sounddevice>=0.4
 
 # Modèles (à décommenter par chaque responsable selon ses besoins)
+# Étape 3 (Dara) : numpy et onnxruntime, puis python pipeline/transcription/install_kenlm.py
+# numpy
+# onnxruntime
 # torch
 # transformers
 # librosa

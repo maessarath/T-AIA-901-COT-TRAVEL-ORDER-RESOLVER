@@ -13,6 +13,8 @@ data/out/
 
 # Voix enregistrées (données personnelles) : jamais dans le dépôt
 data/fr_bj_voyage/audio/
+data/voyage_villes/audio/
+data/voyage_villes/brut/
 audio-enregistrés/
 
 # Modèles et caches téléchargés
@@ -31,3 +33,10 @@ models/
 .idea/
 .DS_Store
 *.log
+
+# Audios d evaluation de l intervenant (non commites)
+evaluation/*.wav
+evaluation/*.webm
+evaluation/*.mp4
+evaluation/*.m4a
+evaluation/*.ogg

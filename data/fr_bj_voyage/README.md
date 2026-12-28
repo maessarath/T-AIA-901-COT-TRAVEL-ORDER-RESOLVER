@@ -4,6 +4,9 @@
 `notebooks/transcription/02-asr-french.ipynb`. Il ne sert **jamais** à l'entraînement ni au réglage : le réglage
 (prompt, seuils) a été fait sur Labari.
 
+> **Depuis le 24 décembre 2026 (notebook 09), ce jeu sert au réglage de la recherche des villes par le son.** Il ne peut donc plus
+> servir de preuve pour les systèmes qui utilisent `city_finder.py`. Le nouveau test est `data/voyage_villes/`.
+
 - `fr_bj_voyage.csv` : le manifeste (`audio,sentence,speaker,departure,destination`), utilisé par la section 2.2 du notebook.
 - `to_wav16k.py` : convertit les enregistrements du téléphone au format du contrat (WAV 16 kHz mono 16 bits).
 - `audio/` : les WAV. Ce dossier **n'est pas versionné** : ce sont des voix de personnes, donc des données personnelles.

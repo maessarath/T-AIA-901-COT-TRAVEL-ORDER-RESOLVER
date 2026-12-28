@@ -1,0 +1,14 @@
+{
+ "id": "daraell/10-version-legere",
+ "title": "10-version-legere",
+ "code_file": "10-version-legere.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": ["daraell/07-ctc-fon-francais", "daraell/08-lm-bilingue"],
+ "model_sources": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "daraell/04-ctc-fon-a-vs-b",
+  "title": "04-ctc-fon-A-vs-B",
+  "code_file": "04-ctc-fon-A-vs-B.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["daraell/03-omnilingual-ctc-fon-baseline"],
+  "model_sources": []
+}

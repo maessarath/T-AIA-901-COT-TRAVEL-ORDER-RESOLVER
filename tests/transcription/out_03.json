@@ -1,0 +1,25 @@
+{
+  "id": "req-stt-03",
+  "created_at": "2026-12-25T20:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "audio",
+    "source": "file",
+    "audio_path": "data/fr_bj_voyage/audio/spk01_010.wav",
+    "duration_s": 7.6,
+    "text": null
+  },
+  "trace": [],
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "stub"
+  },
+  "transcription": {
+    "text": "Je veux quitter Parakou pour Cotonou le vingt quatre décembre.",
+    "skipped": false
+  }
+}

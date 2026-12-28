@@ -1,0 +1,25 @@
+{
+  "id": "req-stt-04",
+  "created_at": "2026-12-25T20:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "audio",
+    "source": "file",
+    "audio_path": "data/fr_bj_voyage/audio/spk01_024.wav",
+    "duration_s": 6.19,
+    "text": null
+  },
+  "trace": [],
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "stub"
+  },
+  "transcription": {
+    "text": "Je suis à Kandi et je veux aller à Savè.",
+    "skipped": false
+  }
+}

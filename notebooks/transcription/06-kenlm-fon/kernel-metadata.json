@@ -1,0 +1,1 @@
+{"id": "daraell/06-kenlm-fon", "title": "06-kenlm-fon", "code_file": "06-kenlm-fon.ipynb", "language": "python", "kernel_type": "notebook", "is_private": true, "enable_gpu": false, "enable_internet": true, "dataset_sources": [], "competition_sources": [], "kernel_sources": ["daraell/05-ctc-fon-b-long"], "model_sources": []}

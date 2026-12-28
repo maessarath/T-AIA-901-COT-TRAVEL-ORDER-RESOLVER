@@ -1,0 +1,14 @@
+{
+ "id": "daraell/11-version-legere-mixte",
+ "title": "11-version-legere-mixte",
+ "code_file": "11-version-legere-mixte.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": ["daraell/07-ctc-fon-francais", "daraell/08-lm-bilingue"],
+ "model_sources": []
+}

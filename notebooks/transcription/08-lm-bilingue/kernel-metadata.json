@@ -1,0 +1,1 @@
+{"id": "daraell/08-lm-bilingue", "title": "08-lm-bilingue", "code_file": "08-lm-bilingue.ipynb", "language": "python", "kernel_type": "notebook", "is_private": true, "enable_gpu": false, "enable_internet": true, "dataset_sources": [], "competition_sources": [], "kernel_sources": ["daraell/07-ctc-fon-francais"], "model_sources": []}
