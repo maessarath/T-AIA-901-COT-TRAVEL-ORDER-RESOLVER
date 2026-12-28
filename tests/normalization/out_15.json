@@ -1,0 +1,76 @@
+{
+  "id": "req-norm-15",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_PLACE",
+    "step": 7,
+    "message": "Place 'Houéyiho' not resolved without doubt (homonym: Houeyiho (Ouidah), Houeyiho (Cotonou), Houeyiho (Covè)).",
+    "details": {
+      "place": "Houéyiho"
+    }
+  },
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Kouhounou à Houéyiho."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Kouhounou à Houéyiho.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Kouhounou to Houéyiho.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Kouhounou",
+    "destination": "Houéyiho",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": null,
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Kouhounou",
+        "method": "quartier",
+        "score": 1.0,
+        "form": "Kouhounou",
+        "level": "commune",
+        "id": "BEN.008.001",
+        "precise_place": {
+          "id": "BEN.008.001.010.003",
+          "name": "Kouhounou",
+          "label": "Kouhounou (Cotonou)",
+          "level": "quartier"
+        }
+      },
+      "destination": {
+        "raw": "Houéyiho",
+        "method": "quartier",
+        "score": 1.0,
+        "ambiguity": "homonym",
+        "candidates": [
+          "Houeyiho (Ouidah)",
+          "Houeyiho (Cotonou)",
+          "Houeyiho (Covè)"
+        ]
+      },
+      "via": []
+    }
+  }
+}

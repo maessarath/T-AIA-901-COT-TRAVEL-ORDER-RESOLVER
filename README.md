@@ -67,6 +67,8 @@ pipeline/
 └── <module>/          # un dossier par étape, avec son README
 data/
 ├── cities_benin.csv   # villes, alias, coordonnées
+├── places_benin.csv   # référentiel : départements, communes, arrondissements, quartiers
+├── landmarks_benin.csv # lieux-repères (« Étoile rouge »), rattachés au référentiel
 ├── edges_benin.csv    # liaisons et distances
 └── messages/          # audio des messages fixes
 tests/

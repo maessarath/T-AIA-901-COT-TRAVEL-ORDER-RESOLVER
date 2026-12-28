@@ -1,0 +1,37 @@
+id,name,aliases,parent_id,lat,lon,source
+BEN.900.001,Étoile rouge,,BEN.008.001,6.37147,2.40977,OSM way/520665250
+BEN.900.002,Place de l'Amazone,Place des Amazones,BEN.008.001,6.34899,2.40757,OSM way/1213287112
+BEN.900.003,Stade de l'Amitié,Stade Mathieu Kérékou|Stade de Kouhounou,BEN.008.001,6.38605,2.38000,OSM way/1301709209
+BEN.900.004,Aéroport de Cotonou,Aéroport Cardinal Bernardin Gantin|Aéroport de Cadjèhoun|Cotonou airport,BEN.008.001,6.35789,2.38454,OSM relation/11288435
+BEN.900.005,Saint-Michel,,BEN.008.001,6.36715,2.42987,OSM node/2427961773
+BEN.900.006,Saint-Michel,,BEN.010.001,6.51822,2.66990,OSM node/5596016429
+BEN.900.007,Ganhi,,BEN.008.001,6.35476,2.43810,OSM node/4157613950
+BEN.900.008,Sainte-Rita,,BEN.008.001,6.37921,2.41321,OSM node/3016000926
+BEN.900.009,Akpakpa,,BEN.008.001,,,places_benin.csv
+BEN.900.010,Cadjèhoun,,BEN.008.001,6.36144,2.39940,places_benin.csv ; OSM node/3016019580
+BEN.900.011,Fidjrossè,,BEN.008.001,6.35250,2.36755,places_benin.csv ; OSM node/2488243338
+BEN.900.012,Agla,,BEN.008.001,6.37547,2.36923,places_benin.csv ; OSM node/8589550671
+BEN.900.013,Jéricho,,BEN.008.001,,,places_benin.csv
+BEN.900.014,Jonquet,,BEN.008.001,,,places_benin.csv
+BEN.900.015,Dantokpa,,BEN.008.001.006.010,6.37274,2.43330,places_benin.csv ; OSM way/241551999
+BEN.900.016,Vêdoko,,BEN.008.001.010.008,6.37709,2.38980,places_benin.csv ; OSM node/4133659794
+BEN.900.017,Zogbo,,BEN.008.001.009.005,6.39252,2.39429,places_benin.csv ; OSM node/4657954363
+BEN.900.018,Haie Vive,,BEN.008.001.012.015,,,places_benin.csv
+BEN.900.019,Midombo,,BEN.008.001.003.011,6.37871,2.44275,places_benin.csv ; OSM node/8589575132
+BEN.900.020,Mènontin,,BEN.008.001.009.003,6.38800,2.37356,places_benin.csv ; OSM node/4657954364
+BEN.900.021,Godomey,,BEN.003.001.002,6.38544,2.34324,places_benin.csv ; OSM node/2348404091
+BEN.900.022,Akassato,,BEN.003.001.001,6.50737,2.36564,places_benin.csv ; OSM node/2473306974
+BEN.900.023,Ouèdo,,BEN.003.001.006,6.45244,2.26709,places_benin.csv ; OSM node/4314432332
+BEN.900.024,Tankpè,,BEN.003.001,6.42507,2.31931,places_benin.csv ; OSM node/2348404295
+BEN.900.025,Zopah,,BEN.003.001,6.50116,2.35403,places_benin.csv ; OSM node/4141670740
+BEN.900.026,Arconville,Cité Arconville,BEN.003.001,6.47363,2.35503,OSM node/8735457787
+BEN.900.027,Université d'Abomey-Calavi,UAC|Campus d'Abomey-Calavi,BEN.003.001,6.41609,2.34199,OSM way/347214829
+BEN.900.028,Ganvié,,BEN.003.005,6.46811,2.38997,places_benin.csv ; OSM node/2508223246
+BEN.900.029,PK10,PK 10,BEN.010.009.004.010,6.37049,2.52132,places_benin.csv ; OSM node/4332544837
+BEN.900.030,Ekpè,,BEN.010.009.004,6.38773,2.54200,places_benin.csv ; OSM node/3937284831
+BEN.900.031,Djèffa,,BEN.010.009,6.39066,2.57124,places_benin.csv ; OSM node/4207577596
+BEN.900.032,Sèmè-Kraké,Kraké,BEN.010.009,6.37962,2.70672,places_benin.csv ; OSM node/2213300811
+BEN.900.033,Igolo,,BEN.011.002.006.009,6.65026,2.73188,places_benin.csv ; OSM node/7643012376
+BEN.900.034,Ouando,,BEN.010.008,6.50477,2.60772,places_benin.csv ; OSM node/7652175231
+BEN.900.035,Hillacondji,Hilacondji|Hilla-Condji,BEN.009.004,6.24001,1.63646,Wikipédia ; OSM node/7578372737
+BEN.900.036,Porte du Non-Retour,,BEN.003.004,6.32425,2.08958,OSM node/6330840857

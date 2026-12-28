@@ -1,0 +1,79 @@
+{
+  "id": "req-norm-14",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "AMBIGUOUS_PLACE",
+    "step": 7,
+    "message": "Place 'Saint Michel' is ambiguous (homonym): Saint-Michel (Cotonou), Saint-Michel (Adjarra).",
+    "details": {
+      "place": "Saint Michel",
+      "ambiguities": [
+        {
+          "field": "departure",
+          "raw": "Saint Michel",
+          "candidates": [
+            "Saint-Michel (Cotonou)",
+            "Saint-Michel (Adjarra)"
+          ]
+        }
+      ]
+    }
+  },
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Saint Michel à Parakou."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Saint Michel à Parakou.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Saint Michel to Parakou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Saint Michel",
+    "destination": "Parakou",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": null,
+    "destination": "Parakou",
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Saint Michel",
+        "method": "landmark",
+        "score": 1.0,
+        "ambiguity": "homonym",
+        "candidates": [
+          "Saint-Michel (Cotonou)",
+          "Saint-Michel (Adjarra)"
+        ]
+      },
+      "destination": {
+        "raw": "Parakou",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Parakou",
+        "level": "commune",
+        "id": "BEN.004.005"
+      },
+      "via": []
+    }
+  }
+}

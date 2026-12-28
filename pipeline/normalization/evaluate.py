@@ -14,10 +14,12 @@ Génération du jeu (graine fixe, donc reproductible), à partir des lieux recon
     faute_2      2 opérations au hasard                                     attendu : le lieu
     phonétique   variantes d'orthographe courantes (c/k, ou/w, dj/j…)      attendu : le lieu
     partiel      un mot propre à un seul lieu (« Calavi »)                  attendu : le lieu
-    hors_niveau  noms d'un niveau plus fin que le niveau choisi             attendu : aucun lieu
-                 (« Akpakpa » au niveau commune), tels quels et avec 1 faute
+    hors_niveau  noms d'un niveau plus fin que le niveau choisi, tels       attendu : aucun lieu
+                 quels (sauf au niveau commune : catégorie quartier) et avec 1 faute
     hors_benin   villes hors du Bénin, tels quels et avec 1 faute           attendu : aucun lieu
                  CONTRÔLE : affiché, mais exclu du calibrage (la v1 ne traite que le Bénin)
+    quartier     noms d'arrondissement et de quartier, au niveau commune     attendu : leur commune
+    repère       lieux-repères : casse, accents, 1 et 2 fautes               attendu : le repère
     refusé       toutes les variantes ci-dessus d'un lieu d'un niveau       attendu : aucun lieu
                  refusé (départements, par défaut) : ni le lieu, ni une commune proche (« Coufo » -> Toffo)
 
@@ -116,11 +118,25 @@ def generate(level: str, accept_departments: bool = False, seed: int = SEED) -> 
              and referential.key(p.name) not in index.by_key]
     for p in rng.sample(finer, min(SAMPLE_OUT_OF_LEVEL, len(finer))):
         for raw in {p.name, *_typos(p.name, 1, 1, rng)}:
-            if not _names_another_place(raw, None, index):
+            if _names_another_place(raw, None, index):
+                continue
+            if raw == p.name and index.finer:  # homonyme entre communes : la bonne réponse est une question
+                if len({x.parent.id for x in index.finer[referential.key(raw)]}) == 1:
+                    label = f"{places.display_name(p.name)} ({p.commune})"
+                    examples.append(Example(raw, label, "quartier", p.id))
+            else:
                 examples.append(Example(raw, None, "hors_niveau", p.id))
     for text in OUTSIDE_BENIN:
         for raw in {text, _strip_accents(text).lower(), *_typos(text, 1, 1, rng)}:
             examples.append(Example(raw, None, CONTROL, text))
+    # Tirage à part : ajouter un repère ne change pas les autres exemples du jeu.
+    rng = random.Random(seed)
+    for group in index.landmarks.values():
+        for landmark in group if len(group) == 1 else []:  # homonyme : la bonne réponse est une question
+            for raw in [*sorted(_surface(landmark.name)), *_typos(landmark.name, 1, TYPOS_1, rng),
+                        *_typos(landmark.name, 2, TYPOS_2, rng)]:
+                if referential.key(raw) not in index.by_key and not _names_another_place(raw, landmark.label, index):
+                    examples.append(Example(raw, landmark.label, "repère", landmark.id))
     return _dedupe(examples)
 
 
@@ -162,8 +178,9 @@ def _sample(reachable: list[tuple[matcher.Form, ...]], level: str, rng: random.R
 
 
 def _names_another_place(raw: str, label: str | None, index: matcher.Index) -> bool:
-    forms = index.by_key.get(referential.key(raw))
-    return bool(forms) and any(f.name != label for f in forms)
+    k = referential.key(raw)
+    names = [f.name for f in index.by_key.get(k, ())] + [x.label for x in index.landmarks.get(k, ())]
+    return any(name != label for name in names)
 
 
 def _surface(text: str) -> set[str]:
@@ -238,7 +255,7 @@ class Scores:
 def outcome(m: matcher.Match, expected: str | None, disambiguation: bool) -> Scores:
     s = Scores(n=1)
     if m.resolved:
-        if m.name == expected:
+        if (m.precise_place.label if m.precise_place else m.name) == expected:
             s.correct = 1
         else:
             s.false_corrections = 1
@@ -282,12 +299,14 @@ def calibrate(examples: list[Example], index: matcher.Index) -> dict:
             continue
         term = referential.key(e.raw)
         early = matcher.exact_or_partial(e.raw, term, index) if term else matcher.Match(e.raw)
-        prepared.append((e, early, None if early else matcher.fuzzy_scores(term, index, floor)))
+        prepared.append((e, early, None if early else matcher.fuzzy_scores(term, index, floor),
+                         None if early else matcher.landmark_scores(term, index, matcher.LANDMARK_MIN)))
 
     def run(high, low, margin, disambiguation):
         total = Scores()
-        for e, early, scored in prepared:
-            m = early or matcher.decide(e.raw, scored, high, low, margin, index.refused)
+        for e, early, scored, landmarks in prepared:
+            m = early or matcher.prefer_landmark(
+                e.raw, matcher.decide(e.raw, scored, high, low, margin, index.refused), scored, landmarks)
             total.add(outcome(m, e.expected, disambiguation))
         return total
 
@@ -346,7 +365,7 @@ def summary(examples: list[Example], index: matcher.Index, thresholds: dict) -> 
 
     Renvoie les correspondances de la variante retenue, pour le détail par catégorie.
     """
-    no_fuzzy = {"high": 1.01, "low": 1.01, "margin": 0.0}
+    no_fuzzy = {"high": 1.01, "low": 1.01, "margin": 0.0, "landmark_min": 1.01}
     variants = [("Sans correction approchée (avant)", no_fuzzy, True),
                 ("Levenshtein", thresholds, False),
                 ("Damerau (OSA), retenue", thresholds, True)]
@@ -371,7 +390,8 @@ def summary(examples: list[Example], index: matcher.Index, thresholds: dict) -> 
     finally:
         matcher.TRANSPOSITIONS = saved
     start = time.perf_counter()
-    matcher.build_index(places.load(index.level), index.level, index.refused)
+    matcher.build_index(places.load(index.level), index.level, index.refused, places.load_landmarks(index.level),
+                        places.load_finer(index.level))
     build_ms = (time.perf_counter() - start) * 1000
     print(f"\n\\* désambiguïsation activée. Index de {len(index.forms)} noms, construit une fois, "
           f"en {build_ms:.0f} ms (lecture du fichier comprise).")

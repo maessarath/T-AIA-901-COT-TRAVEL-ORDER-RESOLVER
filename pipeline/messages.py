@@ -9,6 +9,10 @@ from pipeline.contract import DETECTED_LANGS, ErrorCode
 
 ROUTE_EN = "Your route: {path} (about {km} km)."
 
+# Trajet interne à une commune : le graphe relie des communes, il n'a pas de distance à donner.
+SAME_CITY_EN = "{places} are in the same city, {city}. I can only compute routes between cities."
+SAME_PLACE_EN = "Your departure and destination are the same city, {city}. I can only compute routes between cities."
+
 ERROR_EN: dict[str, str] = {
     ErrorCode.ASR_EMPTY: "I did not understand. Could you speak closer to the microphone?",
     ErrorCode.NOT_TRIP: "I did not understand a trip request. Tell me where you leave from and where you want to go.",
@@ -53,6 +57,13 @@ FIXED: dict[str, dict[str, str]] = {
 
 def route_message(path: list[str], km: float) -> str:
     return ROUTE_EN.format(path=", ".join(path), km=round(km))
+
+
+def same_city_message(places: list[str], city: str) -> str:
+    """``places`` : lieux cités par l'usager, libellés compris (« Étoile rouge (Cotonou) »)."""
+    if len(places) < 2:
+        return SAME_PLACE_EN.format(city=city)
+    return SAME_CITY_EN.format(places=f"{', '.join(places[:-1])} and {places[-1]}", city=city)
 
 
 def error_message(code: str, details: dict | None = None) -> str:

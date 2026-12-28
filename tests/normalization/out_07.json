@@ -5,15 +5,15 @@
   "error": {
     "code": "UNKNOWN_PLACE",
     "step": 7,
-    "message": "Place 'Kéou' not resolved without doubt (close_typos: Kérou, Kétou).",
+    "message": "Place 'Kémou' not resolved without doubt (close_typos: Kérou, Kétou).",
     "details": {
-      "place": "Kéou"
+      "place": "Kémou"
     }
   },
   "input": {
     "type": "text",
     "source": "arg",
-    "text": "Je vais de Cotonou à Kéou."
+    "text": "Je vais de Cotonou à Kémou."
   },
   "language": {
     "code": "fra",
@@ -23,11 +23,11 @@
     "method": "text"
   },
   "transcription": {
-    "text": "Je vais de Cotonou à Kéou.",
+    "text": "Je vais de Cotonou à Kémou.",
     "skipped": true
   },
   "translation_en": {
-    "text": "I am going from Cotonou to Kéou.",
+    "text": "I am going from Cotonou to Kémou.",
     "skipped": false
   },
   "intent": {
@@ -36,7 +36,7 @@
   },
   "places": {
     "departure": "Cotonou",
-    "destination": "Kéou",
+    "destination": "Kémou",
     "via": []
   },
   "trace": [],
@@ -54,7 +54,7 @@
         "id": "BEN.008.001"
       },
       "destination": {
-        "raw": "Kéou",
+        "raw": "Kémou",
         "method": "fuzzy",
         "score": 0.8,
         "ambiguity": "close_typos",

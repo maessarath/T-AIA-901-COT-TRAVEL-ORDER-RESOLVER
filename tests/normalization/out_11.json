@@ -1,0 +1,66 @@
+{
+  "id": "req-norm-11",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais d'Étoile Rouge à Bohicon."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais d'Étoile Rouge à Bohicon.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Étoile Rouge to Bohicon.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Étoile Rouge",
+    "destination": "Bohicon",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Bohicon",
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Étoile Rouge",
+        "method": "landmark",
+        "score": 1.0,
+        "form": "Étoile rouge",
+        "level": "commune",
+        "id": "BEN.008.001",
+        "precise_place": {
+          "id": "BEN.900.001",
+          "name": "Étoile rouge",
+          "label": "Étoile rouge (Cotonou)",
+          "level": "landmark"
+        }
+      },
+      "destination": {
+        "raw": "Bohicon",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Bohicon",
+        "level": "commune",
+        "id": "BEN.012.003"
+      },
+      "via": []
+    }
+  }
+}

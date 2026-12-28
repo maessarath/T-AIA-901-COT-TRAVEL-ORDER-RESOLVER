@@ -12,7 +12,11 @@ Référentiel : data/places_benin.csv (places.py). Réglages, lus une fois à l'
                              reconnu mais refusé : UNKNOWN_PLACE.
     TOR_DISAMBIGUATION       1 : un doute donne AMBIGUOUS_PLACE (question) au lieu de UNKNOWN_PLACE.
 
-Chaîne de correspondance : exacte, partielle, puis approchée (voir matcher.py et README.md).
+Lieux-repères (data/landmarks_benin.csv), quartiers et arrondissements : « Étoile rouge » ou « Kouhounou » donnent
+``Cotonou`` dans le champ du contrat, seul nom connu du graphe ; le lieu cité est gardé dans ``meta.<champ>.precise_place``
+(identifiant, nom, libellé à afficher, niveau).
+
+Chaîne de correspondance : exacte, repère, partielle, quartier, puis approchée (voir matcher.py et README.md).
 Un lieu douteux n'est jamais deviné :
     - désambiguïsation désactivée (par défaut, cadrage v1.0) : UNKNOWN_PLACE, candidats gardés dans ``meta`` ;
     - désambiguïsation activée (TOR_DISAMBIGUATION=1) : AMBIGUOUS_PLACE avec les candidats, puis resolve()
@@ -87,19 +91,23 @@ def resolve(req: dict, choices: dict[str, str] | None) -> dict:
     if error.get("code") != ErrorCode.AMBIGUOUS_PLACE.value or not choices:
         return req
     ambiguities = (error.get("details") or {}).get("ambiguities") or []
+    index = matcher.default_index(PLACE_LEVEL, ACCEPT_DEPARTMENTS)
     norm = copy.deepcopy(req.get("normalized") or {})  # tout ou rien : on modifie une copie
     try:
         if not ambiguities or any(choices.get(a["field"]) not in a["candidates"] for a in ambiguities):
             return req
         for a in ambiguities:
             choice = choices[a["field"]]
+            precise = matcher.chosen(a.get("raw"), choice, index)
+            name = precise.parent.label if precise else choice
             if a["field"].startswith("via["):
                 i = int(a["field"][4:-1])
-                norm["via"][i] = choice
-                norm["meta"]["via"][i].update(method="user", form=choice)
+                norm["via"][i], meta = name, norm["meta"]["via"][i]
             else:
-                norm[a["field"]] = choice
-                norm["meta"][a["field"]].update(method="user", form=choice)
+                norm[a["field"]], meta = name, norm["meta"][a["field"]]
+            meta.update(method="user", form=choice)
+            if precise:
+                meta.update(level=precise.parent.level, id=precise.parent.id, precise_place=matcher.precise_place_meta(precise))
     except (KeyError, IndexError, TypeError, ValueError, AttributeError):
         return req  # objet de requête malformé : on garde l'erreur
     req["normalized"] = norm

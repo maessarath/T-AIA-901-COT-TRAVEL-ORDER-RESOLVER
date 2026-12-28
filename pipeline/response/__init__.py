@@ -1,8 +1,9 @@
 """Rédaction de la réponse (Haryis), entre l'étape 10 et l'étape 11.
 
-Lit : ``route`` ou ``error`` ; ``created_at`` (heure de la demande, prise comme heure de départ).
+Lit : ``route`` ou ``error`` ; ``created_at`` (heure de la demande, prise comme heure de départ) ; ``normalized``, dont
+``meta`` pour les lieux-repères cités (facultatif : sans lui, le lieu qui contient le repère est affiché).
 Écrit : ``answer`` = {"text_en", "text_en_masked", "meta"} ; ``text_en_masked`` est le texte à traduire, lieux
-balisés ; ``meta`` garde les valeurs canoniques (heures ISO, vitesse).
+balisés ; ``meta`` garde les lieux cités (nom, libellé, identifiant, niveau) et les valeurs canoniques (heures ISO, vitesse).
 Erreurs : aucune. Un texte est toujours produit, même si l'objet de requête est incomplet.
 
 Phrase de trajet : tous les nœuds du chemin, la distance totale estimée (règle d'arrondi, format_distance),
@@ -10,6 +11,8 @@ l'heure de départ (maintenant), l'heure et la date d'arrivée estimées avec un
     Your route: Cotonou, Bohicon, Dassa-Zoumè, Parakou. The estimated total distance is about 415 km.
     If you leave now (10:00), you will arrive around 16:55 on 11/12/2026, at an average speed of 60 km/h.
 Heures à l'heure du Bénin (UTC+1, sans heure d'été). Vitesse moyenne : TOR_AVERAGE_SPEED_KMH (60 par défaut).
+Un lieu-repère ou un quartier remplace le nœud qui le contient : « Étoile rouge (Cotonou), Allada, Bohicon ».
+Départ et arrivée dans la même commune : pas de distance ni d'heure, une phrase le dit (``meta.same_city``).
 Phrases d'erreur : modèles de pipeline/messages.py.
 
 Balises de lieux pour la traduction : chaque lieu du chemin devient <LOC_identifiant>, l'identifiant venant du
@@ -29,6 +32,7 @@ from pathlib import Path
 
 from pipeline import messages
 from pipeline.contract import DATA_DIR, ErrorCode
+from pipeline.normalization import places as referential_places
 
 ROUTE_EN = ("Your route: {path}. {distance} "
             "If you leave now ({departure}), you will arrive around {arrival} on {date}, "
@@ -65,19 +69,68 @@ def run(req: dict) -> dict:
         text = _error_text(error)
         req["answer"] = {"text_en": text, "text_en_masked": text}
     elif route.get("path") and route.get("distance_km") is not None:
-        departure = departure_time(req.get("created_at"))
-        arrival = arrival_time(departure, route["distance_km"], AVERAGE_SPEED_KMH)
-        text = route_sentence(route["path"], route["distance_km"], departure, arrival, AVERAGE_SPEED_KMH)
-        req["answer"] = {
-            "text_en": text,
-            "text_en_masked": mask_places(text, route["path"])[0],
-            "meta": {"departure_time": departure.isoformat(), "arrival_time": arrival.isoformat(),
-                     "average_speed_kmh": AVERAGE_SPEED_KMH},
-        }
+        cited = cited_places(route["path"], req.get("normalized"))
+        labels = [p["label"] for p in cited]
+        same_city = len(route["path"]) == 1
+        meta = {"places": cited, "same_city": same_city}
+        if same_city:
+            text = messages.same_city_message(labels, route["path"][0])
+        else:
+            departure = departure_time(req.get("created_at"))
+            arrival = arrival_time(departure, route["distance_km"], AVERAGE_SPEED_KMH)
+            text = route_sentence(labels, route["distance_km"], departure, arrival, AVERAGE_SPEED_KMH)
+            meta.update(departure_time=departure.isoformat(), arrival_time=arrival.isoformat(),
+                        average_speed_kmh=AVERAGE_SPEED_KMH)
+        names = names_by_id()  # on ne balise que ce que unmask_places saura relire
+        ids = {**place_ids(), **{p["label"]: p["id"] for p in cited if names.get(p["id"]) == p["label"]}}
+        req["answer"] = {"text_en": text, "text_en_masked": mask_places(text, [*labels, *route["path"]], ids)[0],
+                         "meta": meta}
     else:
         text = messages.error_message(ErrorCode.INTERNAL_ERROR)
         req["answer"] = {"text_en": text, "text_en_masked": text}
     return req
+
+
+def cited_places(path: list[str], normalized: dict | None) -> list[dict]:
+    """Lieux à citer, dans l'ordre du chemin : {"name", "label", "id", "level", "city"}.
+
+    Chaque étape demandée (départ, via, arrivée) est placée sur son nœud du chemin. Si l'usager a cité un repère ou un
+    quartier, il prend la place du nœud ; deux étapes sur le même nœud (« Akpakpa », « Étoile rouge ») sont citées toutes
+    les deux. ``city`` : nœud du graphe. ``id`` et ``level`` valent None pour un lieu absent du référentiel ; ``id`` seul vaut
+    None quand le nom couvre plusieurs quartiers (« Cadjehoun »).
+    """
+    normalized = normalized or {}
+    meta = normalized.get("meta") or {}
+    names = [normalized.get("departure"), *(normalized.get("via") or []), normalized.get("destination")]
+    metas = [meta.get("departure"), *(meta.get("via") or []), meta.get("destination")]
+    if len(metas) != len(names):  # meta absent ou incomplet : pas de repère
+        metas = [None] * len(names)
+
+    stops: dict[int, list[dict]] = {}
+    position = 0
+    for name, details in zip(names, metas):
+        if name not in path[position:]:
+            continue
+        position = path.index(name, position)
+        precise = (details or {}).get("precise_place")
+        stops.setdefault(position, []).append(
+            {**{k: precise[k] for k in ("name", "label", "id", "level")}, "city": name}
+            if precise else _node(name))
+    cited: list[dict] = []
+    for i, name in enumerate(path):
+        here = stops.get(i) or [_node(name)]
+        cited += [p for j, p in enumerate(here) if p not in here[:j]]
+    return cited
+
+
+def _node(name: str) -> dict:
+    place_id = place_ids().get(name)
+    return {"name": name, "label": name, "id": place_id, "level": _level(place_id), "city": name}
+
+
+def _level(place_id: str | None) -> str | None:
+    """Niveau d'après l'identifiant : BEN.008 (département), BEN.008.001 (commune)."""
+    return TAGGED_LEVELS[place_id.count(".") - 1] if place_id else None
 
 
 def route_sentence(path: list[str], distance_km: float, departure: datetime, arrival: datetime,
@@ -157,8 +210,18 @@ def place_ids(path: Path | None = None) -> dict[str, str]:
 
 
 def names_by_id(path: Path | None = None) -> dict[str, str]:
-    """Identifiant -> nom officiel, pour les départements et les communes du référentiel."""
-    return dict(_referential(path or PLACES_FILE)[1])
+    """Identifiant -> nom à afficher : départements, communes, lieux-repères et quartiers (« Kouhounou (Cotonou) »)."""
+    names = dict(_referential(path or PLACES_FILE)[1])
+    return {**_cited_names(), **names} if names else names
+
+
+@lru_cache(maxsize=1)
+def _cited_names() -> dict[str, str]:
+    try:
+        cited = [*referential_places.load_finer("commune"), *referential_places.load_landmarks("commune")]
+        return {x.id: x.label for x in cited}
+    except (OSError, KeyError, ValueError, csv.Error):
+        return {}
 
 
 @lru_cache(maxsize=4)

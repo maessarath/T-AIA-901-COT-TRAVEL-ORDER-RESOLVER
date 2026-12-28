@@ -105,7 +105,8 @@ def test_answer_meta_keeps_canonical_values():
     req = {"created_at": "2026-12-11T09:02:00Z", "error": None,
            "route": {"path": ["Cotonou", "Ouidah"], "distance_km": 42}}
     meta = response.run(req)["answer"]["meta"]
-    assert meta == {"departure_time": "2026-12-11T10:02:00+01:00", "arrival_time": "2026-12-11T10:44:00+01:00",
+    assert [p["id"] for p in meta.pop("places")] == ["BEN.008.001", None]  # Ouidah : absente de l'extrait de test
+    assert meta == {"same_city": False, "departure_time": "2026-12-11T10:02:00+01:00", "arrival_time": "2026-12-11T10:44:00+01:00",
                     "average_speed_kmh": 60.0}
 
 
@@ -177,3 +178,69 @@ def test_missing_referential_means_no_tags(tmp_path, monkeypatch):
     req = json.loads((PAIRS / "in_01.json").read_text(encoding="utf-8"))
     answer = response.run(req)["answer"]
     assert answer["text_en_masked"] == answer["text_en"]
+
+
+# ---------------------------------------------------------------------- lieux-repères
+def landmark(place_id, name, city):
+    return {"precise_place": {"id": place_id, "name": name, "label": f"{name} ({city})", "level": "landmark"}}
+
+
+STAR = landmark("BEN.900.001", "Étoile rouge", "Cotonou")
+AKPAKPA = landmark("BEN.900.009", "Akpakpa", "Cotonou")
+
+
+def trip(path, departure, destination, via=(), meta=None, km=100):
+    normalized = {"departure": departure, "destination": destination, "via": list(via)}
+    if meta is not None:
+        normalized["meta"] = meta
+    return response.run({"created_at": "2026-12-11T09:00:00Z", "error": None, "normalized": normalized,
+                         "route": {"path": path, "distance_km": km}})["answer"]
+
+
+def test_landmark_is_cited_tagged_and_restored():
+    answer = trip(["Cotonou", "Allada", "Bohicon"], "Cotonou", "Bohicon",
+                  meta={"departure": STAR, "destination": {}, "via": []})
+    assert answer["text_en"].startswith("Your route: Étoile rouge (Cotonou), Allada, Bohicon.")
+    assert answer["text_en_masked"].startswith("Your route: <LOC_BEN.900.001>, <LOC_BEN.003.002>, <LOC_BEN.012.003>.")
+    assert response.unmask_places(answer["text_en_masked"]) == answer["text_en"]
+    assert answer["meta"]["places"][0] == {"name": "Étoile rouge", "label": "Étoile rouge (Cotonou)",
+                                           "id": "BEN.900.001", "level": "landmark", "city": "Cotonou"}
+
+
+@pytest.mark.parametrize("meta", [None, {}, {"departure": None, "destination": None, "via": None}])
+def test_without_landmark_details_the_city_is_cited(meta):
+    assert trip(["Cotonou", "Bohicon"], "Cotonou", "Bohicon", meta=meta)["text_en"].startswith(
+        "Your route: Cotonou, Bohicon.")
+
+
+def test_two_landmarks_in_the_same_city_give_no_distance():
+    answer = trip(["Cotonou"], "Cotonou", "Cotonou", km=0, meta={"departure": AKPAKPA, "destination": STAR, "via": []})
+    assert answer["text_en"] == ("Akpakpa (Cotonou) and Étoile rouge (Cotonou) are in the same city, Cotonou. "
+                                 "I can only compute routes between cities.")
+    assert answer["text_en_masked"].startswith("<LOC_BEN.900.009> and <LOC_BEN.900.001> are in the same city, "
+                                               "<LOC_BEN.008.001>.")
+    assert answer["meta"]["same_city"] is True and "arrival_time" not in answer["meta"]
+
+
+def test_same_city_twice():
+    text = trip(["Cotonou"], "Cotonou", "Cotonou", km=0)["text_en"]
+    assert text.startswith("Your departure and destination are the same city, Cotonou.")
+
+
+def test_round_trip_keeps_each_landmark_on_its_own_stop():
+    answer = trip(["Cotonou", "Bohicon", "Cotonou"], "Cotonou", "Cotonou", via=["Bohicon"],
+                  meta={"departure": AKPAKPA, "destination": STAR, "via": [{}]})
+    assert answer["text_en"].startswith("Your route: Akpakpa (Cotonou), Bohicon, Étoile rouge (Cotonou).")
+    assert answer["meta"]["same_city"] is False
+
+
+def test_quartier_is_cited_and_tagged_only_when_it_has_an_id():
+    def quartier(place_id, name):
+        return {"departure": {"precise_place": {"id": place_id, "name": name, "label": f"{name} (Cotonou)",
+                                        "level": "quartier"}}, "destination": {}, "via": []}
+    known = trip(["Cotonou", "Bohicon"], "Cotonou", "Bohicon", meta=quartier("BEN.008.001.010.003", "Kouhounou"))
+    shared = trip(["Cotonou", "Bohicon"], "Cotonou", "Bohicon", meta=quartier(None, "Cadjehoun"))
+    assert known["text_en_masked"].startswith("Your route: <LOC_BEN.008.001.010.003>, <LOC_BEN.012.003>.")
+    assert shared["text_en_masked"].startswith("Your route: Cadjehoun (<LOC_BEN.008.001>), <LOC_BEN.012.003>.")
+    for answer in (known, shared):
+        assert response.unmask_places(answer["text_en_masked"]) == answer["text_en"]
