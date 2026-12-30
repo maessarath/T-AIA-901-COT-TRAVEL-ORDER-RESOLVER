@@ -10,7 +10,7 @@ np = pytest.importorskip("numpy")
 from pipeline.contract import ErrorCode, fail, new_request  # noqa: E402
 from pipeline.speech import service  # noqa: E402
 from pipeline.speech.config import ConfigError, load_inference_config  # noqa: E402
-from pipeline.speech.models import ModelNotFound, ModelRegistry, SpeechUnavailable  # noqa: E402
+from pipeline.speech.engines import ModelNotFound, ModelRegistry, SpeechUnavailable  # noqa: E402
 
 ENG_VOCAB = frozenset(" '-abcdefghijklmnopqrstuvwxyz")
 
@@ -143,7 +143,7 @@ def test_shipped_config_covers_the_supported_languages():
     config = load_inference_config()
     assert set(SUPPORTED_LANGS) <= set(config.languages)
     fon = config.models["fon"]
-    assert fon.is_local and fon.location.replace("\\", "/").endswith("pipeline/speech/artifacts/vits-fon-s082")
+    assert fon.engine == "vits" and fon.location.endswith("tts-fon-vits")
     assert not config.models["eng"].is_local
 
 
@@ -159,3 +159,65 @@ def test_invalid_config_is_rejected(tmp_path, body):
     path.write_text(body, encoding="utf-8")
     with pytest.raises(ConfigError):
         load_inference_config(path)
+
+
+# ------------------------------------------------------------------ engines
+
+def test_every_fon_engine_is_configured_and_has_a_class(tmp_path):
+    """Changing the single `engine = ...` line of the shipped file selects another configured model."""
+    from pipeline.speech.config import DEFAULT_INFERENCE_CONFIG, ENGINES
+    from pipeline.speech.engines import ENGINE_CLASSES
+
+    assert set(ENGINE_CLASSES) == set(ENGINES)
+    shipped = DEFAULT_INFERENCE_CONFIG.read_text(encoding="utf-8")
+    for engine in ENGINES:
+        path = tmp_path / f"{engine}.toml"
+        path.write_text(shipped.replace('engine = "vits"', f'engine = "{engine}"', 1), encoding="utf-8")
+        fon = load_inference_config(path).models["fon"]
+        assert fon.engine == engine and engine in fon.location
+
+
+def test_engine_specific_keys_are_kept_as_options(tmp_path):
+    path = tmp_path / "one.toml"
+    path.write_text('[models.fon]\nengine = "f5"\n[models.fon.f5]\nhub_id = "a/b"\nsteps = 16\nseed = 3\n', encoding="utf-8")
+    fon = load_inference_config(path).models["fon"]
+    assert (fon.engine, fon.location, fon.is_local, fon.seed) == ("f5", "a/b", False, 3)
+    assert fon.option("steps") == 16 and fon.option("missing", 7) == 7
+
+
+@pytest.mark.parametrize("body", [
+    '[models.fon]\nengine = "tacotron"\nhub_id = "a/b"\n',                 # unknown engine
+    '[models.fon]\nengine = "spark"\n[models.fon.vits]\nhub_id = "a/b"\n',  # chosen engine has no table
+])
+def test_invalid_engine_is_rejected(tmp_path, body):
+    path = tmp_path / "bad.toml"
+    path.write_text(body, encoding="utf-8")
+    with pytest.raises(ConfigError):
+        load_inference_config(path)
+
+
+def test_missing_weights_are_reported_by_name(tmp_path):
+    from pipeline.speech.config import ModelSettings
+    from pipeline.speech.engines.hub import model_dir
+
+    settings = ModelSettings(lang="fon", location=str(tmp_path), is_local=True, engine="speecht5")
+    with pytest.raises(ModelNotFound, match="vocab.json"):
+        model_dir(settings, "vocab.json")
+
+
+def test_each_engine_prepares_the_text_its_own_way(out_dir):
+    """Models trained on fon letters respell French words; the others keep them. The service asks the engine."""
+    pytest.importorskip("num2words")
+    from pipeline.speech.engines.base import BaseSynthesizer
+
+    class Keeps(FakeSynthesizer, BaseSynthesizer):
+        french, vocab = "keep", None
+
+        def __init__(self):
+            self.calls = []
+
+    fake = Keeps()
+    req = service.run(request("Cotonou, Parakou (415 km).", lang="fon"), registry_with(lambda s: fake))
+    assert fake.calls == ["cotonou, parakou (quatre cent quinze kilomètres)."]
+    assert req["speech"]["meta"]["rewritten_words"] == [["415", "quatre cent quinze"]]
+    assert req["speech"]["meta"]["unverbalized_numbers"] == []

@@ -1,14 +1,54 @@
 # Inference settings used by the pipeline (step 12).
-# Each language maps to a model, given by exactly one of:
-#   path   = folder inside pipeline/speech (our fine-tuned weights, not versioned)
-#   hub_id = Hugging Face model id (downloaded on first use)
-# Sampling: noise_scale and noise_scale_duration control the randomness of VITS, seed makes it reproducible.
+#
+# Each language maps to one model, given by exactly one of:
+#   hub_id = Hugging Face model id (downloaded on first use, then read from the local cache)
+#   path   = folder inside pipeline/speech, for example "artifacts/vits-fon" (weights copied by hand, not versioned)
+#
+# Fon has several engines side by side. To change the voice of the pipeline, change the single line
+# `engine = ...` below; nothing else. One class per engine in pipeline/speech/engines/.
+#
+#   engine      architecture                         speed on a laptop CPU (seconds computed per second of speech)
+#   vits        one network, text to waveform        0.9
+#   speecht5    text to mel + HiFi-GAN vocoder       1.3
+#   spark       language model + BiCodec codec       3.6 with llama.cpp (q8), about 9 in PyTorch
+#   f5          flow matching + Vocos vocoder        about 25 at 16 steps (meant for a GPU)
+#   omnivoice   masked audio tokens                  measured on a GPU only
 
 [models.fon]
-path = "artifacts/vits-fon-s082"        # our VITS fine-tuned on the JML_S082 voice (produced by notebooks/03)
-noise_scale = 0.667                     # to be replaced by the value selected on the validation set
-noise_scale_duration = 0.8
+engine = "vits"
+
+[models.fon.vits]
+hub_id = "Bienvenu2004/tts-fon-vits"    # our VITS fine-tuned on 8 JML voices
+speaker_id = 0                          # 0 = JML_S082, the test voice (voix.json lists the others)
+noise_scale = 0.0                       # setting selected on the validation set: no randomness
+noise_scale_duration = 0.0
 speaking_rate = 1.0
+seed = 0
+
+[models.fon.speecht5]
+hub_id = "Bienvenu2004/tts-fon-speecht5"   # our SpeechT5 fine-tuned on fon (90 535 steps)
+vocoder = "microsoft/speecht5_hifigan"  # public vocoder, not fine-tuned
+
+[models.fon.spark]
+hub_id = "Bienvenu2004/tts-fon-spark"   # our Spark-TTS language model fine-tuned on fon (30 000 steps)
+codec = "unsloth/Spark-TTS-0.5B"        # public BiCodec, not fine-tuned (only its BiCodec folder is downloaded)
+gguf = "spark-q8.gguf"                  # weights for llama.cpp: spark-q8.gguf (fast) or spark-f16.gguf (exact)
+# llama_server = "artifacts/llama.cpp/llama-server.exe"   # uncomment to run the language model in llama.cpp
+temperature = 0.6
+top_k = 50
+seed = 0
+
+[models.fon.f5]
+hub_id = "Bienvenu2004/tts-fon-f5"      # our F5-TTS fine-tuned on fon (180 000 steps)
+vocoder = "charactr/vocos-mel-24khz"    # public vocoder, not fine-tuned
+steps = 32                              # Euler steps: 32 as in training, 16 is twice as fast
+cfg_strength = 2.0
+seed = 0
+
+[models.fon.omnivoice]
+hub_id = "Bienvenu2004/tts-fon-omnivoice"   # OmniVoice with our LoRA adapter merged (9 000 steps)
+steps = 32
+guidance = 2.0
 seed = 0
 
 [models.fra]

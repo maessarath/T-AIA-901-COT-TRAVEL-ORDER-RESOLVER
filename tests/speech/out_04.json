@@ -1,0 +1,36 @@
+{
+  "id": "speech-04",
+  "created_at": "2026-12-28T17:11:01Z",
+  "status": "error",
+  "error": {
+    "code": "NO_PATH",
+    "step": 10,
+    "message": "no path"
+  },
+  "input": {
+    "type": "text",
+    "source": "test",
+    "text": "From Cotonou to Atlantis."
+  },
+  "trace": [],
+  "answer": {
+    "text_en": null,
+    "text": "I could not find a route between these two cities.",
+    "lang": "eng"
+  },
+  "speech": {
+    "audio_path": "data/out/speech-04.wav",
+    "duration_s": 3.328,
+    "sample_rate": 16000,
+    "lang": "eng",
+    "meta": {
+      "model": "facebook/mms-tts-eng",
+      "spoken_text": "i could not find a route between these two cities",
+      "unverbalized_numbers": [],
+      "dropped_chars": [],
+      "rewritten_words": [],
+      "synthesis_s": 2.068,
+      "real_time_factor": 0.622
+    }
+  }
+}

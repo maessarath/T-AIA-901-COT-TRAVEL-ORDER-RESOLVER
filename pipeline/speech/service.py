@@ -17,7 +17,7 @@ from pathlib import Path
 from pipeline.contract import OUT_DIR, ErrorCode, Step, fail, failed
 from pipeline.speech.audio import write_wav
 from pipeline.speech.config import SPEECH_DIR, ModelSettings, load_inference_config
-from pipeline.speech.models import ModelRegistry, SpeechUnavailable
+from pipeline.speech.engines import ModelRegistry, SpeechUnavailable
 from pipeline.speech.text import prepare_text
 
 log = logging.getLogger(__name__)
@@ -46,7 +46,9 @@ def run(req: dict, registry: ModelRegistry | None = None) -> dict:
             raise NothingToSay("the answer has no text")
         settings = registry.settings(lang)
         synthesizer = registry.get(lang)
-        prepared = prepare_text(text, lang, synthesizer.vocab)
+        # Each engine prepares the text its own way (numbers and French words in fon depend on its training).
+        prepare = getattr(synthesizer, "prepare", None)
+        prepared = prepare(text, lang) if prepare else prepare_text(text, lang, synthesizer.vocab)
         if not prepared.text.strip():
             raise NothingToSay(f"no character of the answer is known to the {lang} model")
         start = time.perf_counter()
@@ -73,6 +75,7 @@ def run(req: dict, registry: ModelRegistry | None = None) -> dict:
             "spoken_text": prepared.text,
             "unverbalized_numbers": list(prepared.unverbalized_numbers),
             "dropped_chars": list(prepared.dropped_chars),
+            "rewritten_words": [list(pair) for pair in prepared.rewritten],
             "synthesis_s": round(elapsed, 3),
             "real_time_factor": round(elapsed / audio["duration_s"], 3) if audio["duration_s"] else None,
         },

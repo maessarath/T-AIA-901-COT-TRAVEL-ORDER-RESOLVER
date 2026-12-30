@@ -1,0 +1,20 @@
+# Extra dependencies of the heavier engines. Install only what the engine chosen in configs/inference.toml needs.
+
+# engine = "spark": BiCodec codec (its code is cloned from GitHub on first use, git must be installed)
+omegaconf
+einx
+einops
+soxr
+soundfile
+torchaudio
+safetensors
+
+# engine = "f5": install f5-tts without its dependencies (it pins many training packages), then what inference uses
+#   pip install --no-deps f5-tts
+vocos
+x_transformers
+ema_pytorch
+torchdiffeq
+
+# engine = "omnivoice" (GPU):
+#   pip install "omnivoice[lora] @ git+https://github.com/k2-fsa/OmniVoice.git"

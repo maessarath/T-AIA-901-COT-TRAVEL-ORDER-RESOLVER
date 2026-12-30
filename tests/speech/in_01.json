@@ -1,0 +1,17 @@
+{
+  "id": "speech-01",
+  "created_at": "2026-12-28T17:11:01Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "test",
+    "text": "Un jló ná yì Parakou sín Cotonou."
+  },
+  "trace": [],
+  "answer": {
+    "text_en": null,
+    "text": "Ali towe : Cotonou, Parakou (415 km).",
+    "lang": "fon"
+  }
+}

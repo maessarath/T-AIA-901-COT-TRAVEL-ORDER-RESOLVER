@@ -1,12 +1,19 @@
-# Inference (pipeline step 12)
+# Inference (pipeline step 12): enough for the vits and speecht5 engines
 torch
 transformers==4.46.3
+huggingface_hub  # downloads the weights given by hub_id on first use
 numpy
-scipy          # resampling to 16 kHz (audio/wav.py)
-num2words      # numbers as words for fra and eng (text/number_words.py)
+scipy            # resampling to 16 kHz (audio/wav.py)
+num2words        # numbers as words for fra and eng (text/number_words.py)
+
+# The spark, f5 and omnivoice engines need more: see requirements-engines.txt
 
 # Training and evaluation (notebooks, Colab GPU)
 datasets==2.21.0
 accelerate
 librosa
 jiwer
+
+# Numbers and French words inside a fon sentence, respelled with fon letters (text/french.py, vits and speecht5)
+gruut
+gruut_lang_fr

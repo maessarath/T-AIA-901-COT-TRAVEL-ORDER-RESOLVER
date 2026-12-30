@@ -15,6 +15,10 @@ included, and the audio no longer matches the text. Each step below prevents one
    so that words are not glued together.
 6. Spaces collapsed.
 
+For fon, ``french`` says how numbers and French words are handled (see ``text/french.py``): ``"respell"`` writes
+them with fon letters, ``"keep"`` writes numbers as French words and leaves French words as they are. It depends on
+how the model was trained, so each engine class sets it.
+
 Everything that could not be kept is reported in ``PreparedText``, so the caller can log it in ``speech.meta``.
 """
 from __future__ import annotations
@@ -51,6 +55,7 @@ class PreparedText:
     text: str
     unverbalized_numbers: tuple[str, ...] = ()
     dropped_chars: tuple[str, ...] = ()
+    rewritten: tuple[tuple[str, str], ...] = ()      # (as written, as read): numbers and French words in fon
 
 
 def replace_lookalikes(text: str, lang: str) -> str:
@@ -98,10 +103,28 @@ def restrict_to_vocab(text: str, vocab: Collection[str], substitutes: dict[str, 
     return "".join(kept), dropped
 
 
-def prepare_text(text: str, lang: str, vocab: Collection[str] | None = None) -> PreparedText:
+def french_in_fon(text: str, mode: str) -> tuple[str, list[tuple[str, str]]]:
+    """Numbers and French words of a fon sentence, in the form the model can read (``text/french.py``)."""
+    from pipeline.speech.text.french import adapt_french
+
+    text = expand_units(text, "fra")           # "415 km": the unit is said in French, like the number
+    try:
+        return adapt_french(text, respell=(mode == "respell"))
+    except ImportError:                        # gruut is not installed: numbers only, French words left as written
+        try:
+            return adapt_french(text, respell=False)
+        except ImportError:                    # num2words is not installed either: the caller reports the digits
+            return text, []
+
+
+def prepare_text(text: str, lang: str, vocab: Collection[str] | None = None, french: str | None = None
+                 ) -> PreparedText:
     """Normalizes ``text`` for a TTS model of language ``lang`` (ISO 639-3) with the given vocabulary."""
     text = unicodedata.normalize("NFC", str(text))
     text = replace_lookalikes(text, lang)
+    rewritten: list[tuple[str, str]] = []
+    if lang == "fon" and french in ("keep", "respell"):
+        text, rewritten = french_in_fon(text, french)
     text = expand_units(text, lang)
     text, unverbalized = verbalize_numbers(text, lang)
     text = text.lower().replace("_", " ")
@@ -109,4 +132,5 @@ def prepare_text(text: str, lang: str, vocab: Collection[str] | None = None) -> 
     if vocab is not None:
         text, dropped = restrict_to_vocab(text, vocab, _FON_LETTER_SUBSTITUTES if lang == "fon" else None)
     text = _SPACES.sub(" ", text).strip()
-    return PreparedText(text=text, unverbalized_numbers=tuple(unverbalized), dropped_chars=tuple(dropped))
+    return PreparedText(text=text, unverbalized_numbers=tuple(unverbalized), dropped_chars=tuple(dropped),
+                        rewritten=tuple(rewritten))

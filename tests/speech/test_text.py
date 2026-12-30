@@ -103,3 +103,33 @@ def test_padding_symbol_is_never_sent():
 
 def test_empty_text():
     assert prepare_text("   ", "fra").text == ""
+
+
+# ------------------------------------------------------------------ numbers and French words in fon
+
+def test_fon_numbers_are_said_in_french_when_the_engine_asks_for_it():
+    pytest.importorskip("num2words")
+    prepared = prepare_text("Ali towe : Cotonou, Parakou (415 km).", "fon", None, french="keep")
+    assert prepared.text == "ali towe : cotonou, parakou (quatre cent quinze kilomètres)."
+    assert prepared.unverbalized_numbers == () and ("415", "quatre cent quinze") in prepared.rewritten
+
+
+def test_french_words_are_respelled_with_fon_letters():
+    pytest.importorskip("gruut")
+    pytest.importorskip("gruut_lang_fr")
+    prepared = prepare_text("Jean Vincent wá Cotonou ɖò 1990.", "fon", None, french="respell")
+    assert prepared.text == "jan vɛnsan wá kɔtɔnu ɖò mil nɛf san katr vɛn dis."
+    assert prepared.unverbalized_numbers == ()
+
+
+def test_fon_words_are_never_taken_for_french():
+    pytest.importorskip("gruut_lang_fr")
+    from pipeline.speech.text.french import is_french
+
+    assert not any(is_french(word) for word in ["nǔ", "ɖokpó", "gbɛ", "mǐtɔn", "wá", "kpɔ́n"])
+    assert all(is_french(word) for word in ["Vincent", "Cotonou", "bureau", "kilomètres"])
+
+
+def test_without_a_french_mode_fon_numbers_are_still_reported():
+    prepared = prepare_text("Cotonou Parakou 415 km", "fon")
+    assert prepared.unverbalized_numbers == ("415",) and prepared.rewritten == ()

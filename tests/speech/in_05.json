@@ -1,0 +1,17 @@
+{
+  "id": "speech-05",
+  "created_at": "2026-12-28T17:11:01Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "test",
+    "text": "Bawo ni."
+  },
+  "trace": [],
+  "answer": {
+    "text_en": null,
+    "text": "Bawo ni.",
+    "lang": "yor"
+  }
+}

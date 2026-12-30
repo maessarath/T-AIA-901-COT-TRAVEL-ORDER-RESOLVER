@@ -1,0 +1,17 @@
+{
+  "id": "speech-02",
+  "created_at": "2026-12-28T17:11:01Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "test",
+    "text": "Je veux aller de Cotonou à Parakou."
+  },
+  "trace": [],
+  "answer": {
+    "text_en": null,
+    "text": "Votre itinéraire : Cotonou, Bohicon, Parakou (environ 415 km).",
+    "lang": "fra"
+  }
+}

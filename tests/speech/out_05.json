@@ -1,0 +1,26 @@
+{
+  "id": "speech-05",
+  "created_at": "2026-12-28T17:11:01Z",
+  "status": "error",
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "step": 12,
+    "message": "Speech synthesis failed. LanguageNotConfigured: no speech model configured for 'yor' (configured: fon, fra, eng)"
+  },
+  "input": {
+    "type": "text",
+    "source": "test",
+    "text": "Bawo ni."
+  },
+  "trace": [],
+  "answer": {
+    "text_en": null,
+    "text": "Bawo ni.",
+    "lang": "yor"
+  },
+  "speech": {
+    "audio_path": null,
+    "lang": "yor",
+    "error": "LanguageNotConfigured: no speech model configured for 'yor' (configured: fon, fra, eng)"
+  }
+}
