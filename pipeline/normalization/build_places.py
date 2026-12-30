@@ -11,7 +11,9 @@ Sources (non versionnées, à télécharger) :
 Départements et communes : noms et codes HDX. Arrondissements et quartiers : noms de la seconde source,
 rattachés à la commune HDX du même département. Le rattachement passe par la clé de comparaison, puis par
 les mots inclus, puis par la similarité d'édition : aucune table écrite à la main. Les rattachements non
-exacts sont affichés pour relecture.
+exacts sont affichés pour relecture. Les autres noms d'une commune viennent de ALIASES, ci-dessous.
+
+Ne pas modifier le CSV à la main : la prochaine construction effacerait la modification.
 """
 from __future__ import annotations
 
@@ -29,6 +31,13 @@ from pipeline.referential import key
 CORRECTIONS = {
     "Tovikliin": "Toviklin",  # double « i » : la commune s'écrit Toviklin (loi n° 2013-05, INStaD)
     "Oueme": "Ouémé",         # accents absents du seul nom de département qui en porte
+}
+# Autres noms d'une commune, par identifiant. Seulement des noms réellement employés que la chaîne de correspondance ne
+# retrouve pas seule (mesuré) : « Calavi » ou « Kotonou » n'ont pas à y figurer. Repris de data/cities_benin.csv.
+ALIASES = {
+    "BEN.002.006": ("Nati",),                  # Natitingou, abréviation courante
+    "BEN.003.004": ("Whydah", "Glexwe"),       # Ouidah, nom anglais et nom fon
+    "BEN.010.008": ("Hogbonou", "Adjatché"),   # Porto-Novo, noms goun et yoruba
 }
 JOIN_MIN_SIMILARITY = 0.8
 FIELDS = ["id", "level", "name", "department", "commune", "arrondissement", "aliases"]
@@ -67,7 +76,7 @@ def build(hdx: list[dict], admin: list[dict]) -> tuple[list[dict], list[str]]:
         rows.append({"id": dep_code, "level": "departement", "name": dep, "department": dep})
     for c in sorted(hdx, key=lambda c: c["com_code"]):
         rows.append({"id": c["com_code"], "level": "commune", "name": c["com"], "department": c["dep"],
-                     "commune": c["com"]})
+                     "commune": c["com"], "aliases": "|".join(ALIASES.get(c["com_code"], ()))})
 
     for d in admin:
         dep_code, dep = departments[key(d["lib_dep"])]

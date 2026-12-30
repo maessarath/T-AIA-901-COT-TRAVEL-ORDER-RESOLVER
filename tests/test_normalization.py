@@ -204,6 +204,24 @@ def test_build_refuses_an_unsafe_join():
         build_places.join_commune("PARAKOU", ["Cobli", "Kétou"])
 
 
+@pytest.mark.parametrize("raw, expected", [("Nati", "Natitingou"), ("Whydah", "Ouidah"), ("Glexwe", "Ouidah"),
+                                           ("glexwé", "Ouidah"), ("Hogbonou", "Porto-Novo"),
+                                           ("Adjatché", "Porto-Novo")])
+def test_commune_aliases(raw, expected):
+    m = matcher.match(raw)
+    assert (m.name, m.method, m.score) == (expected, "alias", 1.0)
+
+
+def test_alias_column_comes_from_the_build_script():
+    """Le CSV n'est jamais modifié à la main : une variante absente de build_places.py serait effacée."""
+    everywhere = places.load("quartier")
+    assert {p.id: p.aliases for p in everywhere if p.aliases} == build_places.ALIASES
+    names = {matcher.referential.key(p.name) for p in everywhere}
+    for aliases in build_places.ALIASES.values():
+        for alias in aliases:  # jamais le nom d'un autre lieu, quel que soit son niveau
+            assert matcher.referential.key(alias) not in names, alias
+
+
 def test_index_is_built_once():
     assert matcher.default_index() is matcher.default_index()
 

@@ -40,10 +40,12 @@ d'être reconnu comme le département Couffo (0,83). Un lieu refusé n'est jamai
 - **Nom renvoyé** : le nom seul pour un département ou une commune. En dessous, un nom n'est pas unique : on
   renvoie `NOM (Commune)` pour un arrondissement et `NOM (ARRONDISSEMENT, Commune)` pour un quartier.
   Format à valider avec l'équipe (graphe, réponse).
-- **Aucune variante écrite à la main** : la similarité décide. Une variante (colonne `aliases`) ne s'ajoute que
-  pour un cas précis que les algorithmes ne résolvent pas, mesuré et justifié.
+- **Alias : seulement quand les algorithmes échouent.** « Kotonou » ou « Calavi » sont retrouvés sans aide. Cinq noms
+  réellement employés ne l'étaient pas et figurent dans la colonne `aliases` : « Nati » (Natitingou), « Whydah » et
+  « Glexwe » (Ouidah), « Hogbonou » et « Adjatché » (Porto-Novo). Ils s'ajoutent dans `ALIASES` (`build_places.py`).
 
-Le fichier est produit par `build_places.py` à partir des deux sources (non versionnées) :
+Le fichier est **généré** par `build_places.py` à partir des deux sources (non versionnées). Ne pas le modifier à la main :
+la construction suivante effacerait la modification. Vérifié le 2026-12-29 : la commande redonne le fichier à l'identique.
 
 ```bash
 python -m pipeline.normalization.build_places --hdx ben_admin2.geojson --admin decoupage_territorial_benin.json
@@ -236,9 +238,9 @@ hasard sur un autre lieu.
 | Niveau | `high` | `low` | `margin` | Noms dans l'index |
 |---|---|---|---|---|
 | `departement` | 0,60 | 0,60 | 0,20 | 12 |
-| **`commune` (défaut)** | **0,65** | **0,60** | **0,00** | 89 |
-| `arrondissement` | 0,70 | 0,65 | 0,15 | 582 |
-| `quartier` | 0,80 | 0,50 | 0,10 | 5 529 |
+| **`commune` (défaut)** | **0,65** | **0,60** | **0,00** | 94 |
+| `arrondissement` | 0,70 | 0,65 | 0,15 | 587 |
+| `quartier` | 0,80 | 0,50 | 0,10 | 5 534 |
 
 `high` : au-dessus, correction automatique possible. `margin` : écart minimal avec le 2ᵉ candidat.
 `low` : en dessous, le candidat n'est pas proposé.
@@ -321,6 +323,10 @@ Résultats, désambiguïsation désactivée, périmètre Bénin (contrôle exclu
 
 Latences mesurées le 2026-12-28, dans les conditions de « Temps de réponse ». \* sur un échantillon de la partie test
 (259 et 89 noms). Calibrage du niveau quartier non refait.
+
+**Effet des 5 alias (2026-12-29).** Tableaux mesurés avant leur ajout. Sur ce même jeu (1 946 exemples), les alias ne
+changent aucune réponse. Relancer la commande tire désormais un autre jeu (94,2 % au niveau commune) : cet écart vient
+du tirage, ce n'est pas un gain.
 
 Le jeu change à chaque ajout (repères, puis quartiers) : ces chiffres ne se comparent pas à ceux d'une version
 précédente. Par type de nom, niveau commune (calibrage et test réunis ; ce n'est
