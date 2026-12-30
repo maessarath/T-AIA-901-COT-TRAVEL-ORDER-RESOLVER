@@ -1,0 +1,61 @@
+{
+  "id": "req-resp-01",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "« phrase en fongbe »"
+  },
+  "language": {
+    "code": "fon",
+    "name": "Fongbe",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "« phrase en fongbe »",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I want to go to Parakou from Cotonou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Parakou",
+    "via": []
+  },
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Parakou",
+    "via": []
+  },
+  "positions": {
+    "Cotonou": {
+      "lat": 6.3654,
+      "lon": 2.4183
+    },
+    "Parakou": {
+      "lat": 9.3372,
+      "lon": 2.6303
+    }
+  },
+  "route": {
+    "path": [
+      "Cotonou",
+      "Bohicon",
+      "Dassa-Zoumè",
+      "Parakou"
+    ],
+    "distance_km": 415,
+    "algorithm": "dijkstra"
+  },
+  "trace": []
+}

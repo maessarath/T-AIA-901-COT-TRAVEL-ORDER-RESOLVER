@@ -1,0 +1,36 @@
+{
+  "id": "req-norm-13",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Saint Michel à Parakou."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Saint Michel à Parakou.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Saint Michel to Parakou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Saint Michel",
+    "destination": "Parakou",
+    "via": []
+  },
+  "trace": []
+}

@@ -1,0 +1,72 @@
+{
+  "id": "req-norm-12",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Comment aller de Cadjehoun au marché Ouando ?"
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Comment aller de Cadjehoun au marché Ouando ?",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "How do I get from Cadjehoun to Ouando market?",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cadjehoun",
+    "destination": "Ouando market",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Porto-Novo",
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Cadjehoun",
+        "method": "landmark",
+        "score": 1.0,
+        "form": "Cadjèhoun",
+        "level": "commune",
+        "id": "BEN.008.001",
+        "precise_place": {
+          "id": "BEN.900.010",
+          "name": "Cadjèhoun",
+          "label": "Cadjèhoun (Cotonou)",
+          "level": "landmark"
+        }
+      },
+      "destination": {
+        "raw": "Ouando market",
+        "method": "landmark",
+        "score": 1.0,
+        "form": "Ouando",
+        "level": "commune",
+        "id": "BEN.010.008",
+        "precise_place": {
+          "id": "BEN.900.034",
+          "name": "Ouando",
+          "label": "Ouando (Porto-Novo)",
+          "level": "landmark"
+        }
+      },
+      "via": []
+    }
+  }
+}

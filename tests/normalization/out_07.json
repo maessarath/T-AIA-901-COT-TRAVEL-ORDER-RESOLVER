@@ -1,0 +1,69 @@
+{
+  "id": "req-norm-07",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "error",
+  "error": {
+    "code": "UNKNOWN_PLACE",
+    "step": 7,
+    "message": "Place 'Kémou' not resolved without doubt (close_typos: Kérou, Kétou).",
+    "details": {
+      "place": "Kémou"
+    }
+  },
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de Cotonou à Kémou."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de Cotonou à Kémou.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from Cotonou to Kémou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Kémou",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": null,
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Cotonou",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Cotonou",
+        "level": "commune",
+        "id": "BEN.008.001"
+      },
+      "destination": {
+        "raw": "Kémou",
+        "method": "fuzzy",
+        "score": 0.8,
+        "ambiguity": "close_typos",
+        "candidates": [
+          "Kérou",
+          "Kétou"
+        ]
+      },
+      "via": []
+    }
+  }
+}

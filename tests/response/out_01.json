@@ -1,0 +1,101 @@
+{
+  "id": "req-resp-01",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "« phrase en fongbe »"
+  },
+  "language": {
+    "code": "fon",
+    "name": "Fongbe",
+    "score": 0.95,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "« phrase en fongbe »",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I want to go to Parakou from Cotonou.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Cotonou",
+    "destination": "Parakou",
+    "via": []
+  },
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Parakou",
+    "via": []
+  },
+  "positions": {
+    "Cotonou": {
+      "lat": 6.3654,
+      "lon": 2.4183
+    },
+    "Parakou": {
+      "lat": 9.3372,
+      "lon": 2.6303
+    }
+  },
+  "route": {
+    "path": [
+      "Cotonou",
+      "Bohicon",
+      "Dassa-Zoumè",
+      "Parakou"
+    ],
+    "distance_km": 415,
+    "algorithm": "dijkstra"
+  },
+  "trace": [],
+  "answer": {
+    "text_en": "Your route: Cotonou, Bohicon, Dassa-Zoumè, Parakou. The estimated total distance is about 415 km. If you leave now (10:00), you will arrive around 16:55 on 11/12/2026, at an average speed of 60 km/h.",
+    "text_en_masked": "Your route: <LOC_BEN.008.001>, <LOC_BEN.012.003>, <LOC_BEN.005.002>, <LOC_BEN.004.005>. The estimated total distance is about 415 km. If you leave now (10:00), you will arrive around 16:55 on 11/12/2026, at an average speed of 60 km/h.",
+    "meta": {
+      "places": [
+        {
+          "name": "Cotonou",
+          "label": "Cotonou",
+          "id": "BEN.008.001",
+          "level": "commune",
+          "city": "Cotonou"
+        },
+        {
+          "name": "Bohicon",
+          "label": "Bohicon",
+          "id": "BEN.012.003",
+          "level": "commune",
+          "city": "Bohicon"
+        },
+        {
+          "name": "Dassa-Zoumè",
+          "label": "Dassa-Zoumè",
+          "id": "BEN.005.002",
+          "level": "commune",
+          "city": "Dassa-Zoumè"
+        },
+        {
+          "name": "Parakou",
+          "label": "Parakou",
+          "id": "BEN.004.005",
+          "level": "commune",
+          "city": "Parakou"
+        }
+      ],
+      "same_city": false,
+      "departure_time": "2026-12-11T10:00:00+01:00",
+      "arrival_time": "2026-12-11T16:55:00+01:00",
+      "average_speed_kmh": 60.0
+    }
+  }
+}

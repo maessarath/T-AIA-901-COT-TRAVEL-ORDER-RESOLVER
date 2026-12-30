@@ -1,0 +1,73 @@
+{
+  "id": "req-norm-03",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Je vais de PORTO NOVO à dassa zoume en passant par Bohicon."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Je vais de PORTO NOVO à dassa zoume en passant par Bohicon.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "I am going from PORTO NOVO to dassa zoume via Bohicon.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "PORTO NOVO",
+    "destination": "dassa zoume",
+    "via": [
+      "Bohicon"
+    ]
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Porto-Novo",
+    "destination": "Dassa-Zoumè",
+    "via": [
+      "Bohicon"
+    ],
+    "meta": {
+      "departure": {
+        "raw": "PORTO NOVO",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Porto-Novo",
+        "level": "commune",
+        "id": "BEN.010.008"
+      },
+      "destination": {
+        "raw": "dassa zoume",
+        "method": "exact",
+        "score": 1.0,
+        "form": "Dassa-Zoumè",
+        "level": "commune",
+        "id": "BEN.005.002"
+      },
+      "via": [
+        {
+          "raw": "Bohicon",
+          "method": "exact",
+          "score": 1.0,
+          "form": "Bohicon",
+          "level": "commune",
+          "id": "BEN.012.003"
+        }
+      ]
+    }
+  }
+}

@@ -66,12 +66,33 @@ pipeline/
 ├── cli.py             # lancement isolé d'un module (stdin -> stdout)
 └── <module>/          # un dossier par étape, avec son README
 data/
-├── cities_benin.csv   # villes, alias, coordonnées
-├── edges_benin.csv    # liaisons et distances
+├── places_benin.csv    # référentiel administratif      ┐
+├── landmarks_benin.csv # lieux-repères                  │ détail : « Fichiers de données »
+├── cities_benin.csv    # 17 villes d'exemple            │
+├── edges_benin.csv     # liaisons du graphe             ┘
 └── messages/          # audio des messages fixes
 tests/
 docs/
 ```
+
+## Fichiers de données
+
+Un fichier, un rôle, une façon de le modifier :
+
+| Fichier | Répond à la question | Contenu | Construction | Pour le modifier | Lu par |
+|---|---|---|---|---|---|
+| `places_benin.csv` | Quels lieux administratifs existent, et sous quel nom officiel ? | 12 départements, 77 communes, 546 arrondissements, 5 303 quartiers | **généré** par un script, à partir de deux sources publiques | changer `pipeline/normalization/build_places.py` et le relancer, **jamais le CSV** | étape 7, rédaction |
+| `landmarks_benin.csv` | Dans quelle commune se trouve ce repère (« Étoile rouge ») ? | 36 lieux-repères | **écrit à la main**, un repère à la fois, avec sa source | ajouter une ligne, selon la [grille d'ajout](pipeline/normalization/README.md#avant-dajouter-un-repère) | étape 7, rédaction |
+| `cities_benin.csv` | Où se trouvent les villes du graphe ? | 17 villes, alias, coordonnées approximatives | écrit à la main, données d'exemple | à la main | `referential.cities()` : étapes 6 et 8 |
+| `edges_benin.csv` | Quelles villes sont reliées, et à quelle distance ? | 21 liaisons en km | écrit à la main, données d'exemple | à la main | `referential.edges()` : étapes 9 et 10 |
+
+**Le lien entre les fichiers est l'`id`**, pas le nom : 270 noms de quartier existent dans plusieurs communes. L'`id` suit
+la hiérarchie : `BEN.008` (Littoral) → `BEN.008.001` (Cotonou) → arrondissement → quartier. Un repère a son propre `id`
+(`BEN.900.001`) et indique le lieu qui le contient dans `parent_id`. `cities` et `edges` n'ont pas encore d'`id` : leurs
+noms doivent être écrits comme les communes de `places_benin.csv`.
+
+`places` et `landmarks` restent séparés : relancer le script effacerait les repères écrits à la main, et leurs licences
+diffèrent. Sources, licences et commande de construction : [README de la normalisation](pipeline/normalization/README.md).
 
 ## État actuel
 

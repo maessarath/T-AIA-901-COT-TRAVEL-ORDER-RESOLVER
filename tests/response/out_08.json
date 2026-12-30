@@ -1,0 +1,108 @@
+{
+  "id": "req-resp-08",
+  "created_at": "2026-12-11T09:00:00Z",
+  "status": "running",
+  "error": null,
+  "input": {
+    "type": "text",
+    "source": "arg",
+    "text": "Un zem pour aller d'Akpakpa à Étoile Rouge."
+  },
+  "language": {
+    "code": "fra",
+    "name": "Français",
+    "score": 0.9,
+    "supported": true,
+    "method": "text"
+  },
+  "transcription": {
+    "text": "Un zem pour aller d'Akpakpa à Étoile Rouge.",
+    "skipped": true
+  },
+  "translation_en": {
+    "text": "A zem to go from Akpakpa to Étoile Rouge.",
+    "skipped": false
+  },
+  "intent": {
+    "is_trip": true,
+    "score": 0.97
+  },
+  "places": {
+    "departure": "Akpakpa",
+    "destination": "Étoile Rouge",
+    "via": []
+  },
+  "trace": [],
+  "normalized": {
+    "departure": "Cotonou",
+    "destination": "Cotonou",
+    "via": [],
+    "meta": {
+      "departure": {
+        "raw": "Akpakpa",
+        "method": "landmark",
+        "score": 1.0,
+        "form": "Akpakpa",
+        "level": "commune",
+        "id": "BEN.008.001",
+        "precise_place": {
+          "id": "BEN.900.009",
+          "name": "Akpakpa",
+          "label": "Akpakpa (Cotonou)",
+          "level": "landmark"
+        }
+      },
+      "destination": {
+        "raw": "Étoile Rouge",
+        "method": "landmark",
+        "score": 1.0,
+        "form": "Étoile rouge",
+        "level": "commune",
+        "id": "BEN.008.001",
+        "precise_place": {
+          "id": "BEN.900.001",
+          "name": "Étoile rouge",
+          "label": "Étoile rouge (Cotonou)",
+          "level": "landmark"
+        }
+      },
+      "via": []
+    }
+  },
+  "positions": {
+    "Cotonou": {
+      "lat": 6.3654,
+      "lon": 2.4183
+    }
+  },
+  "route": {
+    "path": [
+      "Cotonou"
+    ],
+    "distance_km": 0,
+    "algorithm": "dijkstra"
+  },
+  "answer": {
+    "text_en": "Akpakpa (Cotonou) and Étoile rouge (Cotonou) are in the same city, Cotonou. I can only compute routes between cities.",
+    "text_en_masked": "<LOC_BEN.900.009> and <LOC_BEN.900.001> are in the same city, <LOC_BEN.008.001>. I can only compute routes between cities.",
+    "meta": {
+      "places": [
+        {
+          "name": "Akpakpa",
+          "label": "Akpakpa (Cotonou)",
+          "id": "BEN.900.009",
+          "level": "landmark",
+          "city": "Cotonou"
+        },
+        {
+          "name": "Étoile rouge",
+          "label": "Étoile rouge (Cotonou)",
+          "id": "BEN.900.001",
+          "level": "landmark",
+          "city": "Cotonou"
+        }
+      ],
+      "same_city": true
+    }
+  }
+}
